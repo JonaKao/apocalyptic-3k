@@ -1,0 +1,13 @@
+{
+  "name": "apocalyptic-3k",
+  "description": "Apocalyptic Three Kingdoms: a Total War: Three Kingdoms overhaul mod (.pack built with RPFM; db tables + Lua)",
+  "max_iterations": 12,
+  "fix_iterations": 3,
+  "checks": [
+    {
+      "name": "Spec coverage and asset rules",
+      "cmd": "python3 checks/spec_coverage.py",
+      "timeout": 30
+    }
+  ]
+}

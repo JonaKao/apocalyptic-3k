@@ -1,0 +1,27 @@
+# CA game data, third-party binaries and build output: never commit
+vanilla/
+tools/rpfm/
+dist/
+__pycache__/
+*.pyc
+
+# Added by the Agentic AI Framework
+state/snapshots/
+state/drafts/
+state/drafts_history.json
+state/drafts-notes.md
+state/status.json
+state/checks.json
+state/check_history.jsonl
+state/events.jsonl
+state/git.json
+state/activity.jsonl
+state/plan.json
+state/mirror/
+state/estimates.jsonl
+state/usage.jsonl
+state/run.json
+*.tmp
+.venv/
+venv/
+.DS_Store

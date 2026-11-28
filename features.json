@@ -1,0 +1,114 @@
+{
+  "features": [
+    {
+      "id": "F1",
+      "title": "F01 Toolchain and schema discovery",
+      "criteria": "rpfm_cli downloaded to tools/rpfm (official GitHub release) with the 3K schema; lupa installed; tools/extract_vanilla.py extracts the needed vanilla db tables (land_units, battle_entities, melee_weapons, projectiles, kv_rules, effect_bundles, effects, junctions, seasons, cai_variables, fire/ground tables, pooled resources) as TSV plus CA campaign/battle Lua into vanilla/ (gitignored); docs/schema-notes.md confirms or corrects every table, column, event and API name the spec uses (supplies mechanic, 3k_dlc04_fervor key, YT subculture keys, battle unit/building fire API, unit size kv rules) with citations; deviations recorded via aaf.py decide; a check verifies the extraction and that each spec-named item is marked confirmed/substituted in schema-notes",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:14+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F2",
+      "title": "F02 Scaffold, config.lua and build pipeline",
+      "criteria": "Folder layout per CLAUDE.md; config/config.lua holds every tuning constant from the spec (scale profiles 1.5x/2.0x, radii, thresholds, drains, fervor tiers, durations, AI scalars); shared Lua logger to lua_mod_log.txt with pcall wrapper; tests/ mock cm/bm API harness in lupa; tools/gen_db.py reads config via lupa; build.py packs dist/apocalyptic_3k.pack with rpfm_cli; install.py copies it to the game data folder; checks: Lua 5.1 compile of all scripts, unit tests, TSV schema validation, build + pack listing",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:14+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F3",
+      "title": "F03 Battle DB: scale, lethality, fatigue (Modules 1, 3, 6)",
+      "criteria": "Generated TSV overrides: unit entity counts x scale profile (1.5x baseline, 2.0x optional via config) with spacing/frontage and reinforcement timers; melee/AP damage, evasion/shield, projectile velocity/damage/morale, cavalry mass/charge; fatigue rates 1.3-1.5x and steeper Tired/Exhausted penalties; all multipliers from config; checks compare generated rows against vanilla x multiplier and verify 21-card army limits unchanged",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:14+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F4",
+      "title": "F04 Fire: DB tuning and battle containment script (Module 2)",
+      "criteria": "Fire spread/ignition/burn/flammability and fire morale/fatigue DB changes from config; apocalyptic_battle.lua 1.0s timer scanning units; containment when not in melee, not routing, within R of burning building/ground; building fire reduction via real API if exposed; terrain path tests negative-fire approach else applies apoc3k fire containment effect bundle; immediate removal on melee; unit tests for each condition and lockout",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:14+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F5",
+      "title": "F05 Rout slaughter, decapitation shock, AI general retreat (Modules 4, 5, AI-4)",
+      "criteria": "Rally thresholds and pursuit speed DB changes; 0.5s routing scan with spatial pruning applying hidden rout slaughter bundle when an enemy is within 20m and removing it otherwise; general death/shatter detection applying 60s command collapse bundle to that general's retinue units only; BAI self-preservation DB weights and AI general disengage order below 35% HP; unit tests for each incl. retinue mapping and timers",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:14+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F6",
+      "title": "F06 Campaign DB: supplies, seasons, CAI weights (Modules 7-db, 9, AI-1)",
+      "criteria": "Max supplies 45-50, hostile drain 15-20, harsher zero-supply attrition/penalties; winter drain and movement penalties for northern/central regions, higher late-summer/autumn flammability; cai_variables changes for attrition/low-supply aversion, offensive supply thresholds and YT high-fervor preference; all from config, validated against schema and vanilla keys",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:14+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F7",
+      "title": "F07 Supply-line interdiction script (Module 7, AI-2)",
+      "criteria": "apocalyptic_campaign.lua hooks CharacterTurnStart and CharacterFinishedMovingEvent (or verified equivalents); region-graph BFS to own/allied regions with enemy regions and regions holding enemy armies blocked; corridor perpendicular-distance check to nearest friendly settlement outside city proximity; supply_line_severed bundle at -30 human / -18 AI plus -15% movement; removal when restored; unit tests on synthetic region graphs and geometry",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:15+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F8",
+      "title": "F08 Scorched Earth regional devastation (Module 8)",
+      "criteria": "Hook battle completion and sack/raze events; casualty threshold from config (3000); apply 4-6 turn devastated land region bundle (-50% replenishment, -40% food/income, +15 supply drain for armies there); duration tracking survives save/load; unit tests for threshold and sack/raze paths",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:15+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F9",
+      "title": "F09 Yellow Turban Fervor logistics (Module 10)",
+      "criteria": "For both YT subcultures, read regional fervor; four mutually exclusive tier bundles at 50/65/80/95 boundaries; devastated-land cap at tier 1; BFS treats fervor >= 75 regions as supply sources and bypasses corridor penalty inside them; unit tests at boundaries 49/50/64/65/79/80/94/95 and the override",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:15+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F10",
+      "title": "F10 AI winter and fervor guardrails (AI-3)",
+      "criteria": "FactionTurnStart: AI armies in hostile land in winter with supplies < 30 and not besieging a weak garrison switch to encamp stance or move to nearest friendly settlement; AI YT armies with supplies < 35 in fervor < 50 hostile land move toward highest-fervor adjacent region; human factions never affected; unit tests",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:15+01:00",
+      "passed_at": null,
+      "evidence": ""
+    },
+    {
+      "id": "F11",
+      "title": "F11 Packing, install guide and in-game test plan (spec 5.4)",
+      "criteria": "README gives beginner-friendly install/enable/uninstall steps (launcher Mods tab) and manual RPFM import/pack steps; docs/ingame-tests.md covers every module with custom battle and campaign steps and expected log lines; full build passes all checks; human runs the tests and results are recorded in state/progress.md",
+      "spec": "specs/master-spec.md",
+      "passes": false,
+      "added": "2026-11-28T19:59:15+01:00",
+      "passed_at": null,
+      "evidence": ""
+    }
+  ]
+}
