@@ -27,7 +27,7 @@ APOC3K_CONFIG = {
 	scale = {
 		profile = "baseline",      -- "baseline" (1.5x) or "stress" (2.0x)
 		profiles = {
-			-- multipliers on the vanilla Ultra entity counts (infantry 160, cavalry 80)
+			-- multipliers on the vanilla Ultra entity counts (most infantry 160, cavalry 40)
 			baseline = { infantry = 1.5, cavalry = 1.5, other = 1.0 },
 			stress   = { infantry = 2.0, cavalry = 2.0, other = 1.0 },
 		},
@@ -95,9 +95,12 @@ APOC3K_CONFIG = {
 	-- Module 6: Lethal Fatigue -------------------------------------------------------
 	fatigue = {
 		accumulation_mult = 1.4,     -- sprint / charge / melee / shooting (spec 1.3-1.5x)
-		tired_speed = 0.75,          -- vanilla 0.80
+		-- must fall Tired > Very Tired > Exhausted (checks/f03_battle_db.py)
+		tired_speed = 0.78,          -- vanilla 0.80
+		very_tired_speed = 0.7,      -- vanilla 0.75
 		exhausted_speed = 0.6,       -- vanilla 0.70
 		tired_defence = 0.9,         -- melee defence multiplier (vanilla none)
+		very_tired_defence = 0.75,   -- vanilla none
 		exhausted_defence = 0.6,     -- vanilla 0.70
 	},
 

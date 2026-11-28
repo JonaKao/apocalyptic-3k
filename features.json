@@ -25,10 +25,10 @@
       "title": "F03 Battle DB: scale, lethality, fatigue (Modules 1, 3, 6)",
       "criteria": "Generated TSV overrides: unit entity counts x scale profile (1.5x baseline, 2.0x optional via config) with spacing/frontage and reinforcement timers; melee/AP damage, evasion/shield, projectile velocity/damage/morale, cavalry mass/charge; fatigue rates 1.3-1.5x and steeper Tired/Exhausted penalties; all multipliers from config; checks compare generated rows against vanilla x multiplier and verify 21-card army limits unchanged",
       "spec": "specs/master-spec.md",
-      "passes": false,
+      "passes": true,
       "added": "2026-11-28T19:59:14+01:00",
-      "passed_at": null,
-      "evidence": ""
+      "passed_at": "2026-11-28T20:43:46+01:00",
+      "evidence": "checks/f03_battle_db.py recomputes all 11 override tables (1290 rows) from vanilla x config and guards army-structure tables; tests/py/test_battle_gen.py covers 1.5x and 2.0x profiles; validate_db + build_check pass; reviewer PASS"
     },
     {
       "id": "F4",

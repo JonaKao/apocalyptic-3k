@@ -1,0 +1,13 @@
+close_formation_spacing_horizontal	close_formation_spacing_variation	close_formation_spacing_vertical	loose_formation_spacing_horizontal	loose_formation_spacing_variation	loose_formation_spacing_vertical	dismounted_close_formation_spacing_horizontal	dismounted_close_formation_spacing_variation	dismounted_close_formation_spacing_vertical	key	dismounted_loose_formation_spacing_horizontal	dismounted_loose_formation_spacing_variation	dismounted_loose_formation_spacing_vertical	routing_space_variation	unit_move_intial_delay_per_row_max	unit_move_max_disorganised_modifier	unit_move_decay_per_row_modifier_min	unit_move_decay_per_row_modifier_max	is_chaotic_formation
+#unit_spacings_tables;7;db/unit_spacings_tables/apoc3k_spacing																		
+9.9000	0.0000	9.9000	1.2600	1.0000	1.3500	2.2500	1.2000	2.7000	3k_catapult	9.9000	0.0000	9.9000	3.0000	0.5000	0.2500	1.5000	2.0000	false
+2.5650	0.9000	2.7000	1.2600	0.6000	1.3500	2.2500	1.2000	2.7000	3k_cavalry_default	3.6000	1.8000	5.4000	3.0000	0.5000	0.7000	1.5000	1.8000	false
+2.5650	0.4000	2.7000	1.2600	0.2000	1.3500	2.2500	0.4000	2.7000	3k_cavalry_elite	3.6000	0.8000	5.4000	3.0000	0.2000	0.4000	1.5000	2.0000	false
+2.5650	1.5000	2.7000	1.2600	1.0000	1.3500	2.2500	2.0000	2.7000	3k_cavalry_militia	3.6000	3.0000	5.4000	3.0000	0.8000	1.0000	1.5000	1.8000	false
+4.5000	1.0000	5.4000	3.6000	4.0000	3.6000	3.6000	4.0000	3.6000	3k_elephant	5.4000	1.4000	6.3000	3.0000	1.0000	1.0000	1.5000	2.0000	false
+2.5650	1.5000	2.7000	1.2600	0.2000	1.3500	2.2500	0.0000	2.7000	3k_hero	3.6000	0.0000	5.4000	3.0000	0.8000	0.0000	1.5000	1.8000	false
+1.1700	0.6000	1.1700	1.2600	0.6000	1.3500	2.2500	1.2000	2.7000	3k_infantry_default	2.2500	1.2000	2.7000	3.0000	0.4000	0.2000	1.3000	1.5000	false
+1.1700	0.2000	1.1700	1.2600	0.2000	1.3500	2.2500	0.4000	2.7000	3k_infantry_elite	2.2500	0.4000	2.7000	3.0000	0.1000	0.1000	1.5000	2.0000	false
+2.7000	1.5000	2.7000	1.2600	0.6000	1.3500	2.2500	1.2000	2.7000	3k_infantry_handlers	3.6000	3.0000	5.4000	3.0000	0.4000	0.2000	1.3000	1.5000	false
+1.8000	1.0000	1.8000	0.9000	2.0000	1.8000	0.9000	4.0000	3.6000	3k_infantry_loose	3.6000	2.0000	3.6000	2.0000	1.0000	0.5000	1.3000	1.5000	false
+1.1700	1.0000	1.1700	1.2600	1.0000	1.3500	2.2500	2.0000	2.7000	3k_infantry_militia	2.2500	2.0000	2.7000	3.0000	1.0000	0.5000	1.3000	1.5000	false

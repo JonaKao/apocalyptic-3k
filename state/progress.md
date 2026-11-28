@@ -18,6 +18,12 @@
   `extract_vanilla.py --schema`), `build.py` (RPFM pack) and `install.py`. Checks: Lua
   compile + rules, Lua tests, tool tests, DB validation, build + pack contents.
 
+- **F3 (battle DB).** `tools/dbgen/battle.py` writes 11 tables (1,288 rows): unit counts x
+  scale profile (+hp), spacing, campaign reinforcement radius, melee/AP damage, melee
+  defence, shields, projectiles, casualty morale, mount mass/charge speed, cavalry charge
+  bonus, fatigue rates and Tired/Exhausted penalties. `checks/f03_battle_db.py` recomputes all
+  of it independently and guards the army structure tables.
+
 ## Key findings that shape later features
 
 - Army supplies = military force morale (`campaign_variables_tables.military_force_morale_*`).
@@ -32,7 +38,7 @@
 
 ## Next
 
-- F3: battle DB generators (scale, lethality, fatigue) in `tools/dbgen/`.
+- F4: fire DB tuning + battle fire-containment script (first battle Lua; add battle mocks).
 - In-game: run `docs/ingame-tests.md` section 0 (mod loads) when convenient.
 
 - Reviewer notes from F1: in F6 find a mechanism for Module 9 winter movement penalties and
@@ -51,6 +57,9 @@
 
 - Re-enable Fervour outside Mandate of Heaven, so Module 10 works in the 190 campaign?
 - OK that the agent read `Three_Kingdoms.exe` (read-only) for API names?
+- Formation spacing: the mod packs formations 10% tighter (`scale.spacing_mult = 0.9`) so
+  1.5x units keep a similar frontage. The spec's wording could also mean "wider spacing so
+  dense formations do not stall pathfinding". Keep 0.9, or use 1.0 / >1?
 
 ## Known issues
 

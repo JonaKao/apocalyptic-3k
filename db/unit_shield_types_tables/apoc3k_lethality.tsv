@@ -1,0 +1,20 @@
+key	shield_defence_value	shield_armour_value	missile_block_chance	audio_type
+#unit_shield_types_tables;6;db/unit_shield_types_tables/apoc3k_lethality				
+3k_dlc04_unit_infantry_tower_spec	13	20	68	wood_large
+3k_main_hero_none_default	0	0	30	metal
+3k_main_hero_none_elite	0	0	42	metal
+3k_main_hero_none_low	0	0	17	metal
+3k_main_hero_none_low_inaudible	0	0	17	inaudible_shield
+3k_main_unit_cavalry_gourd	21	10	51	wood_small
+3k_main_unit_cavalry_rattan	17	5	55	rattan
+3k_main_unit_cavalry_side	21	12	38	wood_large
+3k_main_unit_cavalry_side_jade	13	27	51	metal
+3k_main_unit_infantry_gourd	17	10	47	wood_small
+3k_main_unit_infantry_large	17	17	47	wood_large
+3k_main_unit_infantry_oval	17	5	47	wood_large
+3k_main_unit_infantry_oval_elite	17	8	55	metal
+3k_main_unit_infantry_rattan	17	2	51	rattan
+3k_main_unit_infantry_tower	13	20	51	wood_large
+3k_ytr_unit_infantry_dodging	0	0	34	wood_small
+ep_unit_cavalry_cataphract	0	0	21	metal
+none	0	0	0	

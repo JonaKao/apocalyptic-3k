@@ -1,0 +1,8 @@
+fatigue_level	stat	value
+#unit_fatigue_effects_tables;3;db/unit_fatigue_effects_tables/apoc3k_fatigue		
+threshold_tired	scalar_speed	0.7800
+threshold_tired	stat_melee_defence	0.9000
+threshold_very_tired	scalar_speed	0.7000
+threshold_very_tired	stat_melee_defence	0.7500
+threshold_exhausted	scalar_speed	0.6000
+threshold_exhausted	stat_melee_defence	0.6000

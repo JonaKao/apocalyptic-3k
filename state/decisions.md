@@ -89,3 +89,11 @@ CA's ModLog truncates lua_mod_log.txt on its first call per script environment, 
 ## 2026-11-28: Fixed: raw-callback lint bypass
 
 RAW_CALLS now matches add_listener/repeat_callback/callback/watch/add_timer on any receiver (get_bm(), aliases), and strings are stripped before comments so '--' inside a string no longer hides numbers; covered by tests/py/test_lint.py. Reviewer PASS.
+
+## 2026-11-28: Correction: vanilla cavalry is 40 per unit, not 80
+
+Summing land_units_templates shows standard cavalry at 40 riders (infantry 160). With 1.5x the mod gives 240 infantry / 60 cavalry, which matches the spec's own 240/60 'Extreme' numbers as the new baseline; 2.0x stress gives 320/80. General bodyguard units (class com) and single entities are not scaled. Earlier decision text saying 'cavalry 80' was wrong.
+
+## 2026-11-28: Fixed: fatigue penalties monotonic
+
+Added Very Tired speed/defence (0.70/0.75) between Tired (0.78/0.90) and Exhausted (0.60/0.60); Very Tired is changed too because 'steepen Tired/Exhausted' otherwise leaves an inversion. f03 check now requires speed and melee defence to be non-increasing over all levels and strictly falling Tired > Very Tired > Exhausted. Reviewer PASS.

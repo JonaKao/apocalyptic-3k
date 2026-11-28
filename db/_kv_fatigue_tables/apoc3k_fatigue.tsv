@@ -1,0 +1,8 @@
+key	value
+#_kv_fatigue_tables;0;db/_kv_fatigue_tables/apoc3k_fatigue	
+charging	21.0000
+combat	7.0000
+combat_historical_mode	12.6000
+running	5.6000
+running_historical_mode	16.8000
+shooting	28.0000

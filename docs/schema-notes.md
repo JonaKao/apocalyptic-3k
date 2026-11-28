@@ -28,10 +28,10 @@ engine, **not** which object it belongs to or its arguments; such rows say
    (dlc04) unless it also re-enables fervour in other campaigns.
 3. **Only one Yellow Turban subculture exists:** `3k_main_subculture_yellow_turban`.
    `3k_dlc04_subculture_yellow_turban` does not exist.
-4. **Unit sizes.** DB entity counts are the Ultra baseline (most infantry 160, cavalry 80),
-   scaled down by the player's unit-size option (`scale_num_composed_entities`). Not
-   "Extreme 240/60". Module 1 multiplies the vanilla counts by the config scale (1.5x gives
-   240/120, 2.0x gives 320/160). There is no DB table of unit-size multipliers: it is an
+4. **Unit sizes.** DB entity counts are the Ultra baseline (most infantry 160, most cavalry 40; general bodyguards are not scaled),
+   scaled down by the player's unit-size option (`scale_num_composed_entities`). The spec's
+   "Extreme 240/60" is therefore what 1.5x gives, not the vanilla size. Module 1 multiplies the vanilla counts by the config scale (1.5x gives
+   240/60, 2.0x gives 320/80). There is no DB table of unit-size multipliers: it is an
    engine option.
 5. **Battle scripts cannot apply effect bundles to units.** No battle-side
    effect-bundle API exists in CA's scripts or the exe. Substitutes: hidden unit abilities
@@ -144,4 +144,9 @@ engine, **not** which object it belongs to or its arguments; such rows say
 | battle one-shot timer | confirmed | api | callback | `battle_manager:callback(fn, ms, name)` defined at lib_battle_manager.lua:1219 (377 CA uses) |
 | mod constructor in battle | absent | - | - | battle branch of lib_mod_loader.lua calls only core:load_mods, not execute_mods; battle scripts start at file load |
 | dev console output | confirmed | api | out | `out(text)` used throughout CA scripts |
+| column spacing table (F3) | confirmed | column | unit_spacings_tables.close_formation_spacing_horizontal, unit_spacings_tables.close_formation_spacing_vertical, unit_spacings_tables.loose_formation_spacing_horizontal, unit_spacings_tables.loose_formation_spacing_vertical | referenced by land_units_tables.spacing; all *_horizontal / *_vertical columns scaled |
+| column shields (F3) | confirmed | column | unit_shield_types_tables.missile_block_chance, unit_shield_types_tables.shield_defence_value | referenced by land_units_tables.shield |
+| column templates per class (F3) | confirmed | column | land_units_tables.class, mounts_tables.entity, campaign_variables_tables.variable_key | class com = general units, not scaled |
+| kv casualty morale (F3) | confirmed | kv | _kv_morale_tables.recent_casualties_penalty_10, _kv_morale_tables.extended_casualties_penalty_50 | all recent_/extended_casualties_penalty_* keys scaled |
+| kv fatigue historical (F3) | confirmed | kv | _kv_fatigue_tables.combat_historical_mode, _kv_fatigue_tables.running_historical_mode | Records mode rates scaled too |
 | lua log file | confirmed | script | _lib/lib_mod_loader.lua | `ModLog()` writes `lua_mod_log.txt` in the game folder (truncates per environment); the mod appends to the same file itself |

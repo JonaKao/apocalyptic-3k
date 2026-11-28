@@ -10,8 +10,9 @@ cut down; armies that wobble when their general falls; scarce supplies and suppl
 that can be cut; regions left devastated by big battles and sacks; hard winters; and
 Yellow Turban armies that live off high-Fervor land. AI guardrails keep the AI coping.
 
-**Status:** toolchain, game-data checks and the build pipeline work (F1, F2). The mod
-builds and loads, but no gameplay changes are in it yet (they come with F3-F10). What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
+**Status:** F1-F3 done. The mod builds and loads, and changes battles: units 1.5x bigger
+(about 240 infantry / 60 cavalry on Ultra), deadlier melee and missiles, heavier cavalry
+charges, faster and harsher fatigue. Fire, routs, generals and the campaign come with F4-F10. What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
 `features.json` (F1-F11).
 
 ## How to run
@@ -43,7 +44,8 @@ Then start the game launcher, open **Mods**, tick **apocalyptic_3k** and press *
 - `script/_lib/mod/apoc3k_core.lua`: shared logger (`lua_mod_log.txt`), pcall-wrapped
   listeners and timers, config access; loaded in battle and campaign
 - `script/battle/mod/`, `script/campaign/mod/`: the Lua game logic (from F4 on)
-- `tools/gen_db.py` + `tools/dbgen/*.py`: write `db/` (never edit `db/` by hand)
+- `tools/gen_db.py` + `tools/dbgen/*.py`: write `db/` (never edit `db/` by hand);
+  `dbgen/battle.py` = unit scale, spacing, lethality, cavalry, fatigue
 - `build.py`: generates `db/`, then packs everything into `dist/apocalyptic_3k.pack` with RPFM
 - `install.py`: copies the pack into the game (only that one file)
 - `tests/`: offline Lua tests against a mock game API (`tests/run_lua_tests.py`) and tool tests
@@ -62,6 +64,7 @@ Every change must pass these before it is committed:
 - **Build tool tests (validator, generator)**: `python3 -m unittest discover -s tests/py -q`
 - **Lua unit tests (mock game API)**: `python3 tests/run_lua_tests.py`
 - **DB overrides valid against 3K schema**: `python3 checks/validate_db.py`
+- **F3 battle DB = vanilla x config**: `python3 tools/gen_db.py && python3 checks/f03_battle_db.py`
 - **Build pack and verify contents**: `python3 checks/build_check.py`
 <!-- aaf:checks:end -->
 
@@ -70,6 +73,7 @@ Every change must pass these before it is committed:
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
+- 2026-11-28: F3: Battle DB: scale, lethality, fatigue (Modules 1, 3, 6) (review passed)
 - 2026-11-28: F2: Scaffold, config.lua and build pipeline (2 attempts, review passed)
 - 2026-11-28: F1: Toolchain and schema discovery (3 attempts, review passed)
 <!-- aaf:history:end -->

@@ -1,0 +1,197 @@
+bonus_v_cavalry	bonus_v_large	bonus_v_infantry	key	damage	ap_damage	first_strike	weapon_length	melee_weapon_type	audio_type	splash_attack_target_size	splash_attack_max_attacks	splash_attack_power_multiplier	building_damage	ignition_amount	is_magical	contact_phase	collision_attack_max_targets	collision_attack_max_targets_cooldown	melee_attack_interval
+#melee_weapons_tables;21;db/melee_weapons_tables/apoc3k_lethality																			
+0	0	0	3k_dlc04_hero_2h175_zhang_jue_unique	2660	328	0	1.5000	spear	staff	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_dlc04_hero_2h250_huangfu_song_unique	1531	1701	0	2.0000	spear	spear	small	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_dlc04_unit_1h175_spear_bamboo	43	3	0	1.5000	spear	spear	small	1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_dlc04_unit_2h175_spear_bamboo	47	18	0	1.5000	spear	spear	small	1	1.0000	5	0.0000	false		0	10	3.0000
+0	0	0	3k_dlc04_unit_2h175_spear_bamboo_weak	19	8	0	1.5000	spear	spear	small	1	1.0000	5	0.0000	false		0	10	3.0000
+0	0	0	3k_dlc04_unit_dw095_axe_mace_basic	16	40	0	1.0000	axe	axe_heavy	small	1	1.0000	25	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.0000
+0	0	0	3k_dlc04_unit_dw095_short_ji	40	45	0	1.0000	sword	sword	small	1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_dlc04_unit_dw095_sword_double_edge	46	38	0	1.0000	sword	sword	small	1	1.0000	25	0.0000	false		0	10	2.5000
+5	0	0	3k_dlc05_unit_2h175_axe	27	60	0	1.5000	axe	axe_light	very_large	-1	1.0000	250	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	4.0000
+5	0	0	3k_dlc05_unit_2h175_sword_double_edge	53	44	0	1.5000	sword	sword	very_large	2	1.0000	20	0.0000	false		0	10	4.0000
+0	0	0	3k_dlc06_general_1h095_axe_stone_common	9	12	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_dlc06_general_1h095_machete_common	34	4	0	1.0000	sword	sword	very_large	-1	1.0000	50	0.0000	false		0	10	2.0000
+0	0	0	3k_dlc06_general_2h250_mace_burning_unique	0	111	0	2.0000	spear	mace_burning	very_large	-1	0.5000	25	100000.0000	false	3k_dlc06_contact_burning_weapon_unit	0	10	3.0000
+0	0	0	3k_dlc06_general_dw095_mixed_flint_common	18	44	0	1.0000	axe	axe_light	very_large	-1	1.0000	50	0.0000	false		0	10	2.0000
+0	0	0	3k_dlc06_hero_1h095_axe_stone_common	473	128	0	1.0000	axe	axe_light	very_large	-1	1.0000	50	0.0000	false		0	10	2.0000
+0	0	0	3k_dlc06_hero_1h095_machete_common	473	225	0	1.0000	sword	sword	very_large	-1	1.0000	50	0.0000	false		0	10	2.0000
+0	0	0	3k_dlc06_hero_2h250_mace_burning_unique	0	4500	0	2.0000	spear	mace_burning	very_large	-1	0.5000	25	100000.0000	false	3k_dlc06_contact_burning_weapon_unit	0	10	3.0000
+0	0	0	3k_dlc06_hero_dw095_mixed_flint_common	608	150	0	1.0000	axe	axe_light	very_large	-1	1.0000	50	0.0000	false		0	10	2.0000
+0	0	0	3k_dlc06_hero_elephant_trunk_common	675	750	0	2.0000	sword	sword	very_large	10	1.0000	800	0.0000	false		0	10	3.0000
+0	0	0	3k_dlc06_hero_elephant_trunk_exceptional	2025	2250	0	2.0000	sword	sword	very_large	10	1.0000	800	0.0000	false		0	10	3.0000
+0	0	0	3k_dlc06_hero_elephant_trunk_refined	1350	1500	0	2.0000	sword	sword	very_large	10	1.0000	800	0.0000	false		0	10	3.0000
+0	0	0	3k_dlc06_hero_elephant_trunk_unique	2700	3000	0	2.0000	sword	sword	very_large	10	1.0000	800	0.0000	false		0	10	3.0000
+0	0	0	3k_dlc06_unit_1h095_flint_axe	32	4	0	1.0000	axe	axe_light	very_large	1	1.0000	2	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.0000
+0	0	0	3k_dlc06_unit_1h095_machete	45	4	0	1.0000	sword	sword	very_large	1	1.0000	5	0.0000	false		0	10	2.0000
+0	0	0	3k_dlc06_unit_1h095_mixed_mace_axe	32	12	0	1.0000	axe	axe_light	small	1	0.5000	1	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.0000
+0	0	0	3k_dlc06_unit_1h095_mixed_mace_weak	22	3	0	1.0000	axe	axe_light	small	1	1.0000	1	0.0000	false		0	10	2.0000
+0	0	0	3k_dlc06_unit_1h175_spear_bamboo_elite	57	10	0	1.5000	spear	spear	small	1	1.0000	40	0.0000	false		0	10	2.5000
+0	0	0	3k_dlc06_unit_2h175_spear_poisoned	19	8	0	1.5000	spear	spear	very_large	1	1.0000	2	0.0000	false	3k_main_contact_poisoned_blade	0	10	3.0000
+0	0	0	3k_dlc06_unit_2h250_mace_burning	54	15	0	2.0000	spear	mace_burning	very_large	1	0.5000	25	100000.0000	false	3k_dlc06_contact_burning_weapon_unit	0	10	3.0000
+0	0	0	3k_dlc06_unit_dw095_flint_axe	34	4	0	1.0000	axe	axe_light	very_large	1	1.0000	2	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.5000
+0	0	0	3k_dlc06_unit_dw_mixed_mace_axe	54	15	0	1.0000	axe	axe_light	small	1	1.0000	1	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.5000
+0	0	0	3k_dlc06_unit_dw_mixed_mace_axe_weak	43	4	0	1.0000	axe	axe_light	small	1	1.0000	1	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.5000
+0	0	0	3k_dlc06_unit_elephant_trunk	68	75	0	2.0000	sword	sword	very_large	10	1.0000	400	0.0000	false		0	10	3.0000
+0	0	0	3k_dlc07_unit_1h095_short_ji	31	34	0	1.0000	sword	sword	small	1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_dlc_06_tiger_handler	1	8	0	1.0000	axe	axe_heavy	small	1	0.1000	40	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_1h095_ancient_silver_sword_unique	62	34	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_axe_1h_common	7	16	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_axe_1h_exceptional	11	28	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_axe_1h_refined	9	24	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_blade_of_xiang_yu_unique	77	21	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false	3k_main_blade_of_xiang_yu	0	10	2.0000
+0	0	0	3k_main_general_1h095_blue_blade_unique	45	16	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false	3k_main_blue_blade	0	10	2.0000
+0	0	0	3k_main_general_1h095_ganjiang_unique	54	20	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_moye_unique	54	20	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_short_ji_exceptional	19	21	0	1.0000	spear	spear	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_sword_double_edge_common	20	16	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_sword_double_edge_exceptional	34	28	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_sword_double_edge_refined	28	24	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_sword_double_edge_unique	39	33	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_sword_single_edge_common	28	8	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_sword_single_edge_exceptional	50	14	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_sword_single_edge_refined	42	12	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_sword_single_edge_unique	58	16	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_1h095_trust_of_god_unique	46	51	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_general_2h175_axe_common	19	48	0	1.5000	axe	axe_light	very_large	-1	1.0000	1000	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_2h175_axe_exceptional	32	82	0	1.5000	axe	axe_light	very_large	-1	1.0000	1000	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_2h175_axe_refined	27	69	0	1.5000	axe	axe_light	very_large	-1	1.0000	1000	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_2h175_axe_unique	38	96	0	1.5000	axe	axe_light	very_large	-1	1.0000	1000	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_2h175_cleaver_of_mountains_unique	39	102	0	1.5000	axe	axe_light	very_large	-1	1.0000	1500	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_2h175_giant_mace_unique	0	135	0	1.5000	axe	axe_light	very_large	-1	1.0000	2500	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_2h175_glaive_common	31	15	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_glaive_exceptional	53	26	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_glaive_refined	43	22	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_green_dragon_sabre_unique	86	44	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_ma_su_unique	22	94	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_serpent_spear_unique	89	33	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_sky_piercer_unique	36	81	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_spear_common	8	36	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_spear_exceptional	14	60	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_spear_refined	11	51	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h175_spear_unique	16	70	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_2h250_halberd_common	26	28	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_2h250_halberd_exceptional	43	48	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_2h250_halberd_refined	36	40	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_2h250_halberd_unique	51	57	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_main_general_dw095_axe_exceptional	26	68	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_dw095_red_sisters_unique	32	84	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_dw095_short_ji_exceptional	36	40	0	1.0000	spear	spear	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_dw095_shuang_gu_jian_unique	47	26	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_dw095_sword_double_edge_common	31	26	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_dw095_sword_double_edge_exceptional	53	44	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_dw095_sword_double_edge_refined	45	36	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_general_dw095_sword_double_edge_unique	62	51	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_1h095_ancient_silver_sword_unique	2503	1395	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_axe_1h_common	130	338	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_axe_1h_exceptional	390	1012	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_axe_1h_refined	261	675	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_blade_of_xiang_yu_unique	3090	858	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false	3k_main_blade_of_xiang_yu	0	10	2.0000
+0	0	0	3k_main_hero_1h095_blue_blade_unique	1793	664	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false	3k_main_blue_blade	0	10	2.0000
+0	0	0	3k_main_hero_1h095_ganjiang_unique	2151	796	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_moye_unique	2151	796	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_short_ji_exceptional	680	756	0	1.0000	spear	spear	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_sword_double_edge_common	397	327	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_sword_double_edge_exceptional	1192	980	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_sword_double_edge_refined	795	652	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_sword_double_edge_unique	1590	1306	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_sword_single_edge_common	579	160	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_sword_single_edge_exceptional	1737	483	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_sword_single_edge_refined	1158	322	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_sword_single_edge_unique	2317	644	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_1h095_trust_of_god_unique	1814	2016	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_main_hero_2h175_axe_common	371	963	0	1.5000	axe	axe_light	very_large	-1	1.0000	1000	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_2h175_axe_exceptional	1114	2888	0	1.5000	axe	axe_light	very_large	-1	1.0000	1000	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_2h175_axe_refined	742	1924	0	1.5000	axe	axe_light	very_large	-1	1.0000	1000	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_2h175_axe_unique	1485	3849	0	1.5000	axe	axe_light	very_large	-1	1.0000	1000	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_2h175_cleaver_of_mountains_unique	1563	4052	0	1.5000	axe	axe_light	very_large	-1	5.0000	1500	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_2h175_giant_mace_unique	0	5400	0	1.5000	axe	axe_light	very_large	-1	1.0000	2500	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_2h175_glaive_common	610	304	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_glaive_exceptional	1832	915	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_glaive_refined	1222	610	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_green_dragon_sabre_unique	3461	1986	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_ma_su_unique	849	3772	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_serpent_spear_unique	3584	1328	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_sky_piercer_unique	1457	3242	0	1.5000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_spear_common	159	708	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_spear_exceptional	478	2122	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_spear_refined	319	1414	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h175_spear_unique	637	2829	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_2h250_halberd_common	510	567	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_2h250_halberd_exceptional	1531	1701	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_2h250_halberd_refined	1021	1134	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_2h250_halberd_unique	2041	2268	0	2.0000	spear	spear	very_large	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_main_hero_dw095_axe_exceptional	911	2364	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_dw095_red_sisters_unique	1303	3376	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_dw095_short_ji_exceptional	1276	1418	0	1.0000	spear	spear	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_dw095_shuang_gu_jian_unique	1877	1046	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_dw095_sword_double_edge_common	618	508	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_dw095_sword_double_edge_exceptional	1855	1524	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_dw095_sword_double_edge_refined	1237	1016	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_hero_dw095_sword_double_edge_unique	2473	2031	0	1.0000	sword	sword	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_unit_1h095_axe	14	32	0	1.0000	axe	axe_light	very_large	1	1.0000	10	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.0000
+0	0	0	3k_main_unit_1h095_axe_elite	20	38	0	1.0000	axe	axe_light	very_large	1	1.0000	10	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.0000
+0	0	0	3k_main_unit_1h095_axe_militia	8	26	0	1.0000	axe	axe_light	very_large	1	1.0000	10	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.0000
+0	0	0	3k_main_unit_1h095_sword_double_edge	27	22	0	1.0000	sword	sword	very_large	1	1.0000	5	0.0000	false		0	10	2.5000
+0	0	0	3k_main_unit_1h095_sword_double_edge_elite	38	32	0	1.0000	sword	sword	very_large	1	1.0000	5	0.0000	false		0	10	2.5000
+0	0	0	3k_main_unit_1h095_sword_single_edge	34	12	0	1.0000	sword	sword	very_large	1	1.0000	5	0.0000	false		0	10	2.0000
+0	0	0	3k_main_unit_1h095_sword_single_edge_elite	40	15	0	1.0000	sword	sword	very_large	1	1.0000	5	0.0000	false		0	10	2.0000
+0	0	0	3k_main_unit_1h095_sword_single_edge_militia	27	9	0	1.0000	sword	sword	very_large	1	1.0000	5	0.0000	false		0	10	2.0000
+0	0	0	3k_main_unit_1h095_sword_single_edge_weak	12	3	0	1.0000	sword	sword	very_large	1	1.0000	2	0.0000	false		0	10	3.0000
+7	0	0	3k_main_unit_1h175_spear	9	36	0	1.5000	spear	spear	very_large	1	1.0000	5	0.0000	false		0	10	3.0000
+7	0	0	3k_main_unit_1h175_spear_militia	7	30	0	1.5000	spear	spear	very_large	1	1.0000	5	0.0000	false		0	10	3.0000
+3	0	0	3k_main_unit_2h175_polearm_gouliandao	50	24	0	1.5000	spear	spear	very_large	1	1.0000	25	0.0000	false		0	10	2.5000
+5	0	0	3k_main_unit_2h175_polearm_gouliandao_elite	55	27	0	1.5000	spear	spear	very_large	1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_main_unit_2h175_rake	50	0	0	2.0000	spear	spear	very_large	1	1.0000	2	0.0000	false		0	10	2.5000
+5	0	0	3k_main_unit_2h250_polearm_ji	34	38	0	2.0000	spear	spear	very_large	1	1.0000	5	0.0000	false		0	10	3.0000
+5	0	0	3k_main_unit_2h250_polearm_ji_elite	38	42	0	2.0000	spear	spear	very_large	1	1.0000	5	0.0000	false		0	10	3.0000
+5	0	0	3k_main_unit_2h250_polearm_ji_militia	27	30	0	2.0000	spear	spear	very_large	1	1.0000	5	0.0000	false		0	10	3.0000
+10	0	0	3k_main_unit_2h250_spear	12	54	0	2.0000	spear	spear	very_large	1	1.0000	5	0.0000	false		0	10	3.0000
+0	0	0	3k_main_unit_dw095_axe	19	48	0	1.0000	axe	axe_light	very_large	1	1.0000	10	0.0000	false	3k_dlc04_contact_shield_breaker	0	10	2.0000
+0	0	0	3k_ytr_general_2h175_giant_mace_common	0	51	0	1.5000	axe	axe_light	very_large	-1	1.0000	50	0.0000	false		0	10	3.0000
+0	0	0	3k_ytr_general_2h175_giant_mace_exceptional	0	87	0	1.5000	axe	axe_light	very_large	-1	1.0000	60	0.0000	false		0	10	3.0000
+0	0	0	3k_ytr_general_2h175_giant_mace_refined	0	72	0	1.5000	axe	axe_light	very_large	-1	1.0000	70	0.0000	false		0	10	3.0000
+0	0	0	3k_ytr_general_2h175_staff_common	31	2	0	1.5000	spear	staff	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_general_2h175_staff_exceptional	53	3	0	1.5000	spear	staff	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_general_2h175_staff_refined	45	3	0	1.5000	spear	staff	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_general_2h175_staff_unique	62	3	0	1.5000	spear	staff	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_general_dw095_mace_common	28	10	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_ytr_general_dw095_mace_exceptional	49	18	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_ytr_general_dw095_mace_refined	40	15	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_ytr_general_dw095_mace_unique	57	21	0	1.0000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		0	10	2.5000
+0	0	0	3k_ytr_hero_2h175_giant_mace_common	0	1012	0	1.5000	axe	axe_light	very_large	-1	1.0000	100	0.0000	false		0	10	3.0000
+0	0	0	3k_ytr_hero_2h175_giant_mace_exceptional	0	3038	0	1.5000	axe	axe_light	very_large	-1	1.0000	500	0.0000	false		0	10	3.0000
+0	0	0	3k_ytr_hero_2h175_giant_mace_refined	0	2025	0	1.5000	axe	axe_light	very_large	-1	1.0000	500	0.0000	false		0	10	3.0000
+0	0	0	3k_ytr_hero_2h175_staff_common	614	36	0	1.5000	spear	staff	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_hero_2h175_staff_exceptional	1843	108	0	1.5000	spear	staff	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_hero_2h175_staff_refined	1228	72	0	1.5000	spear	staff	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_hero_2h175_staff_unique	2457	144	0	1.5000	spear	staff	very_large	-1	1.0000	25	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_hero_dw095_mace_common	567	210	0	1.0000	axe	axe_light	very_large	-1	1.0000	50	0.0000	false		0	10	2.5000
+0	0	0	3k_ytr_hero_dw095_mace_exceptional	1702	630	0	1.0000	axe	axe_light	very_large	-1	1.0000	60	0.0000	false		0	10	2.5000
+0	0	0	3k_ytr_hero_dw095_mace_refined	1135	420	0	1.0000	axe	axe_light	very_large	-1	1.0000	70	0.0000	false		0	10	2.5000
+0	0	0	3k_ytr_hero_dw095_mace_unique	2271	842	0	1.0000	axe	axe_light	very_large	-1	1.0000	80	0.0000	false		0	10	2.5000
+0	0	0	3k_ytr_unit_1h095_club	7	15	0	1.0000	axe	axe_light	very_large	1	1.0000	5	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_unit_1h095_mace	15	33	0	1.0000	axe	axe_light	very_large	1	1.0000	15	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_unit_1h095_sword_double_edge_poisoned	20	16	0	1.0000	sword	sword	very_large	1	1.0000	5	0.0000	false	3k_main_contact_poisoned_blade	0	10	2.5000
+5	0	0	3k_ytr_unit_1h175_spear_elite	11	45	0	1.5000	spear	spear	very_large	-1	1.0000	5	0.0000	false		0	10	3.0000
+0	0	0	3k_ytr_unit_2h175_giant_mace	100	38	0	1.5000	axe	axe_light	very_large	-1	1.0000	200	0.0000	false		0	10	4.0000
+0	0	0	3k_ytr_unit_2h175_staff	61	3	0	1.5000	spear	staff	very_large	1	1.0000	5	0.0000	false		0	10	3.0000
+0	0	0	3k_ytr_unit_dw095_sword_single_edge	72	20	0	1.5000	sword	sword	very_large	1	1.0000	5	0.0000	false		0	10	2.0000
+0	0	0	3k_ytr_unit_dw095_sword_single_edge_elite	88	24	0	1.0000	sword	sword	very_large	2	1.0000	5	0.0000	false		0	10	2.0000
+0	0	0	ep_dyn_hero_1h095_blade_of_xiang_yu_unique	2700	1500	0	1.5000	sword	sword	very_large	-1	1.0000	25	0.0000	false	3k_main_blade_of_xiang_yu	10	5	2.5000
+0	0	0	ep_dyn_hero_1h095_blue_blade_unique	2700	1500	0	1.5000	sword	sword	very_large	-1	1.0000	25	0.0000	false	3k_main_blue_blade	10	5	2.5000
+0	0	0	ep_dyn_hero_1h095_short_ji_exceptional	2700	1500	0	1.5000	sword	sword	very_large	-1	1.0000	25	0.0000	false		10	5	2.5000
+0	0	0	ep_dyn_hero_1h095_sword_double_edge_unique	2700	1500	0	1.5000	sword	sword	very_large	-1	1.0000	25	0.0000	false		10	5	2.5000
+0	0	0	ep_dyn_hero_1h095_sword_single_edge_unique	2700	1500	0	1.5000	sword	sword	very_large	-1	1.0000	25	0.0000	false		10	5	2.5000
+0	0	0	ep_dyn_hero_1h095_trust_of_god_unique	2700	1500	0	1.5000	sword	sword	very_large	-1	1.0000	25	0.0000	false		10	5	2.5000
+0	0	0	ep_dyn_hero_2h175_cleaver_of_mountains_unique	2700	3000	0	1.5000	axe	axe_heavy	very_large	-1	1.0000	25	0.0000	false		10	5	3.0000
+0	0	0	ep_dyn_hero_2h175_giant_mace_unique	2700	3000	0	1.5000	axe	spear	very_large	-1	1.0000	25	0.0000	false		10	5	3.0000
+0	0	0	ep_dyn_hero_2h175_green_dragon_sabre_unique	2700	1500	0	1.5000	spear	spear	very_large	-1	1.0000	25	0.0000	false		10	5	2.5000
+0	0	0	ep_dyn_hero_2h175_ma_su_unique	2700	1500	0	1.5000	spear	spear	very_large	-1	1.0000	25	0.0000	false		10	5	2.5000
+0	0	0	ep_dyn_hero_2h175_serpent_spear_unique	2700	1500	0	1.5000	spear	spear	very_large	-1	1.0000	25	0.0000	false		10	5	2.5000
+0	0	0	ep_dyn_hero_2h175_sky_piercer_unique	2700	2250	0	1.5000	spear	spear	very_large	-1	1.0000	25	0.0000	false		10	5	2.5000
+0	0	0	ep_dyn_hero_2h175_spear_unique	2700	1500	0	1.5000	spear	spear	very_large	-1	1.0000	25	0.0000	false		10	5	2.5000
+0	0	0	ep_dyn_hero_dw095_axe_exceptional	2700	1500	0	1.5000	axe	axe_heavy	very_large	-1	1.0000	25	0.0000	false		10	5	2.0000
+0	0	0	ep_dyn_hero_dw095_red_sisters_unique	2700	1500	0	1.5000	axe	axe_light	very_large	-1	1.0000	25	0.0000	false		10	5	2.0000
+0	0	0	ep_dyn_hero_dw095_short_ji_exceptional	2700	1500	0	1.5000	sword	sword	very_large	-1	1.0000	25	0.0000	false		10	5	2.0000
+0	0	0	ep_dyn_hero_dw095_shuang_gu_jian_unique	2700	1500	0	1.5000	sword	sword	very_large	-1	1.0000	25	0.0000	false		10	5	2.0000

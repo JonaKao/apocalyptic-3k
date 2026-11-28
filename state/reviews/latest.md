@@ -1,8 +1,9 @@
-# Review F2 (iteration 2): PASS
+# Review F3 (iteration 1): PASS
 
-- [minor] checks/lua_lint.py RAW_CALLS only matches literal `bm:`; `get_bm():repeat_callback(...)` bypasses the pcall rule.
-- [note] number rule cuts at first `--` before stripping strings ("--" inside a string hides later numbers).
-- [note] no config key for battle reinforcement timers (dropped by decision; revisit in F3).
-- [note] README checks block regenerates on commit.
-- [note] rpfm_client sessions wait for the 5-minute timeout (documented).
-All 7 checks pass; lint/validator negative probes behave.
+- [minor] Fatigue inversion: Tired melee defence 0.9 but Very Tired has no row (1.0), Exhausted 0.6; Tired speed 0.75 equals Very Tired 0.75. Check only tests speed monotonicity.
+- [note] scale.spacing_mult 0.9 makes formations denser; spec says scale spacing so dense formations do not stall pathfinding. Confirm with the human.
+- [note] Spec 240/60 -> 360/90 reinterpreted as vanilla 160/40 x 1.5 (recorded).
+- [note] Per-row rounding gives 238/58 for some units (within tolerance).
+- [note] f03 check repeats the generator's selection logic.
+- [note] db/ holds derived copies of vanilla rows (needed for overrides).
+All 8 checks pass; config tampering makes f03 fail.

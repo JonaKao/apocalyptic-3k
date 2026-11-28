@@ -35,6 +35,11 @@
       "timeout": 300
     },
     {
+      "name": "F3 battle DB = vanilla x config",
+      "cmd": "python3 tools/gen_db.py && python3 checks/f03_battle_db.py",
+      "timeout": 300
+    },
+    {
       "name": "Build pack and verify contents",
       "cmd": "python3 checks/build_check.py",
       "timeout": 600

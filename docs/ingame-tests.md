@@ -26,3 +26,25 @@ lines at the bottom.
    tab. If only one of them is missing, tell the agent which one: that is a real finding.
 
 To remove the mod: untick it in the launcher, or run `python3 install.py --uninstall`.
+
+## 1. Bigger, deadlier battles and harsher fatigue (F3: Modules 1, 3, 6)
+
+Set the game's **Unit size** option (Options > Graphics, or the battle settings) to
+**Ultra** first; the mod scales on top of it.
+
+1. Custom Battle, land map in open terrain, both armies with a few common spear or sword
+   infantry units and a couple of cavalry units.
+2. In deployment, hover a full infantry unit card: it should show about **240 men** (was 160).
+   A standard cavalry unit should show about **60 riders** (was 40). Generals unchanged.
+3. Look at a formation: lines should be a little tighter than usual (not overlapping).
+4. Fight a straight infantry-vs-infantry clash. Lines should break noticeably faster than in
+   vanilla; most clashes resolve in under a minute or two.
+5. Charge cavalry into the flank of infantry that is fighting: the impact should knock down
+   and kill many men at once.
+6. Run one infantry unit for a long time, then fight: when the unit shows **Tired** or
+   **Very Tired** or **Exhausted** it should be clearly slower and lose fights more easily than usual.
+7. Watch the frame rate. If battles stutter badly, say so: the scale can be lowered in
+   `config/config.lua` (`scale.profiles.baseline`), then `python3 build.py` and `python3 install.py`.
+
+Stress test (optional): in `config/config.lua` set `scale.profile = "stress"` (2x: about 320
+infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back afterwards.
