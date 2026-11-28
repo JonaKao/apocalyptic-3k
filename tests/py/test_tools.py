@@ -78,6 +78,13 @@ class ValidatorTests(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("duplicate key", r.stdout)
 
+    def test_same_key_in_two_mod_files_fails(self):
+        self.write("_kv_fatigue_tables", "apoc3k_a", [{"key": "running", "value": 5}])
+        self.write("_kv_fatigue_tables", "apoc3k_b", [{"key": "running", "value": 6}])
+        r = validate(self.db)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("also overridden by", r.stdout)
+
     def test_output_name_needs_prefix(self):
         with self.assertRaises(AssertionError):
             self.write("_kv_fatigue_tables", "fatigue", [{"key": "running", "value": 5}])

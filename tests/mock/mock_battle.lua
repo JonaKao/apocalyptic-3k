@@ -8,11 +8,13 @@
 	  uc:release_control(), uc:goto_location(v), uc:withdraw()
 	  army:is_commander_alive()
 	  bm:buildings():count()/item(i):central_position(), :on_fire(), :change_on_fire(bool)
+	  bm:local_alliance() (player's alliance index), unit:unit_class() ("com" = general)
 
 	Build a battle with mock.battle(spec):
 	  spec = { alliances = { { armies = { { units = { u1, u2, ... }, commander_alive = true } } } },
 	           buildings = { { x = 0, z = 0, fire = true }, ... },
-	           no_fire_api = true }  -- buildings without on_fire (unverified engine binding)
+	           no_fire_api = true,   -- buildings without on_fire (unverified engine binding)
+	           local_alliance = 1 }  -- the player's alliance
 	  unit spec: { id = 1, x = 0, z = 0, melee = false, routing = false, shattered = false,
 	               men = 100, general = false, hp = 1.0 }
 	Records: mock.performed = { {key=..., id=...}, ... }, mock.orders, mock.extinguished
@@ -61,6 +63,10 @@ local function make_unit(spec)
 		return self.spec.hp
 	end
 	function u:name() return "unit_" .. tostring(self.spec.id) end
+	function u:unit_class()
+		if self.spec.general then return "com" end
+		return self.spec.class or "inf_mel"
+	end
 	return u
 end
 
@@ -75,7 +81,7 @@ local function make_uc(army)
 	end
 	function uc:release_control() end
 	function uc:take_control() end
-	function uc:goto_location(pos)
+	function uc:goto_location(pos, run)
 		table.insert(mock.orders, { kind = "goto", ids = self:ids(), x = pos.x, z = pos.z })
 	end
 	function uc:withdraw()
@@ -139,6 +145,8 @@ function mock.battle(spec)
 	bm._buildings = list(buildings)
 	function bm:alliances() return self._alliances end
 	function bm:buildings() return self._buildings end
+	bm._local_alliance = spec.local_alliance or 1
+	function bm:local_alliance() return self._local_alliance end
 end
 
 function mock.performed_by(key)

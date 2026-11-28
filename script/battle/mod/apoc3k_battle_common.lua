@@ -18,6 +18,7 @@ local B = apoc3k.battle
 B.controllers = {}   -- unique_ui_id -> unit controller (one per unit, reused)
 B.failed_keys = {}   -- ability key -> true once a failure was logged
 B.applied = {}       -- ability key -> number of successful applications (diagnostics)
+B.held = {}          -- unique_ui_id -> true while a script order holds the unit (no release)
 
 --- Every unit on the field as a record:
 --- { unit, army, alliance (index), army_index, index, id }
@@ -69,7 +70,9 @@ function B.apply(rec, key)
 	local ok, err = pcall(function()
 		local uc = controller(rec)
 		uc:perform_special_ability(key, rec.unit)
-		uc:release_control()
+		if not B.held[rec.id] then
+			uc:release_control()
+		end
 	end)
 	if ok then
 		B.applied[key] = (B.applied[key] or 0) + 1

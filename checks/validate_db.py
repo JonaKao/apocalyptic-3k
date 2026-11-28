@@ -9,7 +9,8 @@ For each db/<table>/<name>.tsv:
     or in the mod's own rows of that table (references to engine enum tables that are not
     shipped in the game's packs cannot be checked and are listed in the output)
   - new keys (non-reference key columns whose value is not in vanilla) start with "apoc3k_"
-  - no duplicate keys inside the mod's rows of a table
+  - no duplicate keys inside the mod's rows of a table, and no key overridden by two
+    different mod files of the same table (which row wins would depend on file order)
 """
 import csv
 import json
@@ -65,6 +66,7 @@ if not (V / "schema").is_dir():
 tsvs = sorted(DBDIR.glob("*/*.tsv")) if DBDIR.exists() else []
 total_rows = 0
 unverifiable = set()
+table_keys = {}  # table -> {key: file stem}, to catch two mod files overriding one key
 for path in tsvs if not errors else []:
     rel = path.relative_to(DBDIR.parent).as_posix()
     table = path.parent.name
@@ -84,6 +86,7 @@ for path in tsvs if not errors else []:
         errors.append(f"{rel}: line 2 should start with {expected_meta}")
     key_idx = [i for i, c in enumerate(schema["columns"]) if c["is_key"]]
     seen = set()
+    owners = table_keys.setdefault(table, {})
     for n, row in enumerate(rows, 3):
         if len(row) != len(cols):
             errors.append(f"{rel}:{n}: {len(row)} values for {len(cols)} columns")
@@ -92,6 +95,9 @@ for path in tsvs if not errors else []:
         if k in seen:
             errors.append(f"{rel}:{n}: duplicate key {k}")
         seen.add(k)
+        if k in owners and owners[k] != path.stem:
+            errors.append(f"{rel}:{n}: key {k} also overridden by {owners[k]}.tsv (conflicting mod rows)")
+        owners[k] = path.stem
         for i, c in enumerate(schema["columns"]):
             v, ft = row[i], c["field_type"]
             if isinstance(ft, str) and ft in INT_TYPES and v != "":

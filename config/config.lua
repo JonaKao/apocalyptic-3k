@@ -103,8 +103,9 @@ APOC3K_CONFIG = {
 		duration_s = 60,
 		melee_defence_mult = 0.5,
 		charge_resist_mult = 0.5,    -- bracing
-		morale_mult = 0.5,
-		morale_penalty = -20,        -- additive part of the morale cut
+		-- morale can only be changed additively by abilities (vanilla uses stat_morale "add"
+		-- only), so "morale halved" is approximated with a large flat cut
+		morale_penalty = -20,
 		retinue_size = 6,            -- units per general (3 generals x 6 units)
 	},
 
@@ -181,6 +182,7 @@ APOC3K_CONFIG = {
 		general_retreat_hp = 0.35,
 		general_scan_interval_ms = 1000,
 		general_retreat_distance = 150, -- metres back toward the army's rear
+		general_retreat_hold_s = 30,  -- script keeps the general this long, then returns him to the AI
 		cai_risk_mult = 1.25,         -- CAI caution multipliers chosen in F6
 	},
 }

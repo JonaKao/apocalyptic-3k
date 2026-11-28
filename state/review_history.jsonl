@@ -6,3 +6,4 @@
 {"at": "2026-11-28T20:41:58+01:00", "verdict": "pass", "summary": "F3 met; minor: fatigue defence inversion at Very Tired"}
 {"at": "2026-11-28T20:52:44+01:00", "verdict": "fail", "summary": "Copied cant_move roots units; ground fire morale/fatigue missing"}
 {"at": "2026-11-28T20:56:39+01:00", "verdict": "pass", "summary": "F4 met; minor: battle files depend on alphabetical load order"}
+{"at": "2026-11-28T21:05:07+01:00", "verdict": "pass", "summary": "F5 met; notes only (retinue order risk, re-trigger cadence)"}

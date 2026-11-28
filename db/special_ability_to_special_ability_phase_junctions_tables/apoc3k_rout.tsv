@@ -1,0 +1,4 @@
+order	phase	special_ability
+#special_ability_to_special_ability_phase_junctions_tables;1;db/special_ability_to_special_ability_phase_junctions_tables/apoc3k_rout		
+1	apoc3k_ability_rout_slaughter	apoc3k_ability_rout_slaughter
+1	apoc3k_ability_command_collapse	apoc3k_ability_command_collapse

@@ -34,9 +34,17 @@ errors = []
 cfg = load_config()
 
 
-def read(folder):
+# Files written by the F3 generators (tools/dbgen/battle.py). Other features add their own
+# files to some of the same tables (e.g. F5 rally rules in _kv_morale_tables); those rows are
+# verified by their own checks, and validate_db.py forbids two mod files overriding one key.
+F3_FILES = ("apoc3k_scale", "apoc3k_spacing", "apoc3k_lethality", "apoc3k_fatigue", "apoc3k_battle")
+
+
+def read(folder, only=None):
     rows = []
     for f in sorted(glob.glob(str(folder / "*.tsv"))):
+        if only is not None and pathlib.Path(f).stem not in only:
+            continue
         with open(f, encoding="utf-8", newline="") as fh:
             data = list(csv.reader(fh, delimiter="\t", quoting=csv.QUOTE_NONE))
         rows += [dict(zip(data[0], r)) for r in data[2:]]
@@ -59,7 +67,7 @@ def close(a, b, integer):
 
 def compare(table, keycols, expected, intcols=()):
     """expected: {key: {col: value}} for every row that must be overridden."""
-    mod = by_key(read(DB / table), *keycols)
+    mod = by_key(read(DB / table, F3_FILES), *keycols)
     van = by_key(read(V / table), *keycols)
     for k, cols in expected.items():
         if k not in mod:
@@ -196,7 +204,7 @@ for r in read(V / "_kv_fatigue_tables"):
         exp[(r["key"],)] = {"value": scaled(r["value"], Fz["accumulation_mult"])}
 compare("_kv_fatigue_tables", ("key",), exp)
 
-mod_fe = by_key(read(DB / "unit_fatigue_effects_tables"), "fatigue_level", "stat")
+mod_fe = by_key(read(DB / "unit_fatigue_effects_tables", F3_FILES), "fatigue_level", "stat")
 want = {("threshold_tired", "scalar_speed"): Fz["tired_speed"],
         ("threshold_very_tired", "scalar_speed"): Fz["very_tired_speed"],
         ("threshold_exhausted", "scalar_speed"): Fz["exhausted_speed"],
@@ -229,7 +237,8 @@ for stat in ("scalar_speed", "stat_melee_defence"):
         errors.append(f"fatigue {stat}: Tired > Very Tired > Exhausted expected, got {tail}")
 
 # ---------------------------------------------------------------- campaign_variables
-mod_cv = by_key(read(DB / "campaign_variables_tables"), "variable_key")
+mod_cv_all = by_key(read(DB / "campaign_variables_tables"), "variable_key")
+mod_cv = by_key(read(DB / "campaign_variables_tables", F3_FILES), "variable_key")
 for k, cols in exp_cv.items():
     if k not in mod_cv or not close(mod_cv[k]["value"], cols["value"], False):
         errors.append(f"campaign_variables {k}: expected {cols['value']}")
@@ -241,7 +250,7 @@ protected = ["military_force_types_tables", "retinues_tables", "retinue_template
 for t in protected:
     if (DB / t).exists():
         errors.append(f"{t} overridden: the 3 generals x 6 units structure must stay vanilla")
-if ("base_force_retinues_deployable_per_turn",) in mod_cv:
+if ("base_force_retinues_deployable_per_turn",) in mod_cv_all:
     errors.append("campaign_variables base_force_retinues_deployable_per_turn overridden")
 
 if errors:

@@ -39,6 +39,12 @@
 - F5 facts: generals are `unit:unit_class() == "com"` (CA advice scripts); player side is
   `bm:local_alliance()`; melee defence x0 and scalar_bracing are vanilla ability stat forms.
 
+- **F5 (routs, generals).** `tools/dbgen/rout.py`: shatter sooner (2 routs, 25%/35%
+  casualty thresholds), pursuit charge bonus x1.5, hidden abilities rout_slaughter and
+  command_collapse (60 s). Lua: `apoc3k_battle_rout.lua` (0.5 s scan, spatial grid),
+  `apoc3k_battle_command.lua` (retinue map by unit order, collapse on general death or
+  shatter, AI general retreat below 35% hp). 23 more Lua tests.
+
 ## Key findings that shape later features
 
 - Army supplies = military force morale (`campaign_variables_tables.military_force_morale_*`).
@@ -53,7 +59,10 @@
 
 ## Next
 
-- F5: rout slaughter, decapitation shock, AI general retreat (reuse apoc3k.battle + abilities.py).
+- F6: campaign DB (supplies, seasons, CAI weights). First campaign feature.
+- F5 notes for in-game testing: retinue mapping by unit order is the biggest risk (check
+  the logged mapping); reinforcement armies arriving mid-battle are not mapped; rout
+  slaughter re-trigger cadence and abilities on routing units are unverified.
 - In-game: run `docs/ingame-tests.md` section 0 (mod loads) when convenient.
 
 - Reviewer notes from F1: in F6 find a mechanism for Module 9 winter movement penalties and

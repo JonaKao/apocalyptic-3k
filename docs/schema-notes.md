@@ -159,4 +159,13 @@ engine, **not** which object it belongs to or its arguments; such rows say
 | hidden ability template (F4) | confirmed | db_key | unit_special_abilities_tables.3k_dlc04_ability_heavenly_grace, unit_abilities_tables.3k_dlc04_ability_heavenly_grace | rows copied for the mod's hidden abilities (tools/dbgen/abilities.py) |
 | ground fire positions (F4) | absent | - | - | burning ground is engine-internal; no script API lists burning terrain cells, so open-terrain containment and the "negative fire buildup projectile" test are not possible from script |
 | ability phase behaviour columns (F4) | confirmed | column | special_ability_phases_tables.cant_move, special_ability_phases_tables.unbreakable, special_ability_phases_tables.freeze_fatigue, special_ability_phases_tables.fatigue_change_ratio | set explicitly to neutral for every mod ability (the heavenly_grace template roots its targets) |
+| general units (F5) | confirmed | api | unit_class | `unit:unit_class() == "com"` identifies generals in 3k_battle_advice_unit_manager.lua |
+| player side (F5) | confirmed | api | local_alliance | `bm:local_alliance()` used by lib_battle_manager.lua get_player_alliance_num |
+| unit hit points (F5) | confirmed | api | unary_hitpoints | 0..1 share of the unit's hit points, lib_battle_script_unit.lua |
+| move order (F5) | confirmed | api | goto_location, release_control | `uc:goto_location(pos, should_run)` in CA battle scripts |
+| battle vector (F5) | confirmed | api | get_x, get_z | `v(x, z)` constructor and `:get_x()` / `:get_z()` in CA's battle libs |
+| BAI commander self-preservation (F5) | absent | - | - | battle_ai_parameters_tables holds only deployment, duel and retreat-ratio parameters; no commander-preservation weight; AI-4 is carried by the scripted retreat |
+| morale halving (F5) | substituted | db_key | modifiable_unit_stats_tables.stat_morale | vanilla abilities only ever use stat_morale with "add" (45 rows); command collapse uses a flat cut (decapitation.morale_penalty) |
+| shield block stat (F5) | confirmed | db_key | modifiable_unit_stats_tables.stat_missile_block_chance | used by 23 vanilla ability phases; rout slaughter sets it x0 |
+| bracing (F5) | confirmed | db_key | modifiable_unit_stats_tables.scalar_bracing | "charge resistance" for command collapse; 16 vanilla abilities use it with mult |
 | lua log file | confirmed | script | _lib/lib_mod_loader.lua | `ModLog()` writes `lua_mod_log.txt` in the game folder (truncates per environment); the mod appends to the same file itself |

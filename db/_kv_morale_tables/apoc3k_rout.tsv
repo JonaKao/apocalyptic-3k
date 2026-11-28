@@ -1,0 +1,5 @@
+key	value
+#_kv_morale_tables;0;db/_kv_morale_tables/apoc3k_rout	
+shatter_after_first_rout_if_casulties_higher_than	0.2500
+shatter_after_rout_count	2.0000
+shatter_after_second_rout_if_casulties_higher_than	0.3500

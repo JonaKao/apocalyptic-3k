@@ -1,0 +1,9 @@
+phase	value	stat	how
+#special_ability_phase_stat_effects_tables;3;db/special_ability_phase_stat_effects_tables/apoc3k_rout			
+apoc3k_ability_rout_slaughter	0.0000	stat_melee_defence	mult
+apoc3k_ability_rout_slaughter	0.3500	stat_armour	mult
+apoc3k_ability_rout_slaughter	0.8800	scalar_speed	mult
+apoc3k_ability_rout_slaughter	0.0000	stat_missile_block_chance	mult
+apoc3k_ability_command_collapse	0.5000	stat_melee_defence	mult
+apoc3k_ability_command_collapse	0.5000	scalar_bracing	mult
+apoc3k_ability_command_collapse	-20.0000	stat_morale	add

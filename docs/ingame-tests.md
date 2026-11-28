@@ -77,3 +77,25 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
      changes)
    - `[apoc3k] ERROR ability apoc3k_ability_fire_containment failed ...` means the ability
      trigger needs a different call
+
+## 3. Routs, lost generals and AI generals (F5: Modules 4, 5, AI-4)
+
+1. Custom Battle, open field, a balanced fight with cavalry on your side. Set
+   `log.verbose = true` in `config/config.lua` for this test (rebuild + reinstall), so the
+   retinue mapping is written to the log.
+2. **Routs:** break an enemy unit and chase it with cavalry. Routing men should die very
+   quickly while your cavalry is on them, and broken units should rarely come back
+   (they shatter after the 2nd rout, or after the 1st with heavy losses).
+3. **Lost general:** in a campaign battle (3 generals per army), kill one enemy general
+   (focus him with missiles/cavalry). His 6 units should waver and break more easily for
+   about a minute; the other generals' units should not.
+   Log: `[apoc3k] command: general N lost, command collapse on 6 units`.
+4. At battle start the log shows `[apoc3k] command: retinues mapped: 6 generals, 36 units`
+   (numbers depend on the armies) and, with verbose on, `general N -> a,b,c,...`. Compare
+   one line with the unit cards: are those the units listed under that general? Tell the
+   agent if not: the mapping by unit order would be wrong.
+5. **AI general:** wound an enemy general below about a third of his health. He should
+   turn and ride back toward his own lines.
+   Log: `[apoc3k] command: AI general N at 0.3x hp falls back`.
+6. Your own generals are never moved by the mod.
+7. Turn `log.verbose` back to `false` afterwards.

@@ -45,10 +45,10 @@
       "title": "F05 Rout slaughter, decapitation shock, AI general retreat (Modules 4, 5, AI-4)",
       "criteria": "Rally thresholds and pursuit speed DB changes; 0.5s routing scan with spatial pruning applying hidden rout slaughter bundle when an enemy is within 20m and removing it otherwise; general death/shatter detection applying 60s command collapse bundle to that general's retinue units only; BAI self-preservation DB weights and AI general disengage order below 35% HP; unit tests for each incl. retinue mapping and timers",
       "spec": "specs/master-spec.md",
-      "passes": false,
+      "passes": true,
       "added": "2026-11-28T19:59:14+01:00",
-      "passed_at": null,
-      "evidence": ""
+      "passed_at": "2026-11-28T21:05:08+01:00",
+      "evidence": "checks/f05_rout_db.py (shatter rules, pursuit bonus, two side-effect-free abilities on all units); 23 Lua tests (rout radius/grid/sides, retinue mapping, collapse once, 35% retreat, player untouched, hold release, reverse load order); reviewer PASS"
     },
     {
       "id": "F6",

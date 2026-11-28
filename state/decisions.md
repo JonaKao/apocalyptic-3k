@@ -121,3 +121,23 @@ Replaces the F1 plan of ground_type_to_stat_effects (empty in vanilla, semantics
 ## 2026-11-28: Fixed: battle modules independent of load order
 
 Module files look up shared tables at call time; apocalyptic_battle.lua starts the modules once on the first battle tick (bm:callback delay 0, a pattern CA uses), since core:load_mods file order is unverified. Covered by tests/lua/test_battle_load_order.lua (reverse order, double load). Reviewer PASS.
+
+## 2026-11-28: Command collapse morale: flat cut, not halving
+
+Abilities can only add to morale (vanilla uses stat_morale 'add' only), so 'morale cut in half' becomes a flat -20 (decapitation.morale_penalty); melee defence and bracing (charge resistance) are halved with mult. The ability lasts 60 s from one trigger (no re-application needed).
+
+## 2026-11-28: AI-4 BAI weights absent; scripted retreat only
+
+battle_ai_parameters_tables has no commander self-preservation weight (only deployment, duel and retreat ratios), so AI-4's DB part is dropped. The script orders each AI general (outside bm:local_alliance()) below 35% hp, once, to fall back 150 m directly away from the enemy's centre, holding control for 30 s before returning him to the AI; player generals are never touched.
+
+## 2026-11-28: Rout slaughter needs the engine to accept abilities on routing units
+
+The slaughter debuff is a hidden ability triggered on routing units. Whether the engine lets a routing unit receive an ability is unverified; if not, the in-game log shows applications but no effect, and the fallback would be kill-proportion damage via unitcontroller (not implemented yet, would be a new decision).
+
+## 2026-11-28: F3 check scoped to F3's files; cross-file key conflicts forbidden
+
+Not a weakening: F5 adds rally rows to _kv_morale_tables in its own file (apoc3k_rout), which the F3 check misread as unexpected F3 rows. The F3 check now inspects only the files tools/dbgen/battle.py writes, with the same strictness, and the F5 check verifies the new rows. To keep that safe, validate_db.py now also fails when two mod files override the same key of a table (tested in tests/py/test_tools.py). The army-structure guard still looks at every campaign_variables file.
+
+## 2026-11-28: Rally thresholds are in _kv_morale, not _kv_rules
+
+Spec Module 4 names _kv_rules for post-rout rally thresholds; the real keys (shatter_after_rout_count, shatter_after_*_rout_if_casulties_higher_than) are in _kv_morale_tables, so the override goes there.

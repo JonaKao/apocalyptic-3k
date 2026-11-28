@@ -1,0 +1,4 @@
+key	supersedes_ability	requires_effect_enabling	icon_name	overpower_option	type	video	uniqueness	is_unit_upgrade	is_hidden_in_ui	sort_order	allow_multiple_selection_ui	effect_type	ability_colour	is_hidden_in_custom_battle_selection
+#unit_abilities_tables;18;db/unit_abilities_tables/apoc3k_rout														
+apoc3k_ability_rout_slaughter		false	ep_ability_time_of_need		3k_dlc04_ability_heavenly_grace		3k_main_common	false	true	0	false	negative	water	true
+apoc3k_ability_command_collapse		false	ep_ability_time_of_need		3k_dlc04_ability_heavenly_grace		3k_main_common	false	true	0	false	negative	water	true

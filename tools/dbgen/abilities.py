@@ -42,15 +42,17 @@ NEUTRAL_PHASE = {"requested_stance": "", "unbreakable": "false", "cant_move": "f
 
 
 def hidden_ability(ctx, key, offset, stats, auto_deactivate=(), invalid_usage=(),
-                   fatigue_ratio=None, effect_type="negative"):
+                   fatigue_ratio=None, effect_type="negative", duration=None):
     """Return {table: [rows]} for one ability.
 
     key        mod ability key (apoc3k_...)
     offset     distinct small integer per ability, for a unique_id outside vanilla's range
     stats      {(stat, how): value}, how = "add" | "mult"
+    duration   seconds; default battle.effect_duration_s (short, re-applied each scan)
     """
     assert key.startswith("apoc3k_")
-    duration = ctx.cfg_get("battle.effect_duration_s")
+    if duration is None:
+        duration = ctx.cfg_get("battle.effect_duration_s")
     recharge = ctx.cfg_get("battle.ability_recharge_s")
     ua = next(r for r in ctx.vanilla("unit_abilities_tables").rows if r["key"] == TEMPLATE)
     usa = next(r for r in ctx.vanilla("unit_special_abilities_tables").rows if r["key"] == TEMPLATE)

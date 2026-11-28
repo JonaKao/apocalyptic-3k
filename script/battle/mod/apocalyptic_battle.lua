@@ -13,11 +13,13 @@ function apoc3k_battle_start()
 	end
 	apoc3k.battle_started = true
 	local started = {}
-	for _, name in ipairs({ "fire" }) do
+	for _, name in ipairs({ "fire", "rout", "command" }) do
 		local module = apoc3k[name]
 		if module and module.start then
-			module.start()
-			table.insert(started, name)
+			-- each module starts on its own, so one failure cannot stop the others
+			if apoc3k.safe("start " .. name, function() module.start() return true end)() then
+				table.insert(started, name)
+			end
 		else
 			apoc3k.error("battle module " .. name .. " not loaded")
 		end

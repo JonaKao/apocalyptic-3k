@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-28T20:56:39+01:00",
+  "at": "2026-11-28T21:05:07+01:00",
   "verdict": "pass",
-  "summary": "F4 met; minor: battle files depend on alphabetical load order",
-  "report": "# Review F4 (iteration 2): PASS\n\n- [minor] Battle files rely on alphabetical load order (apoc3k_battle_fire captures apoc3k.battle at load; apocalyptic_battle calls apoc3k.fire at load). Load order of core:load_mods is unconfirmed; wrong order silently disables containment.\n- [note] Re-trigger cadence (1.5 s active, 0.5 s recharge, 1 s scan) may flicker if the engine refuses re-trigger while active; add to in-game test.\n- [note] Unit controllers for every unit, release_control each scan; effect on AI armies untested.\n- [note] Failed containment trigger also skips shock that scan.\n- [note] Shock/containment apply to both sides.\nAll 9 checks pass.\n"
+  "summary": "F5 met; notes only (retinue order risk, re-trigger cadence)",
+  "report": "# Review F5 (iteration 1): PASS\n\nNotes only:\n- Retinue mapping assumes generals are followed by their units in army order (biggest in-game risk; in-game test step 4).\n- Reinforcement armies arriving later are not mapped.\n- Release test does not observe release_control / B.held clearing.\n- Rout slaughter re-trigger cadence unverified (same as F4).\n- stat_missile_block_chance lacked its own schema row.\n- Rally thresholds live in _kv_morale_tables, not the spec's _kv_rules (documented, no decision).\n- grid_cell >= pursuit_radius only enforced by a test.\nAll 10 checks pass.\n"
 }
