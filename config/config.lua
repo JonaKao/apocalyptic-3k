@@ -47,9 +47,25 @@ APOC3K_CONFIG = {
 		wood_min_threshold = 20.0,
 		containment_radius = 22.0,  -- metres (spec: 20-25)
 		scan_interval_ms = 1000,    -- 1.0 s scan
-		morale_penalty = -8,        -- morale while standing in / next to fire
-		fatigue_mult = 1.3,         -- extra fatigue near fire
+		-- The engine's own burning-ground phase (3k_main_vegetation_fire_spread: morale -10,
+		-- fatigue_change_ratio 0.05, an additive ratio) is scaled by these; the scripted
+		-- building-fire shock uses the same scaled values.
+		ground_morale_mult = 1.5,   -- morale hit in / next to flames (-10 -> -15)
+		fatigue_mult = 1.3,         -- extra fatigue in flames (ratio 0.05 -> 0.065)
 		containment_fire_resist = 25, -- fire resistance granted by the containment ability
+		containment_morale_bonus = 15, -- cancels the fire shock for units fighting the fire
+		shock_radius = 8.0,          -- metres: "in or adjacent to" a fire source
+		extinguish_after_s = 20,     -- seconds of containment that put out a burning building
+		extinguish_min_units = 2,    -- units containing at once for that to count
+	},
+
+	-- Battle scripts (shared) ----------------------------------------------------------
+	battle = {
+		-- hidden "effect bundle" abilities last a little longer than one scan and are
+		-- re-applied every scan while their condition holds, so they lapse quickly after
+		effect_duration_s = 1.5,
+		ability_recharge_s = 0.5,
+		unique_id_base = 2120000000, -- unique_id range for the mod's abilities (vanilla max 2119699978)
 	},
 
 	-- Module 3: High-Lethality Combat --------------------------------------------

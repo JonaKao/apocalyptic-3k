@@ -5,7 +5,8 @@ Each tests/lua/test_*.lua runs in a fresh Lua 5.1 state with, in order:
   script/_lib/mod/*.lua, then the test file.
 A test file declares tests with  test("name", function() ... end)  and may use
 assert_eq(actual, expected, msg), assert_near(actual, expected, tol, msg), assert_true(v, msg).
-The test file names which mod scripts it needs with  require_mod("script/battle/mod/x.lua").
+The test file names which mod scripts it needs with  require_mod("script/battle/mod/x.lua")
+(reloaded before every test), or loads one immediately with  load_file("...").
 
     python3 tests/run_lua_tests.py            # all tests
     python3 tests/run_lua_tests.py fire       # only files whose name contains "fire"
@@ -73,6 +74,7 @@ def run_file(test_file):
             load(rt, ROOT / rel)
 
     rt.globals().require_mod = require_mod
+    rt.globals().load_file = lambda rel: load(rt, ROOT / rel)  # load now, unconditionally
     load(rt, ROOT / "config" / "config.lua")
     for f in sorted((ROOT / "script" / "_lib" / "mod").glob("*.lua")):
         load(rt, f)

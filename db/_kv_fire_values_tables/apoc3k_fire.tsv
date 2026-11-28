@@ -1,0 +1,13 @@
+key	value
+#_kv_fire_values_tables;0;db/_kv_fire_values_tables/apoc3k_fire	
+building_ignition_damp_modifier	0.1250
+fire_damage_building_modifier	112.5000
+fire_intensity_increase	0.2000
+fire_propagation_distance	18.0000
+flammable_object_propagation_frequency	250.0000
+ground_ignition_damp_modifier	0.2500
+smoking_ignition_threshold_percentage	0.2500
+vegetation_catch_fire_chance	0.4000
+vegetation_propagate_chance_from_smoke_to_fire	0.0180
+vegetation_propagation_chance	0.4000
+vegetation_propagation_frequency	250.0000

@@ -24,6 +24,21 @@
   bonus, fatigue rates and Tired/Exhausted penalties. `checks/f03_battle_db.py` recomputes all
   of it independently and guards the army structure tables.
 
+- **F4 (fire).** `tools/dbgen/fire.py`: faster/longer fire spread, easier ignition, fire
+  damages troops, grass/scrub/wood ignite; hidden abilities `apoc3k_ability_fire_containment`
+  and `apoc3k_ability_fire_shock` on every land unit (`tools/dbgen/abilities.py`, from CA's
+  heavenly_grace rows). Battle Lua: `apoc3k_battle_common.lua` (unit index, per-unit
+  controllers, ability trigger), `apoc3k_battle_fire.lua` (1 s scan, shock, containment,
+  extinguish), `apocalyptic_battle.lua` (start at load). 17 Lua fire tests.
+  Limit: only burning buildings are visible to scripts (ground fire is DB-only). Ground
+  fire morale/fatigue via the engine's 3k_main_vegetation_fire_spread phase. Hidden
+  abilities set every behaviour column explicitly (template rooted units). Battle modules
+  start on the first tick, independent of file load order.
+- F4 notes for in-game testing: ability re-trigger cadence may flicker; unit controllers
+  on every unit (release_control each scan) may affect AI armies; bm:callback(0) timing.
+- F5 facts: generals are `unit:unit_class() == "com"` (CA advice scripts); player side is
+  `bm:local_alliance()`; melee defence x0 and scalar_bracing are vanilla ability stat forms.
+
 ## Key findings that shape later features
 
 - Army supplies = military force morale (`campaign_variables_tables.military_force_morale_*`).
@@ -38,7 +53,7 @@
 
 ## Next
 
-- F4: fire DB tuning + battle fire-containment script (first battle Lua; add battle mocks).
+- F5: rout slaughter, decapitation shock, AI general retreat (reuse apoc3k.battle + abilities.py).
 - In-game: run `docs/ingame-tests.md` section 0 (mod loads) when convenient.
 
 - Reviewer notes from F1: in F6 find a mechanism for Module 9 winter movement penalties and

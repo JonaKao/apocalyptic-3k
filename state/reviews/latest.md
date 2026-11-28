@@ -1,9 +1,8 @@
-# Review F3 (iteration 1): PASS
+# Review F4 (iteration 2): PASS
 
-- [minor] Fatigue inversion: Tired melee defence 0.9 but Very Tired has no row (1.0), Exhausted 0.6; Tired speed 0.75 equals Very Tired 0.75. Check only tests speed monotonicity.
-- [note] scale.spacing_mult 0.9 makes formations denser; spec says scale spacing so dense formations do not stall pathfinding. Confirm with the human.
-- [note] Spec 240/60 -> 360/90 reinterpreted as vanilla 160/40 x 1.5 (recorded).
-- [note] Per-row rounding gives 238/58 for some units (within tolerance).
-- [note] f03 check repeats the generator's selection logic.
-- [note] db/ holds derived copies of vanilla rows (needed for overrides).
-All 8 checks pass; config tampering makes f03 fail.
+- [minor] Battle files rely on alphabetical load order (apoc3k_battle_fire captures apoc3k.battle at load; apocalyptic_battle calls apoc3k.fire at load). Load order of core:load_mods is unconfirmed; wrong order silently disables containment.
+- [note] Re-trigger cadence (1.5 s active, 0.5 s recharge, 1 s scan) may flicker if the engine refuses re-trigger while active; add to in-game test.
+- [note] Unit controllers for every unit, release_control each scan; effect on AI armies untested.
+- [note] Failed containment trigger also skips shock that scan.
+- [note] Shock/containment apply to both sides.
+All 9 checks pass.

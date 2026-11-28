@@ -10,9 +10,11 @@ cut down; armies that wobble when their general falls; scarce supplies and suppl
 that can be cut; regions left devastated by big battles and sacks; hard winters; and
 Yellow Turban armies that live off high-Fervor land. AI guardrails keep the AI coping.
 
-**Status:** F1-F3 done. The mod builds and loads, and changes battles: units 1.5x bigger
+**Status:** F1-F4 done. The mod builds and loads, and changes battles: units 1.5x bigger
 (about 240 infantry / 60 cavalry on Ultra), deadlier melee and missiles, heavier cavalry
-charges, faster and harsher fatigue. Fire, routs, generals and the campaign come with F4-F10. What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
+charges, faster and harsher fatigue. Fire spreads faster over grass and scrub and hurts
+troops; idle troops next to a burning building fight the fire and can put it out. Routs,
+generals and the campaign come with F5-F10. What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
 `features.json` (F1-F11).
 
 ## How to run
@@ -43,7 +45,11 @@ Then start the game launcher, open **Mods**, tick **apocalyptic_3k** and press *
   `script/_lib/mod/apoc3k_config.lua` and also read by `tools/gen_db.py`
 - `script/_lib/mod/apoc3k_core.lua`: shared logger (`lua_mod_log.txt`), pcall-wrapped
   listeners and timers, config access; loaded in battle and campaign
-- `script/battle/mod/`, `script/campaign/mod/`: the Lua game logic (from F4 on)
+- `script/battle/mod/apocalyptic_battle.lua`: battle entry point; starts the modules
+  (`apoc3k_battle_common.lua` helpers, `apoc3k_battle_fire.lua` fire scan)
+- `tools/dbgen/abilities.py`: hidden unit abilities, the battle stand-in for effect bundles
+  (3K battle scripts cannot apply effect bundles)
+- `script/campaign/mod/`: campaign logic (from F7 on)
 - `tools/gen_db.py` + `tools/dbgen/*.py`: write `db/` (never edit `db/` by hand);
   `dbgen/battle.py` = unit scale, spacing, lethality, cavalry, fatigue
 - `build.py`: generates `db/`, then packs everything into `dist/apocalyptic_3k.pack` with RPFM
@@ -65,6 +71,7 @@ Every change must pass these before it is committed:
 - **Lua unit tests (mock game API)**: `python3 tests/run_lua_tests.py`
 - **DB overrides valid against 3K schema**: `python3 checks/validate_db.py`
 - **F3 battle DB = vanilla x config**: `python3 tools/gen_db.py && python3 checks/f03_battle_db.py`
+- **F4 fire DB + hidden abilities**: `python3 tools/gen_db.py && python3 checks/f04_fire_db.py`
 - **Build pack and verify contents**: `python3 checks/build_check.py`
 <!-- aaf:checks:end -->
 
@@ -73,6 +80,7 @@ Every change must pass these before it is committed:
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
+- 2026-11-28: F4: Fire DB tuning and battle containment script (Module 2) (2 attempts, review passed)
 - 2026-11-28: F3: Battle DB: scale, lethality, fatigue (Modules 1, 3, 6) (review passed)
 - 2026-11-28: F2: Scaffold, config.lua and build pipeline (2 attempts, review passed)
 - 2026-11-28: F1: Toolchain and schema discovery (3 attempts, review passed)

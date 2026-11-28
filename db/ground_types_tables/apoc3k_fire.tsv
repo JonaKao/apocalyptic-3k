@@ -1,0 +1,5 @@
+selection_cursor	standard_cursor	type	penalty_immune_attribute	burn_rate	audio_type	minimum_threshold	dirt_accumulation_per_second	colour_hex
+#ground_types_tables;9;db/ground_types_tables/apoc3k_fire								
+		grass		1.0000	earth	0.0000	0.0001	00FF00
+		scrub		1.0000	earth	20.0000	0.0010	ACE1AF
+		wooden_floor		1.0000	wood	20.0000	0.0010	FF6464

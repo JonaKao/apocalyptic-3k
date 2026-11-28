@@ -48,3 +48,32 @@ Set the game's **Unit size** option (Options > Graphics, or the battle settings)
 
 Stress test (optional): in `config/config.lua` set `scale.profile = "stress"` (2x: about 320
 infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back afterwards.
+
+## 2. Fire: faster spread and troops fighting it (F4: Module 2)
+
+1. Custom Battle on a map with dry **grass** and some wooden buildings (a village or a
+   settlement battle with wooden walls/houses). Give yourself a unit of fire arrows or a unit
+   with a fire ability, and a few spare infantry units.
+2. Set fire to the grass: it should spread clearly faster and farther than in vanilla, also
+   over open grass and scrub, not only in forests. Units standing in it lose men.
+3. Set fire to a wooden building. Move **two** idle infantry units (not fighting) next to it
+   (within about 20 m) and leave them there for about half a minute.
+   Expected: the building fire goes out, and `lua_mod_log.txt` shows
+   `[apoc3k] fire: building N extinguished by 2 units`.
+4. Do the same while the units are fighting in melee next to the fire: the fire should
+   **not** go out.
+5. While units stand next to a burning building, order them to move away: they must obey
+   at once. (If they are stuck in place, or keep stopping, tell the agent: the hidden
+   abilities would be interfering with orders.)
+   Also watch the morale of a unit standing next to a burning building for half a minute:
+   it should stay steady. If it visibly jumps up and down every second or two, tell the
+   agent (the hidden effects would be lapsing between re-applications).
+6. Walk a unit into burning grass: its morale should drop noticeably and it should tire
+   faster than in vanilla.
+7. Open `lua_mod_log.txt` and tell the agent about these lines if present:
+   - `[apoc3k] battle modules started: fire` (expected at every battle start)
+   - `[apoc3k] fire: building fire state not readable from script` means the engine does
+     not expose building fire to scripts; containment then does nothing (fire spread still
+     changes)
+   - `[apoc3k] ERROR ability apoc3k_ability_fire_containment failed ...` means the ability
+     trigger needs a different call

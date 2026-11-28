@@ -35,10 +35,10 @@
       "title": "F04 Fire: DB tuning and battle containment script (Module 2)",
       "criteria": "Fire spread/ignition/burn/flammability and fire morale/fatigue DB changes from config; apocalyptic_battle.lua 1.0s timer scanning units; containment when not in melee, not routing, within R of burning building/ground; building fire reduction via real API if exposed; terrain path tests negative-fire approach else applies apoc3k fire containment effect bundle; immediate removal on melee; unit tests for each condition and lockout",
       "spec": "specs/master-spec.md",
-      "passes": false,
+      "passes": true,
       "added": "2026-11-28T19:59:14+01:00",
-      "passed_at": null,
-      "evidence": ""
+      "passed_at": "2026-11-28T20:58:42+01:00",
+      "evidence": "checks/f04_fire_db.py (fire kv, troop damage, ground types, burning-ground phase, two side-effect-free hidden abilities on all units); 19 Lua tests incl. radius, melee lockout, routing, shock, extinguish, missing API, reverse load order; reviewer PASS"
     },
     {
       "id": "F5",

@@ -4,3 +4,5 @@
 {"at": "2026-11-28T20:30:11+01:00", "verdict": "fail", "summary": "Core API names missing from schema-notes; load log expectations wrong"}
 {"at": "2026-11-28T20:33:53+01:00", "verdict": "pass", "summary": "F2 met; minor: raw-callback lint bypass via get_bm()"}
 {"at": "2026-11-28T20:41:58+01:00", "verdict": "pass", "summary": "F3 met; minor: fatigue defence inversion at Very Tired"}
+{"at": "2026-11-28T20:52:44+01:00", "verdict": "fail", "summary": "Copied cant_move roots units; ground fire morale/fatigue missing"}
+{"at": "2026-11-28T20:56:39+01:00", "verdict": "pass", "summary": "F4 met; minor: battle files depend on alphabetical load order"}

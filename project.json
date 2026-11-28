@@ -40,6 +40,11 @@
       "timeout": 300
     },
     {
+      "name": "F4 fire DB + hidden abilities",
+      "cmd": "python3 tools/gen_db.py && python3 checks/f04_fire_db.py",
+      "timeout": 300
+    },
+    {
       "name": "Build pack and verify contents",
       "cmd": "python3 checks/build_check.py",
       "timeout": 600

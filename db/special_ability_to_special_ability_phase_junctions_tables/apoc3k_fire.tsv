@@ -1,0 +1,4 @@
+order	phase	special_ability
+#special_ability_to_special_ability_phase_junctions_tables;1;db/special_ability_to_special_ability_phase_junctions_tables/apoc3k_fire		
+1	apoc3k_ability_fire_containment	apoc3k_ability_fire_containment
+1	apoc3k_ability_fire_shock	apoc3k_ability_fire_shock

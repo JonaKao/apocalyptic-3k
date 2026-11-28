@@ -1,0 +1,5 @@
+phase	value	stat	how
+#special_ability_phase_stat_effects_tables;3;db/special_ability_phase_stat_effects_tables/apoc3k_fire			
+apoc3k_ability_fire_containment	25.0000	stat_resistance_flame	add
+apoc3k_ability_fire_containment	15.0000	stat_morale	add
+apoc3k_ability_fire_shock	-15.0000	stat_morale	add

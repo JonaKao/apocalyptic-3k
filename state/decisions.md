@@ -97,3 +97,27 @@ Summing land_units_templates shows standard cavalry at 40 riders (infantry 160).
 ## 2026-11-28: Fixed: fatigue penalties monotonic
 
 Added Very Tired speed/defence (0.70/0.75) between Tired (0.78/0.90) and Exhausted (0.60/0.60); Very Tired is changed too because 'steepen Tired/Exhausted' otherwise leaves an inversion. f03 check now requires speed and melee defence to be non-increasing over all levels and strictly falling Tired > Very Tired > Exhausted. Reviewer PASS.
+
+## 2026-11-28: Fire containment only around burning buildings
+
+Spec Module 2 wants containment near burning buildings or burning ground. Burning terrain is engine-internal with no script API (no positions), so the open-terrain path and the spec's 'test a negative-fire-buildup dummy projectile' experiment cannot be done from script, and the projectile test needs in-game experimentation the agent cannot run. Ground fire is instead made faster and deadlier through the DB, and containment works around burning buildings. Revisit if the in-game test shows a usable fire API.
+
+## 2026-11-28: Building fire: extinguish after sustained containment
+
+No API reduces a building's fire buildup gradually; the only candidate is change_on_fire (exe identifier). Containment therefore puts a building out after fire.extinguish_min_units units contain it continuously for fire.extinguish_after_s seconds; the timer resets if they stop. Probed with pcall; if the call is missing it logs once.
+
+## 2026-11-28: Combat lockout through engine ability flags
+
+The containment ability carries the engine's own auto-deactivate flags engaged_in_melee and unit_is_routing (and invalid-usage engaged_in_melee), so it switches off the instant a unit enters melee, without waiting for the next 1 s scan; the script also skips units in melee or routing.
+
+## 2026-11-28: Hidden abilities: every behaviour column set explicitly
+
+The heavenly_grace template roots its targets (cant_move=true) and is a unit upgrade; copying it unchanged would freeze every unit near a fire. tools/dbgen/abilities.py now sets every behavioural column of unit_abilities, unit_special_abilities and the phase to neutral values, and checks/abilities_common.py verifies them, with the critical ones (cant_move, unbreakable, freeze_fatigue, requested_stance, damage, heal, affects_enemies, clear_current_order, is_unit_upgrade) written out independently of the generator.
+
+## 2026-11-28: Ground fire morale/fatigue via the engine's burning-ground phase
+
+Replaces the F1 plan of ground_type_to_stat_effects (empty in vanilla, semantics unknown). The engine applies 3k_main_vegetation_fire_spread (morale -10, fatigue_change_ratio 0.05) to units in burning vegetation; the mod scales its morale by fire.ground_morale_mult (1.5) and its fatigue ratio by fire.fatigue_mult (1.3). fatigue_change_ratio is treated as additive (0.0 in 292/296 vanilla phases), so the multiplier applies to the vanilla ratio, not to 1.0. The scripted building-fire shock uses the same values.
+
+## 2026-11-28: Fixed: battle modules independent of load order
+
+Module files look up shared tables at call time; apocalyptic_battle.lua starts the modules once on the first battle tick (bm:callback delay 0, a pattern CA uses), since core:load_mods file order is unverified. Covered by tests/lua/test_battle_load_order.lua (reverse order, double load). Reviewer PASS.
