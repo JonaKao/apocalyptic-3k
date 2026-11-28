@@ -10,8 +10,8 @@ cut down; armies that wobble when their general falls; scarce supplies and suppl
 that can be cut; regions left devastated by big battles and sacks; hard winters; and
 Yellow Turban armies that live off high-Fervor land. AI guardrails keep the AI coping.
 
-**Status:** toolchain ready and the game's data verified (F1); the mod itself is not
-built yet. What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
+**Status:** toolchain, game-data checks and the build pipeline work (F1, F2). The mod
+builds and loads, but no gameplay changes are in it yet (they come with F3-F10). What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
 `features.json` (F1-F11).
 
 ## How to run
@@ -25,15 +25,28 @@ One-time setup (Windows, Python 3.12):
    (read only; takes a few minutes). Set `APOC3K_GAME_DIR` if the game is not in the
    default Steam folder.
 
-The mod is not built yet. When it is: `python3 build.py`, then `python3 install.py`, then
-enable *apocalyptic_3k* in the game launcher's Mods tab.
+Build and install:
+
+```
+python3 build.py        # regenerates db/ from config/config.lua, writes dist/apocalyptic_3k.pack
+python3 install.py      # copies the pack into the game's data folder
+```
+
+Then start the game launcher, open **Mods**, tick **apocalyptic_3k** and press **Play**.
+`python3 install.py --uninstall` removes it again. How to check it works in game:
+`docs/ingame-tests.md`. To change balance, edit `config/config.lua` and rebuild.
 
 ## How it is built
 
-- `config/config.lua`: every tuning number, in one place
-- `db/`: database table overrides (TSV), generated from vanilla data x config
-- `script/battle/mod/`, `script/campaign/mod/`: the Lua game logic
-- `build.py`: packs everything into `dist/apocalyptic_3k.pack` with RPFM
+- `config/config.lua`: every tuning number, in one place. Packed as
+  `script/_lib/mod/apoc3k_config.lua` and also read by `tools/gen_db.py`
+- `script/_lib/mod/apoc3k_core.lua`: shared logger (`lua_mod_log.txt`), pcall-wrapped
+  listeners and timers, config access; loaded in battle and campaign
+- `script/battle/mod/`, `script/campaign/mod/`: the Lua game logic (from F4 on)
+- `tools/gen_db.py` + `tools/dbgen/*.py`: write `db/` (never edit `db/` by hand)
+- `build.py`: generates `db/`, then packs everything into `dist/apocalyptic_3k.pack` with RPFM
+- `install.py`: copies the pack into the game (only that one file)
+- `tests/`: offline Lua tests against a mock game API (`tests/run_lua_tests.py`) and tool tests
 - `tools/rpfm_client.py`: talks to the RPFM server (RPFM 5 has no command-line tool)
 - `tools/extract_vanilla.py`: copies vanilla tables, scripts and API names into `vanilla/`
 - `docs/schema-notes.md`: every table, event and API name the mod relies on, checked
@@ -45,6 +58,11 @@ Every change must pass these before it is committed:
 
 - **Spec coverage and asset rules**: `python3 checks/spec_coverage.py`
 - **F1 toolchain and verified spec names**: `python3 checks/f01_schema.py`
+- **Lua compile and script rules**: `python3 checks/lua_lint.py`
+- **Build tool tests (validator, generator)**: `python3 -m unittest discover -s tests/py -q`
+- **Lua unit tests (mock game API)**: `python3 tests/run_lua_tests.py`
+- **DB overrides valid against 3K schema**: `python3 checks/validate_db.py`
+- **Build pack and verify contents**: `python3 checks/build_check.py`
 <!-- aaf:checks:end -->
 
 ## History
@@ -52,5 +70,6 @@ Every change must pass these before it is committed:
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
+- 2026-11-28: F2: Scaffold, config.lua and build pipeline (2 attempts, review passed)
 - 2026-11-28: F1: Toolchain and schema discovery (3 attempts, review passed)
 <!-- aaf:history:end -->

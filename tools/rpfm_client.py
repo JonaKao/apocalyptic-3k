@@ -68,6 +68,23 @@ class Rpfm:
 
     # --- WebSocket plumbing -------------------------------------------------
     def __enter__(self):
+        # The server exits shortly after its last session disconnects; a client that
+        # connects in that window gets reset. Retry, restarting the server if needed.
+        last = None
+        for attempt in range(8):
+            try:
+                return self._connect()
+            except (OSError, RpfmError) as e:
+                last = e
+                try:
+                    self.sock.close()
+                except Exception:
+                    pass
+                self.buf, self.session_id = b"", None
+                time.sleep(1.0 + attempt)
+        raise RpfmError({"message": f"could not connect to the RPFM server: {last}"})
+
+    def _connect(self):
         ensure_server()
         self.sock = socket.create_connection((HOST, PORT), timeout=self.timeout)
         key = base64.b64encode(os.urandom(16)).decode()
@@ -90,10 +107,10 @@ class Rpfm:
         return self
 
     def __exit__(self, *exc):
-        try:
-            self.call("session.disconnect")
-        except Exception:
-            pass
+        # Deliberately no session.disconnect: the server exits when its last session is
+        # disconnected, which races with the next tool connecting (build.py followed by
+        # build_check.py). Without it the session expires after 5 minutes and the server
+        # stays up between back-to-back commands. Packs are always closed by the callers.
         try:
             self.sock.close()
         except Exception:

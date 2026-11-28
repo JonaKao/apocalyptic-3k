@@ -1,8 +1,8 @@
-# Review F1 (iteration 3): PASS
+# Review F2 (iteration 2): PASS
 
-Notes only (no blocker/major/minor):
-- exe-identifier matches prove little for generic names; later features must not treat those rows as proof.
-- Extraction checked by counts; specific tables via schema-notes rows.
-- Module 9 winter movement penalty and dry-season battle flammability have no mechanism recorded yet; look at season_attritions_tables, battle_weather_types_tables, campaign_ground_types_climate_overrides_tables in F6.
-- New mod keys (supply_line_severed, rout_slaughter_debuff) need the apoc3k_ prefix.
-- rpfm_server instead of rpfm_cli: fair change, recorded.
+- [minor] checks/lua_lint.py RAW_CALLS only matches literal `bm:`; `get_bm():repeat_callback(...)` bypasses the pcall rule.
+- [note] number rule cuts at first `--` before stripping strings ("--" inside a string hides later numbers).
+- [note] no config key for battle reinforcement timers (dropped by decision; revisit in F3).
+- [note] README checks block regenerates on commit.
+- [note] rpfm_client sessions wait for the 5-minute timeout (documented).
+All 7 checks pass; lint/validator negative probes behave.

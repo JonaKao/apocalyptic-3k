@@ -2,11 +2,13 @@
 
     python3 tools/extract_vanilla.py          # extract everything missing
     python3 tools/extract_vanilla.py --force  # re-extract
+    python3 tools/extract_vanilla.py --schema # (re)write only vanilla/schema/
 
 Writes:
     vanilla/db/<table>/<file>.tsv     every DB table of database.pack, as RPFM TSV
     vanilla/script/...                every Lua script of the game's data packs
     vanilla/api/exe_identifiers.txt   identifier strings of Three_Kingdoms.exe (API discovery)
+    vanilla/schema/<table>.json       column definitions + version of every table (RPFM 3K schema)
     vanilla/manifest.json             what was extracted, from which pack, table versions
 Never saves or modifies a game pack.
 """
@@ -16,7 +18,7 @@ import shutil
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from rpfm_client import GAME_DIR, GAME_KEY, ROOT, Rpfm  # noqa: E402
+from rpfm_client import GAME_DIR, GAME_KEY, ROOT, Rpfm, RpfmError  # noqa: E402
 
 OUT = ROOT / "vanilla"
 # Packs scanned for scripts. Localisation, audio, models, terrain etc. are skipped.
@@ -44,11 +46,48 @@ def exe_identifiers():
     print(f"exe: {len(words)} identifiers")
 
 
+def dump_schema(r=None):
+    """Column definitions of every vanilla table, for offline validation of DB overrides."""
+    manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
+    out = OUT / "schema"
+    out.mkdir(parents=True, exist_ok=True)
+
+    def run(r):
+        r.job("session.set_game", game=GAME_KEY, rebuild_dependencies=False)
+        p = r.call("pack.open", paths=[str(GAME_DIR / "data" / "database.pack")], lazy_loading=True)
+        try:
+            skipped = []
+            for table, files in sorted(manifest["db"].items()):
+                try:
+                    info = r.call("table.info", file={"source": {"pack": p["key"]}, "path": files[0]})
+                except RpfmError as e:
+                    skipped.append(f"{table}: {e}")
+                    continue
+                cols = [{k: c[k] for k in ("name", "field_type", "is_key", "is_reference",
+                                           "default_value")} for c in info["columns"]]
+                (out / f"{table}.json").write_text(json.dumps(
+                    {"table": table, "version": info["version"], "columns": cols}, indent=1),
+                    encoding="utf-8")
+        finally:
+            r.call("pack.close", pack=p["key"])
+        (out / "_skipped.txt").write_text("\n".join(skipped), encoding="utf-8")
+        print(f"schema: {len(manifest['db']) - len(skipped)} table definitions, "
+              f"{len(skipped)} undecodable (listed in vanilla/schema/_skipped.txt)")
+
+    if r is None:
+        with Rpfm(timeout=1800) as r2:
+            run(r2)
+    else:
+        run(r)
+
+
 def main(force=False):
     manifest_path = OUT / "manifest.json"
     if manifest_path.exists() and not force:
         if not (OUT / "api" / "exe_identifiers.txt").exists():
             exe_identifiers()
+        if not (OUT / "schema").is_dir():
+            dump_schema()
         print("vanilla/ already extracted (use --force to redo)")
         return
     if force and OUT.exists():
@@ -85,8 +124,12 @@ def main(force=False):
             r.call("pack.close", pack=p["key"])
     exe_identifiers()
     manifest_path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    dump_schema()
     print(f"done: {len(manifest['db'])} tables, {len(manifest['scripts'])} scripts in {OUT}")
 
 
 if __name__ == "__main__":
-    main(force="--force" in sys.argv)
+    if "--schema" in sys.argv:
+        dump_schema()
+    else:
+        main(force="--force" in sys.argv)

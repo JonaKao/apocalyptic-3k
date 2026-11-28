@@ -1,3 +1,5 @@
 {"at": "2026-11-28T20:15:55+01:00", "verdict": "fail", "summary": "cm:model() not verified in schema-notes; progress.md stale"}
 {"at": "2026-11-28T20:18:34+01:00", "verdict": "fail", "summary": "Several spec deviations not recorded with aaf.py decide"}
 {"at": "2026-11-28T20:20:04+01:00", "verdict": "pass", "summary": "F1 met: toolchain, extraction, 72 verified spec names, deviations recorded"}
+{"at": "2026-11-28T20:30:11+01:00", "verdict": "fail", "summary": "Core API names missing from schema-notes; load log expectations wrong"}
+{"at": "2026-11-28T20:33:53+01:00", "verdict": "pass", "summary": "F2 met; minor: raw-callback lint bypass via get_bm()"}

@@ -77,3 +77,15 @@ No battle API links a unit to its general. Module 5 groups each army's units by 
 ## 2026-11-28: cm:model() and pooled_resource_manager() spelled differently in 3K
 
 3K uses cm:query_model() (read) and cm:modify_model() (write); cm:model() appears in no CA script. Pooled resources are read with <interface>:pooled_resources():resource(key):value() and changed through cm:modify_model():get_modify_pooled_resource_manager(...).
+
+## 2026-11-28: db/ fully generated; validator from dumped schema
+
+gen_db.py deletes and rewrites db/ on every build, so config.lua stays the single source of truth; generators live per feature in tools/dbgen/. Validation runs offline against vanilla/schema/*.json dumped once from RPFM (faster and testable without the server); references into engine enum tables that the game packs do not ship are reported as unverifiable rather than failed.
+
+## 2026-11-28: Own append logger; announce at file load
+
+CA's ModLog truncates lua_mod_log.txt on its first call per script environment, which would erase battle diagnostics when the campaign loads, so apoc3k.log appends to the same file itself and echoes to out(). The battle mod loader never calls per-file constructors, so the core announces itself when the file loads (guarded against a second call from the campaign's execute_mods); battle scripts in F4/F5 must start work at file load too.
+
+## 2026-11-28: Fixed: raw-callback lint bypass
+
+RAW_CALLS now matches add_listener/repeat_callback/callback/watch/add_timer on any receiver (get_bm(), aliases), and strings are stripped before comments so '--' inside a string no longer hides numbers; covered by tests/py/test_lint.py. Reviewer PASS.

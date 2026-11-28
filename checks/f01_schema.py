@@ -43,7 +43,8 @@ REQUIRED = [
     "current season", "battle_manager", "battle timer", "unit is_in_melee",
     "unit is_routing", "unit position", "building fire api", "battle unit effect mechanism",
     "general death detection", "retinue mapping", "ai general move order",
-    "campaign move order", "campaign stance change", "lua log file", "cm:model",
+    "campaign move order", "campaign stance change", "lua log file", "cm:model", "core add_listener", "core is_battle", "battle one-shot timer",
+    "mod constructor in battle",
     "column ",
 ]
 

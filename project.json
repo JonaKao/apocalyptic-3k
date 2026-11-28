@@ -13,6 +13,31 @@
       "name": "F1 toolchain and verified spec names",
       "cmd": "python3 checks/f01_schema.py",
       "timeout": 120
+    },
+    {
+      "name": "Lua compile and script rules",
+      "cmd": "python3 checks/lua_lint.py",
+      "timeout": 60
+    },
+    {
+      "name": "Build tool tests (validator, generator)",
+      "cmd": "python3 -m unittest discover -s tests/py -q",
+      "timeout": 300
+    },
+    {
+      "name": "Lua unit tests (mock game API)",
+      "cmd": "python3 tests/run_lua_tests.py",
+      "timeout": 120
+    },
+    {
+      "name": "DB overrides valid against 3K schema",
+      "cmd": "python3 checks/validate_db.py",
+      "timeout": 300
+    },
+    {
+      "name": "Build pack and verify contents",
+      "cmd": "python3 checks/build_check.py",
+      "timeout": 600
     }
   ]
 }

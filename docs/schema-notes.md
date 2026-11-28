@@ -53,10 +53,16 @@ engine, **not** which object it belongs to or its arguments; such rows say
    supply, attrition or season. The AI-1 intent is carried by the Lua guardrails (AI-3)
    plus generic risk/aggression variables, chosen in F06.
 9. **Mod script loading.** CA's `lib_mod_loader.lua` loads `script/_lib/mod/`, then
-   `script/campaign/mod/` (campaign) or `script/battle/mod/` (battle), and calls the
-   function named after each file. The shared config is therefore packed as
-   `script/_lib/mod/apoc3k_config.lua` from `config/config.lua`. `ModLog()` writes to
-   `lua_mod_log.txt` in the game folder.
+   `script/campaign/mod/` (campaign) or `script/battle/mod/` (battle). Only in campaign does
+   it then call `core:execute_mods(context)` (on `FirstTickAfterWorldCreated`), which runs the
+   function named after each file. In battle it only calls `core:load_mods`, and nothing in
+   vanilla shows the per-file function being run there. So battle scripts must start their
+   work when the file loads, not in that function. The shared config is packed as
+   `script/_lib/mod/apoc3k_config.lua` from `config/config.lua`.
+10. **Logging.** CA's `ModLog()` opens `lua_mod_log.txt` with "w" (truncating it) on its first
+   call in every script environment, so battle lines would vanish when the campaign starts.
+   The mod therefore appends to `lua_mod_log.txt` itself (`io.open(..., "a")`) and also
+   echoes each line to the dev console with `out()`.
 
 ## Name table
 
@@ -133,4 +139,9 @@ engine, **not** which object it belongs to or its arguments; such rows say
 | column effects junction | confirmed | column | effect_bundles_to_effects_junctions_tables.effect_bundle_key, effect_bundles_to_effects_junctions_tables.effect_key, effect_bundles_to_effects_junctions_tables.effect_scope, effect_bundles_to_effects_junctions_tables.value, effect_bundles_tables.bundle_target | used by every new apoc3k bundle |
 | column abilities | confirmed | column | unit_abilities_tables.is_hidden_in_ui, special_ability_phase_stat_effects_tables.stat, special_ability_phase_stat_effects_tables.value, special_ability_phase_stat_effects_tables.how, special_ability_phases_tables.duration | battle effect substitute |
 | column fatigue effects | confirmed | column | unit_fatigue_effects_tables.fatigue_level, unit_fatigue_effects_tables.stat, unit_fatigue_effects_tables.value | Module 6 |
-| lua log file | confirmed | script | _lib/lib_mod_loader.lua | `ModLog()` writes `lua_mod_log.txt` in the game folder |
+| core add_listener | confirmed | api | add_listener | `core:add_listener(name, event, condition, callback, persistent)` in lib_mod_loader.lua and CA campaign scripts |
+| core is_battle / is_campaign | confirmed | api | is_battle, is_campaign | `core:is_campaign()` / `core:is_battle()` select the branch in lib_mod_loader.lua |
+| battle one-shot timer | confirmed | api | callback | `battle_manager:callback(fn, ms, name)` defined at lib_battle_manager.lua:1219 (377 CA uses) |
+| mod constructor in battle | absent | - | - | battle branch of lib_mod_loader.lua calls only core:load_mods, not execute_mods; battle scripts start at file load |
+| dev console output | confirmed | api | out | `out(text)` used throughout CA scripts |
+| lua log file | confirmed | script | _lib/lib_mod_loader.lua | `ModLog()` writes `lua_mod_log.txt` in the game folder (truncates per environment); the mod appends to the same file itself |

@@ -15,10 +15,10 @@
       "title": "F02 Scaffold, config.lua and build pipeline",
       "criteria": "Folder layout per CLAUDE.md; config/config.lua holds every tuning constant from the spec (scale profiles 1.5x/2.0x, radii, thresholds, drains, fervor tiers, durations, AI scalars); shared Lua logger to lua_mod_log.txt with pcall wrapper; tests/ mock cm/bm API harness in lupa; tools/gen_db.py reads config via lupa; build.py packs dist/apocalyptic_3k.pack with rpfm_cli; install.py copies it to the game data folder; checks: Lua 5.1 compile of all scripts, unit tests, TSV schema validation, build + pack listing",
       "spec": "specs/master-spec.md",
-      "passes": false,
+      "passes": true,
       "added": "2026-11-28T19:59:14+01:00",
-      "passed_at": null,
-      "evidence": ""
+      "passed_at": "2026-11-28T20:36:11+01:00",
+      "evidence": "lua_lint (compile + rules + 76 config keys), 16 Lua tests, 16 tool tests incl. RPFM pack round-trip, validate_db, build_check: dist/apocalyptic_3k.pack verified; reviewer PASS"
     },
     {
       "id": "F3",
