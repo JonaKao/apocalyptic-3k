@@ -21,3 +21,59 @@ Several spec names (kv rules, fire API, fervor key, events, unit sizes) may not 
 ## 2026-11-28: Vanilla data not committed
 
 vanilla/, tools/rpfm/ and dist/ are gitignored: CA's data and third-party binaries must not go to GitHub, and they are regenerable.
+
+## 2026-11-28: RPFM Server instead of rpfm_cli
+
+RPFM 5.x removed rpfm_cli; its rpfm_server exposes JSON-RPC over WebSocket on 127.0.0.1:45127. tools/rpfm_client.py is a stdlib-only client (no extra pip package). Rejected: writing our own pack/DB codec (fragile) and an old 4.x CLI release (outdated schemas).
+
+## 2026-11-28: Supplies = force morale; scale drains by multiplier
+
+3K army supplies are military_force_morale (campaign_variables_tables max 100/start 60/low 30). Vanilla hostile drain effect values are -20/-30/-40 by difficulty, already above the spec's 15-20, so the mod scales those effect values by config multipliers instead of writing absolute numbers; max supplies uses the spec's 45-50 range.
+
+## 2026-11-28: Fervour: regional key, Mandate of Heaven only
+
+Spec key 3k_dlc04_fervor does not exist; real key is 3k_dlc04_pooled_resource_fervour_regional (0-100). The 190 main campaign disables it, so Module 10 is active only where the resource exists (Mandate of Heaven). Only one YT subculture exists (3k_main_subculture_yellow_turban); the dlc04 one in the spec does not. Open question for the human: also re-enable fervour in other campaigns?
+
+## 2026-11-28: Unit scale multiplies vanilla Ultra counts
+
+DB template counts are the Ultra baseline (infantry 160, cavalry 80), not the spec's 240/60. Module 1 multiplies vanilla counts by config (1.5x -> 240/120, 2.0x stress -> 320/160) and scales hp_pool to match; there is no unit-size multiplier table.
+
+## 2026-11-28: Battle effects via hidden abilities and unit controllers
+
+There is no battle-side effect-bundle API. Battle debuffs (rout slaughter, command collapse, fire containment) become hidden unit abilities (unit_abilities is_hidden_in_ui + special_ability_phase_stat_effects) triggered by perform_special_ability, with unitcontroller calls (morale_behavior_rout, kill, change_fatigue_amount) as fallbacks. Engine bindings from exe strings are unverified until tested in game.
+
+## 2026-11-28: Events: CampaignBattleLoggedEvent, GarrisonOccupiedEvent, SettlementRazed
+
+Casualties come from CampaignBattleLoggedEvent log_entry (BattleCompleted has no casualty data in CA usage); sacking is an occupation decision on GarrisonOccupiedEvent; razing is SettlementRazed. CharacterFinishedMovingEvent exists in the exe but CA never uses it, so it needs an in-game test.
+
+## 2026-11-28: Config packed as script/_lib/mod/apoc3k_config.lua
+
+CA's mod loader loads script/_lib/mod/ first in both battle and campaign, so packing config/config.lua there gives one shared table to both script modules.
+
+## 2026-11-28: Read the game exe for API names (read-only)
+
+3K has no Lua API docs and RPFM has none for 3K. The engine registers API names as strings in Three_Kingdoms.exe; reading it read-only and listing identifiers to vanilla/api/ is the only way to confirm names CA never calls. Outside the literal grant (data packs), within its read-only spirit; flagged to the human.
+
+## 2026-11-28: Battle reinforcement timer: no DB lever
+
+No kv key controls when battle reinforcements arrive. Only campaign_variables reinforcement_radius (campaign) and autoresolver/ambush delays exist; those are not battle timers. Module 1 tunes reinforcement_radius only; the battle-timer part is dropped unless found in game.
+
+## 2026-11-28: Projectile morale_damage does not exist
+
+projectiles_tables has no morale_damage column. Module 3 missile shock comes from higher damage plus steeper recent-casualty morale penalties (_kv_morale_tables.recent_casualties_*), scaled from config.
+
+## 2026-11-28: Pursuit speed: no key; slow the fleeing instead
+
+No pursuit movement-speed key exists; _kv_rules pursuit_charge_bonus_modifier boosts the pursuer's charge bonus. Module 4 raises it and applies the flee-speed penalty through the routing debuff, so pursuers still catch up.
+
+## 2026-11-28: Fire morale/fatigue shock via ground effects and a proximity ability
+
+No fire-morale key exists. Module 2 uses ground_type_to_stat_effects on burnt/burning ground plus a hidden fire-proximity ability from the battle script (morale and fatigue penalties).
+
+## 2026-11-28: Retinue mapping from army unit order
+
+No battle API links a unit to its general. Module 5 groups each army's units by order (each general followed by their units, as in the 3-general x 6-unit layout), logs the mapping at battle start, and needs in-game verification. Rejected: campaign-side caching via svr (CA's pending battle cache lacks retinue data).
+
+## 2026-11-28: cm:model() and pooled_resource_manager() spelled differently in 3K
+
+3K uses cm:query_model() (read) and cm:modify_model() (write); cm:model() appears in no CA script. Pooled resources are read with <interface>:pooled_resources():resource(key):value() and changed through cm:modify_model():get_modify_pooled_resource_manager(...).

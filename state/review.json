@@ -1,0 +1,6 @@
+{
+  "at": "2026-11-28T20:20:04+01:00",
+  "verdict": "pass",
+  "summary": "F1 met: toolchain, extraction, 72 verified spec names, deviations recorded",
+  "report": "# Review F1 (iteration 3): PASS\n\nNotes only (no blocker/major/minor):\n- exe-identifier matches prove little for generic names; later features must not treat those rows as proof.\n- Extraction checked by counts; specific tables via schema-notes rows.\n- Module 9 winter movement penalty and dry-season battle flammability have no mechanism recorded yet; look at season_attritions_tables, battle_weather_types_tables, campaign_ground_types_climate_overrides_tables in F6.\n- New mod keys (supply_line_severed, rout_slaughter_debuff) need the apoc3k_ prefix.\n- rpfm_server instead of rpfm_cli: fair change, recorded.\n"
+}

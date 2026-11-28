@@ -1,0 +1,3 @@
+{"at": "2026-11-28T20:15:55+01:00", "verdict": "fail", "summary": "cm:model() not verified in schema-notes; progress.md stale"}
+{"at": "2026-11-28T20:18:34+01:00", "verdict": "fail", "summary": "Several spec deviations not recorded with aaf.py decide"}
+{"at": "2026-11-28T20:20:04+01:00", "verdict": "pass", "summary": "F1 met: toolchain, extraction, 72 verified spec names, deviations recorded"}

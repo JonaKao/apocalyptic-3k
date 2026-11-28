@@ -18,8 +18,12 @@ logistics, with AI guardrails so the AI copes.
   (Yellow Turbans DLC packs present: `data_yt.pack`). No Assembly Kit installed.
 - Windows 11, Python 3.12 (`python3`), Git Bash for checks. No Lua interpreter: use the
   `lupa` Python package (approved by the human for pip install).
-- RPFM: download `rpfm_cli` from the official GitHub releases (Frodo45127/rpfm) into
-  `tools/rpfm/` (approved by the human). Use its 3K schema. Never commit `tools/`.
+- RPFM v5.3.3 (official GitHub release, approved by the human) unpacked in
+  `tools/rpfm/bin/`. RPFM 5 has no CLI: drive `rpfm_server.exe` through
+  `tools/rpfm_client.py` (JSON-RPC over WebSocket, 127.0.0.1:45127; API docs in
+  `tools/rpfm/docs/`). Game key `three_kingdoms`. Never commit `tools/rpfm/`.
+- `python3 tools/extract_vanilla.py` fills `vanilla/` (tables as TSV, CA scripts, exe
+  identifiers). Verified names and spec deviations: `docs/schema-notes.md`.
 
 ## Permissions outside this folder (granted by the human)
 
@@ -41,7 +45,7 @@ vanilla/                   extracted vanilla tables/scripts (gitignored, regener
 docs/schema-notes.md       verified table/column/API names, and spec deviations
 docs/ingame-tests.md       step-by-step custom-battle and campaign tests for the human
 tests/                     offline tests: Lua run in lupa against a mock game API
-build.py / install.py      build the .pack with rpfm_cli; copy it into the game
+build.py / install.py      build the .pack via the RPFM server; copy it into the game
 ```
 
 ## How to run

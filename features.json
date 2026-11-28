@@ -5,10 +5,10 @@
       "title": "F01 Toolchain and schema discovery",
       "criteria": "rpfm_cli downloaded to tools/rpfm (official GitHub release) with the 3K schema; lupa installed; tools/extract_vanilla.py extracts the needed vanilla db tables (land_units, battle_entities, melee_weapons, projectiles, kv_rules, effect_bundles, effects, junctions, seasons, cai_variables, fire/ground tables, pooled resources) as TSV plus CA campaign/battle Lua into vanilla/ (gitignored); docs/schema-notes.md confirms or corrects every table, column, event and API name the spec uses (supplies mechanic, 3k_dlc04_fervor key, YT subculture keys, battle unit/building fire API, unit size kv rules) with citations; deviations recorded via aaf.py decide; a check verifies the extraction and that each spec-named item is marked confirmed/substituted in schema-notes",
       "spec": "specs/master-spec.md",
-      "passes": false,
+      "passes": true,
       "added": "2026-11-28T19:59:14+01:00",
-      "passed_at": null,
-      "evidence": ""
+      "passed_at": "2026-11-28T20:20:05+01:00",
+      "evidence": "checks/f01_schema.py: toolchain present, 1503 tables / 1454 scripts extracted, 72 spec names verified against vanilla data; reviewer PASS (iteration 3)"
     },
     {
       "id": "F2",

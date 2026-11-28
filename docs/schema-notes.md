@@ -1,0 +1,136 @@
+# Schema notes: what the spec names, and what the game really has
+
+Verified on 2026-11-28 against the installed game (Steam build, Yellow Turbans DLC present),
+using data extracted by `tools/extract_vanilla.py` into `vanilla/` (gitignored):
+1,503 DB tables from `database.pack` as RPFM TSV (3K schema from RPFM v5.3.3) and 1,454 CA
+Lua scripts from `data.pack`. API names come from CA's own scripts and, where CA never
+calls a function, from the identifier strings of `Three_Kingdoms.exe`
+(`vanilla/api/exe_identifiers.txt`). An exe identifier proves the name exists in the
+engine, **not** which object it belongs to or its arguments; such rows say
+"binding unverified" and need the in-game test in `docs/ingame-tests.md`.
+
+`checks/f01_schema.py` re-verifies every name in the table below against `vanilla/`.
+
+## Big findings (read these first)
+
+1. **Army supplies are "military force morale" internally.** `campaign_variables_tables`
+   holds `military_force_morale_max` (100), `_starting_value` (60), `_low_level` (30). CA's
+   own "army low on supplies" check reads `military_force:morale()`. Supply drain per turn
+   comes from effect bundles using `3k_main_effect_force_military_supplies_*` effects
+   (e.g. `3k_main_effect_bundle_foreign_land_at_war_normal` = -30). Faction variants exist too (`_kong_rong`, `_yellow_turban`, dlc05 bandits +10/+5); all of them must be scaled. Vanilla hostile drain is
+   already -20/-30/-40 depending on difficulty, **higher than the spec's 15-20**: those
+   effect values are probably not the per-turn number the UI shows. The mod therefore
+   scales them with a multiplier from config instead of writing the spec's absolute numbers.
+2. **Fervour key differs, and it only runs in the Mandate of Heaven campaign.** The real
+   regional key is `3k_dlc04_pooled_resource_fervour_regional` (0-100). The faction-level
+   `3k_dlc04_pooled_resource_fervour` is 0-600. The 190 CE main campaign disables both
+   (`3k_campaign_global_events.lua`), so Module 10 only does anything in Mandate of Heaven
+   (dlc04) unless it also re-enables fervour in other campaigns.
+3. **Only one Yellow Turban subculture exists:** `3k_main_subculture_yellow_turban`.
+   `3k_dlc04_subculture_yellow_turban` does not exist.
+4. **Unit sizes.** DB entity counts are the Ultra baseline (most infantry 160, cavalry 80),
+   scaled down by the player's unit-size option (`scale_num_composed_entities`). Not
+   "Extreme 240/60". Module 1 multiplies the vanilla counts by the config scale (1.5x gives
+   240/120, 2.0x gives 320/160). There is no DB table of unit-size multipliers: it is an
+   engine option.
+5. **Battle scripts cannot apply effect bundles to units.** No battle-side
+   effect-bundle API exists in CA's scripts or the exe. Substitutes: hidden unit abilities
+   (`unit_abilities_tables` with `is_hidden_in_ui`, `special_ability_phase_stat_effects_tables`)
+   triggered with `perform_special_ability`. Where that is impossible, direct unit-controller
+   calls: `morale_behavior_rout` (no rally), `kill` / kill-proportion, `change_fatigue_amount`,
+   `change_move_speed`. Each needs an in-game test.
+6. **Fire.** Fire spread lives in `_kv_fire_values_tables` and `ground_types_tables`
+   (`burn_rate`, `minimum_threshold`). The only fire-related script names are exe
+   identifiers (`change_on_fire`, `change_immune_to_catching_fire`,
+   `change_immune_to_fire_damage`). There is no "fire buildup" API, so containment uses
+   those plus a hidden containment ability.
+7. **Campaign events.** `CharacterTurnStart`, `FactionTurnStart` and `GarrisonOccupiedEvent`
+   are used by CA. `CharacterFinishedMovingEvent` exists in the exe but CA never uses it.
+   `BattleCompleted` is used by CA, but casualty data comes from `CampaignBattleLoggedEvent`
+   (`context:log_entry()`). There is no "sacked" event: sacking is an occupation decision
+   on `GarrisonOccupiedEvent`, and razing has `SettlementRazed`.
+8. **No supply-related CAI variables.** `cai_variables_tables` (240 rows) has nothing on
+   supply, attrition or season. The AI-1 intent is carried by the Lua guardrails (AI-3)
+   plus generic risk/aggression variables, chosen in F06.
+9. **Mod script loading.** CA's `lib_mod_loader.lua` loads `script/_lib/mod/`, then
+   `script/campaign/mod/` (campaign) or `script/battle/mod/` (battle), and calls the
+   function named after each file. The shared config is therefore packed as
+   `script/_lib/mod/apoc3k_config.lua` from `config/config.lua`. `ModLog()` writes to
+   `lua_mod_log.txt` in the game folder.
+
+## Name table
+
+| Spec item | Status | Kind | Real name(s) | Evidence / note |
+|---|---|---|---|---|
+| land_units_templates_tables | confirmed | table | land_units_templates_tables | columns land_unit, composed_entity, num_composed_entities, hp_pool, scale_num_composed_entities |
+| num_composed_entities (Num Composed Entities) | confirmed | table | land_units_templates_tables | column `num_composed_entities`; hp_pool must scale with it |
+| unit size multiplier (_kv_rules) | absent | - | - | engine option (exe `unit_scale_multiplier`, `query_model():unit_scale_multiplier()`), no DB table; scale the template counts instead |
+| formation spacing | confirmed | kv | _kv_rules_tables.entity_formation_spacing | plus `land_units_tables.spacing` per unit |
+| reinforcement radius (campaign) | confirmed | kv | campaign_variables_tables.reinforcement_radius | vanilla 1.0 |
+| reinforcement timer (battle) | absent | - | - | no kv key controls battle reinforcement arrival; campaign_variables autoresolver/ambush delays are not battle timers (decision recorded) |
+| _kv_rules | confirmed | table | _kv_rules_tables | also _kv_fire_values_tables, _kv_fatigue_tables, _kv_morale_tables |
+| fire spread velocity / radius | confirmed | kv | _kv_fire_values_tables.fire_propagation_distance, _kv_fire_values_tables.vegetation_propagation_chance, _kv_fire_values_tables.vegetation_propagation_frequency, _kv_fire_values_tables.fire_intensity_increase | frequency is ticks between spreads, so lower is faster |
+| fire ignition thresholds | confirmed | kv | _kv_fire_values_tables.vegetation_catch_fire_chance, _kv_fire_values_tables.ground_ignition_damp_modifier, _kv_fire_values_tables.building_ignition_damp_modifier, _kv_fire_values_tables.smoking_ignition_threshold_percentage | vanilla 0.2 / 0.5 / 0.25 / 0.5; lower damp and threshold means easier ignition |
+| fire burn damage | confirmed | kv | _kv_fire_values_tables.fire_damage_building_modifier, _kv_rules_tables.fire_damage_only_applies_to_siege_equipment | the second key is 1.0 in vanilla, so fire hurts troops only if it is 0 |
+| ground flammability table | confirmed | table | ground_types_tables | columns burn_rate, minimum_threshold (grass 0.7/0, scrub 1.0/55, forest 1.0/55, wooden_floor 1.0/55) |
+| fire morale / fatigue shock | substituted | table | ground_type_to_stat_effects_tables, unit_fatigue_effects_tables | no fire morale key; ground type "burnt" stat effects plus a fire-proximity ability in Lua |
+| melee_weapons_tables | confirmed | table | melee_weapons_tables | damage, ap_damage, bonus_v_* columns |
+| battle_entities_tables | confirmed | table | battle_entities_tables | mass, charge_speed, run_speed |
+| projectiles_tables | confirmed | table | projectiles_tables | muzzle_velocity, damage, ap_damage; no `morale_damage` column (see next row) |
+| projectile morale_damage | absent | - | - | no such column; morale shock comes from casualties (`_kv_morale_tables.recent_casualties_*`) |
+| melee evasion / shield block | confirmed | table | land_units_tables | melee_defence, shield (shield type key), plus `_kv_rules_tables` missile/shield coefficients |
+| cavalry mass | confirmed | table | battle_entities_tables | `mass` column, rows whose entity is used by cavalry land units |
+| charge_bonus | confirmed | table | land_units_tables | `charge_bonus` column; also `_kv_rules_tables.pursuit_charge_bonus_modifier` |
+| rally threshold (post-rout) | confirmed | kv | _kv_morale_tables.shatter_after_rout_count, _kv_morale_tables.shatter_after_first_rout_if_casulties_higher_than, _kv_morale_tables.shatter_after_second_rout_if_casulties_higher_than, _kv_morale_tables.post_rally_no_rout_timer | vanilla shatter after 4 routs, or after the first if casualties > 35% |
+| pursuit speed bonus | substituted | kv | _kv_rules_tables.pursuit_charge_bonus_modifier | no pursuit speed key; the routing debuff slows fleeing units instead |
+| fatigue rates | confirmed | kv | _kv_fatigue_tables.running, _kv_fatigue_tables.charging, _kv_fatigue_tables.combat, _kv_fatigue_tables.shooting | multiply the positive accumulation rates |
+| fatigue thresholds | confirmed | kv | _kv_fatigue_tables.threshold_tired, _kv_fatigue_tables.threshold_exhausted | vanilla 14200 / 29000 of max 36000 |
+| unit_fatigue_effects (Tired/Exhausted penalties) | confirmed | table | unit_fatigue_effects_tables | rows (fatigue_level, stat, value), e.g. threshold_exhausted scalar_speed 0.70 |
+| army supplies value | substituted | db_key | campaign_variables_tables.military_force_morale_max | supplies = force morale; read with `military_force:morale()` |
+| supply max (100 -> 45-50) | confirmed | db_key | campaign_variables_tables.military_force_morale_max, campaign_variables_tables.military_force_morale_starting_value, campaign_variables_tables.military_force_morale_low_level | starting value must stay at or below max |
+| hostile supply drain | confirmed | db_key | effects_tables.3k_main_effect_force_military_supplies_territory_hostile_or_not_own, effect_bundles_tables.3k_main_effect_bundle_foreign_land_at_war_normal | values in effect_bundles_to_effects_junctions_tables, -20 to -40 per difficulty |
+| zero-supply attrition | confirmed | db_key | effect_bundles_tables.3k_main_effect_bundle_military_supply_empty, effects_tables.3k_main_dummy_effect_attrition_military_supplies_severe | bundle applied when supplies reach 0 (junction value 1.0) |
+| seasons_tables | confirmed | table | seasons_tables | season_spring, season_summer, season_harvest, season_autumn, season_winter |
+| winter supply drain | confirmed | db_key | effect_bundles_tables.3k_main_effect_bundle_campaign_ground_type_winter, effect_bundles_tables.3k_main_effect_bundle_campaign_ground_type_winter_mild | -25 / -10 via `3k_main_effect_force_military_supplies_from_winter`; regional via season_province_effect_bundles_tables |
+| cai_variables_tables | confirmed | table | cai_variables_tables | 240 rows, none about supply/attrition/season (see finding 8) |
+| effect_bundles_tables | confirmed | table | effect_bundles_tables | bundle_target column (force, region, faction, character) |
+| effect_bundles_to_effects_junctions_tables | confirmed | table | effect_bundles_to_effects_junctions_tables | effect_bundle_key, effect_key, effect_scope, value, advancement_stage |
+| region effect bundle api | confirmed | api | apply_effect_bundle, remove_effect_bundle, modify_region | `cm:modify_region(key):apply_effect_bundle(bundle, turns)` pattern in CA scripts |
+| force effect bundle api | confirmed | api | apply_effect_bundle, remove_effect_bundle, modify_military_force | `cm:modify_military_force(force):apply_effect_bundle(...)` |
+| 3k_dlc04_fervor | substituted | db_key | pooled_resources_tables.3k_dlc04_pooled_resource_fervour_regional | regional 0-100; only active in Mandate of Heaven (finding 2) |
+| pooled_resource_manager() | substituted | api | pooled_resources, get_modify_pooled_resource_manager | read with `region:pooled_resources():resource(key):value()` (dlc04_faction_yellow_turban_fervour.lua) |
+| yt subculture main | confirmed | db_key | cultures_subcultures_tables.3k_main_subculture_yellow_turban | culture 3k_main_chinese |
+| yt subculture dlc04 | absent | - | - | `3k_dlc04_subculture_yellow_turban` does not exist in cultures_subcultures_tables |
+| CharacterTurnStart | confirmed | event | CharacterTurnStart | used in 4 CA scripts |
+| CharacterFinishedMovingEvent | substituted | event | CharacterFinishedMovingEvent, CharacterTurnStart | exe identifier only, CA never uses it (unverified): listen to it but also re-evaluate on CharacterTurnStart, so the logic works even if it never fires |
+| BattleCompleted | confirmed | event | BattleCompleted, CampaignBattleLoggedEvent | casualties via CampaignBattleLoggedEvent `context:log_entry()` |
+| FactionTurnStart | confirmed | event | FactionTurnStart | used in 97 CA scripts |
+| sack event | substituted | event | GarrisonOccupiedEvent | no sack event; inspect the occupation decision in the context |
+| raze event | substituted | event | SettlementRazed | exe identifier only |
+| adjacent_region_list | confirmed | api | adjacent_region_list | exe identifier; region interface |
+| region_list | confirmed | api | region_list | faction interface |
+| is_human | confirmed | api | is_human | faction interface, exe identifier |
+| army position | confirmed | api | logical_position_x, logical_position_y | character interface |
+| current season | confirmed | api | season | `cm:query_model():season()` returns e.g. "season_winter" |
+| battle_manager | confirmed | script | _lib/lib_battle_manager.lua | `get_bm()` |
+| battle timer | confirmed | api | repeat_callback, remove_process | `bm:repeat_callback(fn, ms, name)` |
+| unit is_in_melee | confirmed | api | is_in_melee | used in lib_battle_script_unit.lua |
+| unit is_routing | confirmed | api | is_routing, is_shattered | used in CA battle scripts (29 / 8 calls) |
+| unit position | confirmed | api | position, distance | `unit:position()` returns a battle_vector with :distance() |
+| building fire api | substituted | api | change_on_fire, change_immune_to_catching_fire, buildings | exe identifiers, binding unverified; no fire-buildup reduction exists |
+| battle unit effect mechanism | substituted | api | perform_special_ability, morale_behavior_rout, change_fatigue_amount, change_move_speed | hidden abilities via unit_abilities_tables `is_hidden_in_ui`; binding of change_move_speed unverified |
+| general death detection | confirmed | api | is_commander_alive, is_commanding_unit, number_of_men_alive | CA's engagement monitor uses `army:is_commander_alive()` |
+| retinue mapping (battle) | substituted | api | units, unique_ui_id | no battle API links units to their general; use army unit order (each general's card followed by their units), checked at battle start and logged for in-game verification |
+| ai general move order | confirmed | api | goto_location, withdraw, take_control, release_control | unitcontroller via `army:create_unit_controller()` |
+| campaign move order | confirmed | api | walk_to, move_to | exe identifiers; binding (modify_character) unverified |
+| campaign stance change | substituted | api | change_stance | exe identifier; stance key MILITARY_FORCE_ACTIVE_STANCE_TYPE_SET_CAMP appears in CA scripts |
+| cm:model() | substituted | api | query_model, modify_model | `cm:model()` is used in no CA script; use `cm:query_model()` (read, 351 uses) and `cm:modify_model()` (write, 842 uses) |
+| column template counts | confirmed | column | land_units_templates_tables.num_composed_entities, land_units_templates_tables.hp_pool, land_units_templates_tables.scale_num_composed_entities | Module 1 |
+| column unit stats | confirmed | column | land_units_tables.melee_defence, land_units_tables.charge_bonus, land_units_tables.shield, land_units_tables.spacing, land_units_tables.category, land_units_tables.class | Modules 1, 3 |
+| column entities | confirmed | column | battle_entities_tables.mass, battle_entities_tables.charge_speed, battle_entities_tables.run_speed, mounts_tables.entity, composed_entities_tables.mount, composed_entities_tables.man | cavalry mass is on the mount's battle entity |
+| column weapons | confirmed | column | melee_weapons_tables.damage, melee_weapons_tables.ap_damage, projectiles_tables.muzzle_velocity, projectiles_tables.damage, projectiles_tables.ap_damage | Module 3 |
+| column ground | confirmed | column | ground_types_tables.burn_rate, ground_types_tables.minimum_threshold | Module 2 |
+| column effects junction | confirmed | column | effect_bundles_to_effects_junctions_tables.effect_bundle_key, effect_bundles_to_effects_junctions_tables.effect_key, effect_bundles_to_effects_junctions_tables.effect_scope, effect_bundles_to_effects_junctions_tables.value, effect_bundles_tables.bundle_target | used by every new apoc3k bundle |
+| column abilities | confirmed | column | unit_abilities_tables.is_hidden_in_ui, special_ability_phase_stat_effects_tables.stat, special_ability_phase_stat_effects_tables.value, special_ability_phase_stat_effects_tables.how, special_ability_phases_tables.duration | battle effect substitute |
+| column fatigue effects | confirmed | column | unit_fatigue_effects_tables.fatigue_level, unit_fatigue_effects_tables.stat, unit_fatigue_effects_tables.value | Module 6 |
+| lua log file | confirmed | script | _lib/lib_mod_loader.lua | `ModLog()` writes `lua_mod_log.txt` in the game folder |
