@@ -28,6 +28,9 @@ enable *apocalyptic_3k* in the game launcher's Mods tab.
 ## How it is checked
 
 <!-- aaf:checks:start -->
+Every change must pass these before it is committed:
+
+- **Spec coverage and asset rules**: `python3 checks/spec_coverage.py`
 <!-- aaf:checks:end -->
 
 ## History
@@ -35,4 +38,5 @@ enable *apocalyptic_3k* in the game launcher's Mods tab.
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
+_No finished tasks yet._
 <!-- aaf:history:end -->
