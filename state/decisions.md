@@ -189,3 +189,7 @@ Casualties now include reinforcing armies (pending_battle secondary_attackers / 
 ## 2026-11-30: Fix: devastation never shortened by a later event
 
 D.devastate keeps a running devastation that ends later (end turn stored with cm:set_saved_value, which CA uses 346 times and which survives saves). 3 Lua tests. Kept without a fix review because the usage limit was reached; review it first next session.
+
+## 2026-11-30: Reviewed: devastation shortening fix
+
+The fix kept at the usage limit ('Fix: devastation never shortened by a later event') was reviewed afterwards: PASS, mutation-tested. Supersedes that entry's note about a missing review.

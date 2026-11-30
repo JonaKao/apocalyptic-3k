@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-30T14:06:02+01:00",
+  "at": "2026-11-30T15:33:12+01:00",
   "verdict": "pass",
-  "summary": "F8 met; minor: shorter devastation can overwrite a longer one",
-  "report": "# Review F8 (iteration 2): PASS\n\n- [minor] A later, shorter devastation (capture after a 6-turn siege battle) re-applies the bundle and can shorten it; no test for two events in a row.\n- [note] Food effect region_to_province_own: two devastated regions in one province stack (-80%).\n- [note] region_to_force_any with these effects has no vanilla precedent (in-game step 1).\n- [note] save/load untested offline (engine owns the counter; in-game step 4).\n- [note] README dbgen list misses supply_line.py / devastation.py.\n- [note] a test mutates APOC3K_CONFIG (reloaded per test).\nAll 13 checks pass.\n"
+  "summary": "F8 shortening fix reviewed: PASS",
+  "report": "# Review of the F8 devastation-shortening fix: PASS\n\n- [note] The has_effect_bundle clause of the skip condition is not exercised by any test (only matters if the bundle vanishes before its stored end turn).\n- [note] Saved-value argument order matches CA; logic sound.\n- [note] decisions.md / README history still say the fix awaits review (now outdated).\nMutation test: making the skip condition always false fails the new test. All 13 checks pass.\n"
 }

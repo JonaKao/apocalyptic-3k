@@ -95,6 +95,7 @@ Every change must pass these before it is committed:
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
+- 2026-11-30: F8 follow-up: review the devastation shortening fix (review passed)
 - 2026-11-30: F8: Scorched Earth regional devastation (Module 8) (2 attempts, review passed, a follow-up fix is waiting for a decision)
 - 2026-11-30: F7: Supply-line interdiction script (Module 7, AI-2) (2 attempts, review passed)
 - 2026-11-30: F6: Campaign DB: supplies, seasons, CAI weights (Modules 7-db, 9, AI-1) (2 attempts, review passed)
