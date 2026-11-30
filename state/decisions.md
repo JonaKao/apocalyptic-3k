@@ -161,3 +161,19 @@ The earlier decision 'Zero supplies: more attrition, worse battle start' added m
 ## 2026-11-30: Fixed: begin-fatigue effect follows the configured level
 
 The empty-supplies starting-fatigue row now uses 3k_main_effect_force_begin_fatigue_<level> with value <level> (vanilla's pairing); the F6 check requires the level to exist in vanilla (3-5) and allows exactly that one row. Reviewer PASS.
+
+## 2026-11-30: Supply line: BFS + corridor, one bundle per side
+
+Encircled (no region path to own/allied land; enemy regions and regions with enemy armies blocked, neutral passable) or Severed (an enemy army near the army lies within corridor_radius of the line to the nearest friendly settlement, unless the army is within city_proximity of it) both give the same supply_line_severed bundle: human -30, AI -18 per turn (AI-2), -15% movement, via CA's council supply-drain effect. Applied with 0 turns and removed explicitly when restored. A BFS that hits bfs_max_nodes counts as connected (no false alarms).
+
+## 2026-11-30: Campaign distances need in-game tuning
+
+corridor_radius 25, city_proximity 12 and enemy_search_radius 120 are in campaign logical-position units, whose scale was not verifiable offline; settlement positions may come from display_position (logged). Expect to tune these three numbers after the first in-game test.
+
+## 2026-11-30: Corridor check applies in friendly territory too
+
+Spec Module 7 step 2 exempts only armies in immediate city proximity, so the corridor check now runs for every field army, including those standing in own or allied regions (they cannot be encircled, since their region is a supply source, but can be severed). Supersedes the code's earlier 'never cut off in friendly land' rule. Tested with an army in its own region far from its city.
+
+## 2026-11-30: Supply-line readings: sources, allies, sea
+
+A region owned by the army's faction or a treaty ally counts as a supply source even if an enemy army stands in it (a besieged home city still supplies the road home); enemy armies block only regions the search must cross. Allies = treaty_components_alliance (diplomacy_manager:is_allied_to); coalitions and vassals do not count. An army at sea has no supply line: its bundle is removed.

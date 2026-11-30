@@ -138,7 +138,7 @@ APOC3K_CONFIG = {
 		drain_human = -30,
 		drain_ai = -18,              -- AI reaction buffer (AI-2)
 		movement_mult = 0.85,        -- -15% campaign movement
-		bfs_max_nodes = 400,         -- safety cap for the region graph search
+		bfs_max_nodes = 400,         -- safety cap for the region graph search (hit = not encircled)
 	},
 
 	-- Module 8: Scorched Earth ----------------------------------------------------------

@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-30T13:50:07+01:00",
+  "at": "2026-11-30T13:59:34+01:00",
   "verdict": "pass",
-  "summary": "F6 met; minor: begin_fatigue key not tied to configured level",
-  "report": "# Review F6 (iteration 2): PASS\n\n- [minor] 0-supply fatigue row always uses begin_fatigue_3 and puts the configured level in its value; levels 4/5 would write an unpaired row. Check hard-codes the same key.\n- [note] attrition_morale (5% -> 7.5%) is referenced by no vanilla attrition; only attrition_morale_very_low (20% -> 30%) applies at 0 supplies.\n- [note] winter movement scope pairing unverified (disclosed, in-game step 5).\n- [note] cai_risk_mult removal backed by decision.\n- [note] hostile drain harsher than spec (recorded).\nAll 11 checks pass.\n"
+  "summary": "F7 met; notes: one-turn detection delay, rebels, cost",
+  "report": "# Review F7 (iteration 2): PASS\n\nNotes only:\n- Nearest friendly settlement includes allies' settlements (consistent with the allies decision).\n- A stationary army is only re-checked on its own turn start / move: enemy moves onto its line are detected next turn.\n- C.at_war has no own pcall (listener pcall catches); rebels may not count as at war.\n- O(armies^2) per turn; watch end-turn time.\n- progress.md said 18 tests; there are 21.\n- f07 check only notes drains differing from -30/-18; AI-softer rule enforced.\nAll 12 checks pass.\n"
 }

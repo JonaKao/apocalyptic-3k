@@ -51,6 +51,12 @@
   supplies -> battle fatigue level 3 and morale -12 (vanilla -8 x1.5). Dry-season fire and CAI weights have no
   lever (decisions); hostile drain left vanilla (already starves in 2 turns at 48).
 
+- **F7 (supply lines).** `tools/dbgen/supply_line.py` (human -30 / AI -18 bundles, -15%
+  movement). Campaign Lua: `apoc3k_campaign_common.lua`, `apoc3k_campaign_supply.lua` (region
+  BFS, corridor, payload, hooks for F9), `apocalyptic_campaign.lua` (listeners on first tick).
+  Campaign mock `tests/mock/mock_campaign.lua`; 21 Lua tests. Corridor check also in
+  friendly land (only city proximity exempts); bundle removed at sea.
+
 ## Key findings that shape later features
 
 - Army supplies = military force morale (`campaign_variables_tables.military_force_morale_*`).
@@ -65,7 +71,10 @@
 
 ## Next
 
-- F7: supply-line interdiction script (first campaign Lua; needs campaign mocks).
+- F8: Scorched Earth (battle casualties / sack / raze -> devastated region bundle).
+- F7 in-game: tune interdiction distances (campaign coordinate scale unknown); a stationary
+  army is re-checked only on its own turn start/move (one-turn delay); rebel armies may not
+  count as "at war" and so may not block lines; watch end-turn time (O(armies^2)).
 - F5 notes for in-game testing: retinue mapping by unit order is the biggest risk (check
   the logged mapping); reinforcement armies arriving mid-battle are not mapped; rout
   slaughter re-trigger cadence and abilities on routing units are unverified.

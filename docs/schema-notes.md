@@ -174,4 +174,12 @@ engine, **not** which object it belongs to or its arguments; such rows say
 | winter province bundles (F6) | confirmed | table | season_province_effect_bundles_tables | winter bundle in 61 provinces, mild winter in 23 (northern/central China) |
 | dry-season battle flammability (F6) | absent | - | - | no DB link from campaign season to battle fire: battle_weather_types_tables has no flammability, fire kv values are global; battle scripts cannot change kv values |
 | CAI supply / attrition weights (F6) | absent | - | - | none of the 240 cai_variables concern supply, attrition, seasons or fervour |
+| campaign lists (F7) | confirmed | api | num_items, item_at | 0-based lists in CA campaign scripts (365 / 363 uses) |
+| factions and forces (F7) | confirmed | api | faction_list, military_force_list, is_armed_citizenry, has_general, general_character, has_military_force, military_force | CA campaign scripts (e.g. 3k_campaign_faction_council_world_data_queries.lua) |
+| army region (F7) | confirmed | api | has_region, region, owning_faction | `force:general_character():region()`, guarded by has_region (CA scripts) |
+| army supplies value (F7) | confirmed | api | morale | `force:morale()` is the supply value (faction council low-supplies issue) |
+| settlement position (F7) | substituted | api | settlement, display_position_x, logical_position_x | CA reads settlement:display_position_x(); the mod tries logical_position (character space) first and logs which one works; coordinate scale of the interdiction radii needs in-game tuning |
+| diplomacy helpers (F7) | confirmed | api | is_at_war_with, is_allied_to | `diplomacy_manager:is_at_war_with(a, b)` / `:is_allied_to(a, b)` in 3k_campaign_diplomacy_manager.lua (alliance = treaty_components_alliance) |
+| force effect bundles (F7) | confirmed | api | has_effect_bundle, apply_effect_bundle, remove_effect_bundle | `cm:modify_military_force(force):apply_effect_bundle(key, 0)`, 0 = until removed |
+| supply drain effect (F7) | confirmed | db_key | effects_tables.3k_dlc07_effect_force_military_supplies_from_faction_council | CA's council issues drain a force anywhere with it (force_to_force_own, -10 / -15) |
 | lua log file | confirmed | script | _lib/lib_mod_loader.lua | `ModLog()` writes `lua_mod_log.txt` in the game folder (truncates per environment); the mod appends to the same file itself |

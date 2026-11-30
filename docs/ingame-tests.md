@@ -115,3 +115,26 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
    in autumn. Hover the province's winter effect to see the movement penalty listed.
 5. If the movement penalty does not appear in winter, tell the agent (the effect may not
    work with that scope).
+
+## 5. Cutting supply lines (F7: Module 7, AI-2)
+
+1. In a campaign, march an army 2-3 regions deep into an enemy's land.
+2. **Encirclement:** let enemy armies or enemy-owned regions close every road back to your
+   own or an allied region. At the start of your next turn (or right after one of your
+   armies moves) the army should show the **Supply Line Severed** effect: supplies drain
+   much faster and its movement range is shorter.
+   Log: `[apoc3k] supply: force N (your_faction) supply line cut (encircled=true, ...)`.
+3. **Corridor:** with a road home still open, place an enemy army roughly on the straight
+   line between your army and your nearest settlement. The effect should appear
+   (`severed=true` in the log). Move the enemy army well away: it should disappear
+   (`supply line restored`).
+4. Near your own settlement (a few steps away) the effect should never appear.
+5. Watch an AI army that you cut off: it gets the milder AI version (it starves a bit slower,
+   giving it a turn to react).
+   Note: an army that is standing still is re-checked at the start of its own turn, so the
+   effect can appear or disappear one turn late.
+6. Rebel armies may not count as enemies for this. If a rebel army on your line does not
+   cut it, that is expected; tell the agent if you want rebels included.
+7. The distances (how close counts as "on the line") are first guesses. If the effect
+   appears far too easily or never, tell the agent what you saw; also report the log line
+   `[apoc3k] campaign: settlement positions read with ...`.

@@ -1,8 +1,10 @@
-# Review F6 (iteration 2): PASS
+# Review F7 (iteration 2): PASS
 
-- [minor] 0-supply fatigue row always uses begin_fatigue_3 and puts the configured level in its value; levels 4/5 would write an unpaired row. Check hard-codes the same key.
-- [note] attrition_morale (5% -> 7.5%) is referenced by no vanilla attrition; only attrition_morale_very_low (20% -> 30%) applies at 0 supplies.
-- [note] winter movement scope pairing unverified (disclosed, in-game step 5).
-- [note] cai_risk_mult removal backed by decision.
-- [note] hostile drain harsher than spec (recorded).
-All 11 checks pass.
+Notes only:
+- Nearest friendly settlement includes allies' settlements (consistent with the allies decision).
+- A stationary army is only re-checked on its own turn start / move: enemy moves onto its line are detected next turn.
+- C.at_war has no own pcall (listener pcall catches); rebels may not count as at war.
+- O(armies^2) per turn; watch end-turn time.
+- progress.md said 18 tests; there are 21.
+- f07 check only notes drains differing from -30/-18; AI-softer rule enforced.
+All 12 checks pass.

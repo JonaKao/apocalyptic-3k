@@ -65,10 +65,10 @@
       "title": "F07 Supply-line interdiction script (Module 7, AI-2)",
       "criteria": "apocalyptic_campaign.lua hooks CharacterTurnStart and CharacterFinishedMovingEvent (or verified equivalents); region-graph BFS to own/allied regions with enemy regions and regions holding enemy armies blocked; corridor perpendicular-distance check to nearest friendly settlement outside city proximity; supply_line_severed bundle at -30 human / -18 AI plus -15% movement; removal when restored; unit tests on synthetic region graphs and geometry",
       "spec": "specs/master-spec.md",
-      "passes": false,
+      "passes": true,
       "added": "2026-11-28T19:59:15+01:00",
-      "passed_at": null,
-      "evidence": ""
+      "passed_at": "2026-11-30T13:59:34+01:00",
+      "evidence": "21 Lua tests (BFS blocked/unblocked/allied/cap, corridor on/off line/behind/proximity/search radius/friendly land, human vs AI bundle, removal, sea, listeners); checks/f07_supply_line_db.py; reviewer PASS"
     },
     {
       "id": "F8",
