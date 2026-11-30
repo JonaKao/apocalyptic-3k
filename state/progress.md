@@ -117,6 +117,16 @@
 - F3 data facts: DB cavalry units have 40 riders (not 80 as F1 notes first said), infantry 160;
   spacing lives in unit_spacings_tables; horse mass on mounts_tables.entity battle entities.
 
+## In-game test results (human)
+
+- 2026-11-30, section 0 + first custom battle: the mod loads (battle load line, all four
+  battle files loaded, `battle modules started`). Unit sizes 180 infantry / 46 cavalry at
+  the human's **Large** unit-size setting (vanilla 120 there): Large is 0.75x Ultra, so
+  240 / 60 at Ultra; scaling works. Fire spread felt more intense. Retinue map logged
+  15 generals, 87 units. Finding: `on_fire` is not bound on battle buildings, so fire
+  containment was inactive; fixed to probe `on_fire`, `burning`, `IsOnFire` and log the
+  building's real methods if none works. Campaign side not tested yet.
+
 ## Questions for the human (answered 2026-11-30)
 
 - Fervour outside Mandate of Heaven: no, Mandate only.

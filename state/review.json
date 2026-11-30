@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-30T15:42:40+01:00",
+  "at": "2026-11-30T17:12:41+01:00",
   "verdict": "pass",
-  "summary": "F11 agent part met; minor: weak log-line check",
-  "report": "# Review F11 (iteration 1): PASS\n\n- [minor] f11_docs.py stops at the first ':' word, so 11 of 17 quoted lines are only checked by their module word (\"supply line chopped\" passes).\n- [note] AI general example says \"0.3x hp\"; code prints %.2f (e.g. 0.34).\n- [note] README checks list refreshes on commit.\n- [note] Manual packing step 4 could suggest adding the file inside script/_lib/mod.\n- Human in-game testing remains open (expected).\nAll 15 checks pass; every quoted log line verified by hand.\n"
+  "summary": "Fire getter fix: probes on_fire/burning/IsOnFire, logs building methods if none; notes only (comment fixed)",
+  "report": ""
 }

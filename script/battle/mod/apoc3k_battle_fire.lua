@@ -12,9 +12,12 @@
 
 	Limits (docs/schema-notes.md, decisions): burning ground lives in the engine and is
 	not visible to scripts, so only burning buildings are fire sources here; ground fire is
-	made more dangerous through the DB (tools/dbgen/fire.py). The building fire calls
-	(on_fire, change_on_fire) are exe identifiers whose binding is unverified: if they are
-	missing the module logs it once and stays idle.
+	made more dangerous through the DB (tools/dbgen/fire.py). The building fire calls are
+	exe identifiers whose binding is unverified: the fire state is read through the first
+	getter in F.STATE_GETTERS that the building object has (the first in-game test showed
+	on_fire is not bound). If none exists the module logs once, together with the building
+	object's real script methods (read from its metatable, as CA's lib_battle_manager does),
+	and stays idle. change_on_fire is pcall'ed and logged once if missing.
 ]]
 
 apoc3k.fire = apoc3k.fire or {}
@@ -31,22 +34,72 @@ F.SHOCK = "apoc3k_ability_fire_shock"
 F.contain_ms = {}       -- building index -> ms of continuous containment
 F.api_missing_logged = false
 
+-- Candidate names of the building fire-state getter, tried in order: the exe identifiers
+-- that could be one (vanilla/api/exe_identifiers.txt). The in-game test showed on_fire is
+-- not bound on battle buildings; if none works, the logged method list tells which name
+-- to use.
+F.STATE_GETTERS = { "on_fire", "burning", "IsOnFire" }
+
+--- Script method names of an engine object (its metatable and a table __index), sorted.
+function F.method_names(obj)
+	local names, seen = {}, {}
+	local function collect(t)
+		if type(t) ~= "table" then
+			return
+		end
+		for k, v in pairs(t) do
+			if type(k) == "string" and type(v) == "function" and not seen[k] then
+				seen[k] = true
+				table.insert(names, k)
+			end
+		end
+	end
+	local ok, mt = pcall(getmetatable, obj)
+	if ok and type(mt) == "table" then
+		collect(mt)
+		collect(rawget(mt, "__index"))
+	end
+	table.sort(names)
+	return names
+end
+
+--- The fire-state getter name the building object has, or nil.
+function F.find_getter(b)
+	for _, name in ipairs(F.STATE_GETTERS) do
+		local ok, burning = pcall(function() return b[name](b) end)
+		if ok and type(burning) == "boolean" then
+			return name
+		end
+	end
+	return nil
+end
+
 --- Positions of burning buildings: { { index = i, building = b, pos = v }, ... }
 function F.fire_sources()
 	local out = {}
 	local buildings = get_bm():buildings()
-	for i = 1, buildings:count() do
-		local b = buildings:item(i)
-		local ok, burning = pcall(function() return b:on_fire() end)
-		if not ok then
+	if buildings:count() == 0 then
+		return out
+	end
+	if F.getter == nil then
+		local first = buildings:item(1)
+		F.getter = F.find_getter(first)
+		if F.getter == nil then
 			if not F.api_missing_logged then
 				F.api_missing_logged = true
-				apoc3k.log("fire: building fire state not readable from script (" .. tostring(burning)
-					.. "); fire containment is inactive, DB fire changes still apply")
+				apoc3k.log("fire: building fire state not readable from script (none of "
+					.. table.concat(F.STATE_GETTERS, ", ") .. "); fire containment is inactive, DB fire changes still apply")
+				apoc3k.log("fire: building script methods: " .. table.concat(F.method_names(first), ", "))
 			end
-			return {}
+			return out
 		end
-		if burning then
+		apoc3k.log("fire: building fire state read with " .. F.getter)
+	end
+	local getter = F.getter
+	for i = 1, buildings:count() do
+		local b = buildings:item(i)
+		local ok, burning = pcall(function() return b[getter](b) end)
+		if ok and burning == true then
 			table.insert(out, { index = i, building = b, pos = b:central_position() })
 		end
 	end
@@ -113,5 +166,6 @@ function F.update_extinguish(sources, containing)
 end
 
 function F.start()
+	F.getter = nil -- found again on each battle's first scan
 	apoc3k.every("apoc3k_fire_scan", apoc3k.cfg("fire.scan_interval_ms"), F.scan)
 end

@@ -7,13 +7,14 @@
 	  army:create_unit_controller() -> uc:add_units(u), uc:perform_special_ability(key, u),
 	  uc:release_control(), uc:goto_location(v), uc:withdraw()
 	  army:is_commander_alive()
-	  bm:buildings():count()/item(i):central_position(), :on_fire(), :change_on_fire(bool)
+	  bm:buildings():count()/item(i):central_position(), fire getter (see fire_getter), :change_on_fire(bool)
 	  bm:local_alliance() (player's alliance index), unit:unit_class() ("com" = general)
 
 	Build a battle with mock.battle(spec):
 	  spec = { alliances = { { armies = { { units = { u1, u2, ... }, commander_alive = true } } } },
 	           buildings = { { x = 0, z = 0, fire = true }, ... },
-	           no_fire_api = true,   -- buildings without on_fire (unverified engine binding)
+	           no_fire_api = true,   -- buildings without any fire-state getter (unverified binding)
+	           fire_getter = "burning", -- name of the fire-state getter (default "on_fire")
 	           local_alliance = 1 }  -- the player's alliance
 	  unit spec: { id = 1, x = 0, z = 0, melee = false, routing = false, shattered = false,
 	               men = 100, general = false, hp = 1.0 }
@@ -96,18 +97,20 @@ local function make_uc(army)
 	return uc
 end
 
-local function make_building(spec, no_api)
-	local b = { spec = spec }
-	function b:central_position() return vec(self.spec.x, self.spec.z) end
-	function b:position() return vec(self.spec.x, self.spec.z) end
+-- Buildings are objects whose methods live in a metatable, like the engine's userdata
+-- (the fire module lists them from the metatable when no fire getter works).
+local function make_building(spec, no_api, getter)
+	local methods = {}
+	function methods:central_position() return vec(self.spec.x, self.spec.z) end
+	function methods:position() return vec(self.spec.x, self.spec.z) end
 	if not no_api then
-		function b:on_fire() return self.spec.fire == true end
-		function b:change_on_fire(value)
+		methods[getter or "on_fire"] = function(self) return self.spec.fire == true end
+		function methods:change_on_fire(value)
 			self.spec.fire = value
 			table.insert(mock.extinguished, self.spec)
 		end
 	end
-	return b
+	return setmetatable({ spec = spec }, { __index = methods })
 end
 
 function mock.battle(spec)
@@ -138,7 +141,7 @@ function mock.battle(spec)
 	end
 	local buildings = {}
 	for _, bs in ipairs(spec.buildings or {}) do
-		table.insert(buildings, make_building(bs, spec.no_fire_api))
+		table.insert(buildings, make_building(bs, spec.no_fire_api, spec.fire_getter))
 	end
 	local bm = get_bm()
 	bm._alliances = list(alliances)

@@ -155,6 +155,33 @@ test("without a building fire API the module logs once and does nothing", functi
 	assert_eq(n, 1, "one explanatory log line")
 end)
 
+test("the fire state is read through burning when on_fire does not exist", function()
+	battle({ { id = 1, x = 5, z = 0 } }, nil, { fire_getter = "burning" })
+	scan()
+	assert_eq(#mock.performed, 1, "containment ability performed")
+	assert_eq(mock.performed[1].key, CONTAIN)
+end)
+
+test("buildings that are not burning are ignored with the alternative getter too", function()
+	battle({ { id = 1, x = 5, z = 0 } }, { { x = 0, z = 0, fire = false } }, { fire_getter = "IsOnFire" })
+	scan()
+	assert_eq(#mock.performed, 0)
+end)
+
+test("without any fire getter the log lists the building's script methods once", function()
+	battle({ { id = 1, x = 5, z = 0 } }, nil, { no_fire_api = true })
+	scan()
+	scan()
+	local n = 0
+	for _, l in ipairs(mock.log) do
+		if string.find(l, "building script methods", 1, true) and string.find(l, "central_position", 1, true)
+			and string.find(l, "position", 1, true) then
+			n = n + 1
+		end
+	end
+	assert_eq(n, 1, "one line listing the building's methods")
+end)
+
 test("a failing ability call is logged once per ability and never crashes the scan", function()
 	battle({ { id = 1, x = 5, z = 0 }, { id = 2, x = 6, z = 0 } }, nil, { fail_abilities = true })
 	scan()

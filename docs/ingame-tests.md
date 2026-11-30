@@ -92,9 +92,12 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
    faster than in vanilla.
 7. Open `lua_mod_log.txt` and tell the agent about these lines if present:
    - `[apoc3k] battle modules started: fire, rout, command` (expected at every battle start)
-   - `[apoc3k] fire: building fire state not readable from script` means the engine does
-     not expose building fire to scripts; containment then does nothing (fire spread still
-     changes)
+   - `[apoc3k] fire: building fire state read with <name>` means the mod found how to read
+     building fire (good: containment is active)
+   - `[apoc3k] fire: building fire state not readable from script` means none of the names
+     the mod tries exists; containment then does nothing (fire spread still changes). The
+     next line, `[apoc3k] fire: building script methods: ...`, lists what the game offers:
+     the agent picks the right name from it
    - `[apoc3k] ERROR ability apoc3k_ability_fire_containment failed ...` means the ability
      trigger needs a different call
 
