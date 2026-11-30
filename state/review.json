@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-30T15:36:15+01:00",
+  "at": "2026-11-30T15:39:28+01:00",
   "verdict": "pass",
-  "summary": "F9 met; notes only, 5 mutants caught",
-  "report": "# Review F9 (iteration 1): PASS\n\nNotes only:\n- At sea the last tier bundle stays on the force (likely display only; hostile effect has a regionless variant).\n- drain_base is fixed; raising supply.hostile_drain_mult would shrink the offsets' share.\n- Any pcall failure in V.value is logged as \"not available in this campaign\" (could hide other failures).\n- No test for a remote 75+ region reached through lower regions (code path covered by S.is_source).\n- Fervour in other campaigns: open question for the human.\n5 mutants all caught; 14/14 checks pass.\n"
+  "summary": "F10 met; notes only",
+  "report": "# Review F10 (iteration 1): PASS\n\nNotes only:\n- garrison_men relies on garrison forces having a general with a region (unverified); if not, every siege looks weak.\n- A missing change_stance logs an error per army per winter turn (no log-once guard).\n- YT rule moves to the best neighbour even if it has less fervour than the current region (literal spec).\n- schema-notes listed active_stance as unverified, but CA uses it.\n- README status ahead of features.json until F10 is recorded.\nAll 14 checks pass.\n"
 }

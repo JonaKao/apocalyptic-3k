@@ -169,3 +169,20 @@ Turban faction.
    75 or more: it should **not** get "Supply Line Severed".
 6. In the 190 campaign the log shows once `[apoc3k] fervour: regional fervour not available in
    this campaign` and Yellow Turbans behave like everyone else.
+
+## 8. AI fallbacks (F10: AI-3)
+
+1. In a campaign, end several turns in **Winter** while an AI faction has an army deep in
+   enemy land (watch an AI-vs-AI war, or an AI army in your land). When its supplies drop
+   below 30 it should turn back toward its own territory, or make camp if it has nowhere to go.
+   Log: `[apoc3k] guardrails: AI force N falls back (winter, low supplies)` or `... makes camp`.
+2. An AI army besieging a small garrison keeps besieging even when low on supplies, but one
+   besieging a large garrison (more than half its own size) falls back like any other.
+   If even sieges of big cities never break off, tell the agent (garrison size may not be
+   readable).
+3. In Mandate of Heaven, an AI Yellow Turban army low on supplies in a low-fervour region
+   moves toward the neighbouring region with the most fervour
+   (`... falls back (Yellow Turbans seek fervour)`).
+4. Your own armies are never moved or camped by the mod.
+5. If the log says `guardrails: move order not available`, AI armies will only make camp;
+   tell the agent.

@@ -197,3 +197,7 @@ The fix kept at the usage limit ('Fix: devastation never shortened by a later ev
 ## 2026-11-30: Fervour tiers as fixed drain offsets
 
 Each tier bundle cancels tier.offset x 30 (fervour.drain_base, the normal-difficulty hostile drain) with the vanilla hostile-drain effect, so 25/50/80/100% are exact on normal difficulty and approximate on others (drain -20 / -40). Tier 4 adds +3 supplies (forage) via CA's council supply effect. The tier is set on CharacterTurnStart / CharacterFinishedMovingEvent from the army's current region, capped at tier 1 in Devastated Land. Virtual supply nodes and the corridor bypass use fervour >= 75 through the supply module's hooks. Inactive where the regional fervour resource does not exist (the 190 campaign).
+
+## 2026-11-30: AI-3 guardrails: move home or camp, unverified calls
+
+On FactionTurnStart each AI army in hostile land is checked: Yellow Turbans below 35 supplies in sub-50 fervour head for the highest-fervour neighbour; otherwise in winter below 30 supplies the army heads for its nearest friendly settlement (none: make camp), unless besieging a garrison of at most half its men. Moves use modify_character:walk_to and camp uses modify_military_force:change_stance(SET_CAMP); neither is used by CA, so both are pcall'ed and a missing move falls back to camping (logged once). Human factions are never touched.

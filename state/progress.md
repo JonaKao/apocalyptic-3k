@@ -67,6 +67,11 @@
   Devastated Land, virtual supply nodes and corridor bypass at 75+ via supply hooks. Inactive
   outside Mandate of Heaven. 13 Lua tests.
 
+- **F10 (AI guardrails).** `apoc3k_campaign_guardrails.lua` on FactionTurnStart (AI only):
+  winter <30 supplies in hostile land -> walk to nearest friendly settlement or camp (not when
+  besieging a weak garrison); YT <35 in <50 fervour -> highest-fervour neighbour. walk_to /
+  change_stance unverified, pcall'ed. 13 Lua tests.
+
 ## Key findings that shape later features
 
 - Army supplies = military force morale (`campaign_variables_tables.military_force_morale_*`).
@@ -81,7 +86,9 @@
 
 ## Next
 
-- F10: AI winter / fervour guardrails (FactionTurnStart, encamp or move to friendly land).
+- F11: install guide, full in-game test plan, final build.
+- F10 notes: garrison size read via garrison forces' general region (unverified: may make every
+  siege look weak); a missing change_stance logs per army per turn.
 - F9 notes: tier bundle stays at sea; drain_base does not follow supply.hostile_drain_mult;
   V.value logs any failure as "not available in this campaign".
 - F7 in-game: tune interdiction distances (campaign coordinate scale unknown); a stationary

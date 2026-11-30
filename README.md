@@ -10,7 +10,7 @@ cut down; armies that wobble when their general falls; scarce supplies and suppl
 that can be cut; regions left devastated by big battles and sacks; hard winters; and
 Yellow Turban armies that live off high-Fervor land. AI guardrails keep the AI coping.
 
-**Status:** F1-F9 done. The mod builds and loads, and changes battles: units 1.5x bigger
+**Status:** F1-F10 done (all gameplay modules). The mod builds and loads, and changes battles: units 1.5x bigger
 (about 240 infantry / 60 cavalry on Ultra), deadlier melee and missiles, heavier cavalry
 charges, faster and harsher fatigue. Fire spreads faster over grass and scrub and hurts
 troops; idle troops next to a burning building fight the fire and can put it out.
@@ -23,7 +23,8 @@ faster drain and slower movement (milder for the AI). Battles with 3,000+ dead, 
 and razed cities leave the region "Devastated Land" for 4-6 turns (less food, income and
 replenishment, extra supply drain). In Mandate of Heaven, Yellow Turban armies live off
 high-fervour land (less supply drain, and 75+ fervour regions count as supply sources). AI
-fallbacks come with F10. What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
+armies starving in hostile land in winter fall back toward friendly land or make camp, and
+AI Yellow Turbans seek high-fervour regions. What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
 `features.json` (F1-F11).
 
 ## How to run
@@ -61,7 +62,8 @@ Then start the game launcher, open **Mods**, tick **apocalyptic_3k** and press *
   (3K battle scripts cannot apply effect bundles)
 - `script/campaign/mod/apocalyptic_campaign.lua`: campaign entry point (listeners);
   `apoc3k_campaign_common.lua` helpers, `apoc3k_campaign_supply.lua` supply-line checks,
-  `apoc3k_campaign_devastation.lua` Scorched Earth, `apoc3k_campaign_fervour.lua` Yellow Turbans
+  `apoc3k_campaign_devastation.lua` Scorched Earth, `apoc3k_campaign_fervour.lua` Yellow Turbans,
+  `apoc3k_campaign_guardrails.lua` AI fallbacks
 - `tools/gen_db.py` + `tools/dbgen/*.py`: write `db/` (never edit `db/` by hand);
   `dbgen/battle.py` = unit scale, spacing, lethality, cavalry, fatigue; `fire.py`, `rout.py`;
   `campaign.py` = supplies, winter, attrition; `supply_line.py`, `devastation.py`, `fervour.py`
@@ -98,6 +100,7 @@ Every change must pass these before it is committed:
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
+- 2026-11-30: F10: AI winter and fervour guardrails (AI-3) (review passed)
 - 2026-11-30: F9: Yellow Turban Fervor logistics (Module 10) (review passed)
 - 2026-11-30: F8 follow-up: review the devastation shortening fix (review passed)
 - 2026-11-30: F8: Scorched Earth regional devastation (Module 8) (2 attempts, review passed, a follow-up fix is waiting for a decision)

@@ -5,6 +5,7 @@ require_mod("script/campaign/mod/apoc3k_campaign_common.lua")
 require_mod("script/campaign/mod/apoc3k_campaign_supply.lua")
 require_mod("script/campaign/mod/apoc3k_campaign_devastation.lua")
 require_mod("script/campaign/mod/apoc3k_campaign_fervour.lua")
+require_mod("script/campaign/mod/apoc3k_campaign_guardrails.lua")
 require_mod("script/campaign/mod/apocalyptic_campaign.lua")
 
 local YT = "3k_main_subculture_yellow_turban"
