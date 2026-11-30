@@ -77,6 +77,14 @@ If the Python build does not work, the pack can be made by hand in RPFM's window
 5. **PackFile > Save PackFile As...** `apocalyptic_3k.pack`, set the pack type to **Mod**, and
    copy it into the game's `data` folder.
 
+### Publishing on the Steam Workshop
+
+The upload uses your own Steam account, so it is done by hand in the game's launcher.
+`docs/workshop.md` has the title and the page description (BBCode).
+`powershell -ExecutionPolicy Bypass -File tools/make_preview.ps1` draws the preview image
+`dist/apocalyptic_3k.png`. The launcher expects it next to the pack in the game's `data\`
+folder, with the same name as the pack.
+
 ## How it is built
 
 - `config/config.lua`: every tuning number, in one place. Packed as
@@ -129,6 +137,7 @@ Every change must pass these before it is committed:
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
+- 2026-11-30: F11: Packing, install guide and in-game test plan (spec 5.4) (review passed, a follow-up fix is waiting for a decision)
 - 2026-11-30: F10: AI winter and fervour guardrails (AI-3) (review passed)
 - 2026-11-30: F9: Yellow Turban Fervor logistics (Module 10) (review passed)
 - 2026-11-30: F8 follow-up: review the devastation shortening fix (review passed)

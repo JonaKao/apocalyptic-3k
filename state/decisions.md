@@ -225,3 +225,7 @@ checks/f11_docs.py now requires every word (3+ letters) of each quoted [apoc3k] 
 ## 2026-11-30: Fixed: building fire state getter after in-game test
 
 First in-game test 2026-11-30: on_fire is not bound on battle buildings, so containment was inactive. The fire module now probes on_fire, burning, IsOnFire (exe identifiers) and, if none works, logs the building object's script methods once, so the next test reveals the right name.
+
+## 2026-11-30: Repo public; Workshop page prepared
+
+2026-11-30 the human asked to make the GitHub repo public (done, commit email disclosed and accepted) and to publish on the Steam Workshop now, before full play-testing. The upload is the human's (own Steam account, launcher); the agent prepared docs/workshop.md and tools/make_preview.ps1. The page states that the version is early and not fully play-tested.
