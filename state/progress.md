@@ -117,15 +117,13 @@
 - F3 data facts: DB cavalry units have 40 riders (not 80 as F1 notes first said), infantry 160;
   spacing lives in unit_spacings_tables; horse mass on mounts_tables.entity battle entities.
 
-## Questions for the human (collected for the run report)
+## Questions for the human (answered 2026-11-30)
 
-- Re-enable Fervour outside Mandate of Heaven, so Module 10 works in the 190 campaign?
-- OK that the agent read `Three_Kingdoms.exe` (read-only) for API names?
-- Every capture currently devastates the region (3K cannot tell a sack from an occupation).
-  Keep that, or only devastate after razing and big battles (`devastation.sack_on_capture`)?
-- Formation spacing: the mod packs formations 10% tighter (`scale.spacing_mult = 0.9`) so
-  1.5x units keep a similar frontage. The spec's wording could also mean "wider spacing so
-  dense formations do not stall pathfinding". Keep 0.9, or use 1.0 / >1?
+- Fervour outside Mandate of Heaven: no, Mandate only.
+- Reading `Three_Kingdoms.exe` read-only: approved.
+- Devastation on every capture (`devastation.sack_on_capture`): keep.
+- Formation spacing (`scale.spacing_mult = 0.9`): keep.
+All four match the built mod; no config change. Remaining: the human's in-game test (F11).
 
 ## Known issues
 

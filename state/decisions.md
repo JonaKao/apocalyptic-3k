@@ -205,3 +205,19 @@ On FactionTurnStart each AI army in hostile land is checked: Yellow Turbans belo
 ## 2026-11-30: Fixed: docs check verifies every word of quoted log lines
 
 checks/f11_docs.py now requires every word (3+ letters) of each quoted [apoc3k] line to occur in the scripts, skipping placeholders; a wrong word anywhere fails (mutation-tested by the reviewer). Two doc examples corrected (<your faction>, 0.34 hp). Reviewer PASS.
+
+## 2026-11-30: Human: fervour stays Mandate of Heaven only
+
+2026-11-30 the human chose to keep Module 10 inactive in the 190 campaign (the game disables regional fervour there); the module logs once and skips.
+
+## 2026-11-30: Human: reading Three_Kingdoms.exe read-only is approved
+
+2026-11-30 the human approved reading the exe read-only for scripting names; names found only there stay marked unverified until the in-game test.
+
+## 2026-11-30: Human: keep formation spacing 0.9
+
+2026-11-30 the human chose scale.spacing_mult = 0.9 so 1.5x units keep a similar frontage.
+
+## 2026-11-30: Human: keep devastation on every capture
+
+2026-11-30 the human chose to keep devastation.sack_on_capture = true (3K cannot tell a sack from an occupation).
