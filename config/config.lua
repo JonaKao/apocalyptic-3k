@@ -175,6 +175,9 @@ APOC3K_CONFIG = {
 			{ min = 80, offset = 0.80 },
 			{ min = 95, offset = 1.00, forage = 3 },
 		},
+		-- the tier bundles cancel offset x drain_base of the hostile-territory drain (vanilla
+		-- drain is -20 / -30 / -40 by difficulty; 30 = normal)
+		drain_base = 30,
 		virtual_node_threshold = 75,
 		devastation_cap_tier = 1,
 	},

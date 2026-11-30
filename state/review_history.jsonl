@@ -14,3 +14,4 @@
 {"at": "2026-11-30T14:03:33+01:00", "verdict": "fail", "summary": "Casualties miss reinforcements; surviving garrisons counted as dead"}
 {"at": "2026-11-30T14:06:02+01:00", "verdict": "pass", "summary": "F8 met; minor: shorter devastation can overwrite a longer one"}
 {"at": "2026-11-30T15:33:12+01:00", "verdict": "pass", "summary": "F8 shortening fix reviewed: PASS"}
+{"at": "2026-11-30T15:36:15+01:00", "verdict": "pass", "summary": "F9 met; notes only, 5 mutants caught"}

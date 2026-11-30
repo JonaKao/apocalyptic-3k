@@ -4,6 +4,7 @@ TEST_MODE = "campaign"
 require_mod("script/campaign/mod/apoc3k_campaign_common.lua")
 require_mod("script/campaign/mod/apoc3k_campaign_supply.lua")
 require_mod("script/campaign/mod/apoc3k_campaign_devastation.lua")
+require_mod("script/campaign/mod/apoc3k_campaign_fervour.lua")
 require_mod("script/campaign/mod/apocalyptic_campaign.lua")
 
 local KEY = "apoc3k_bundle_devastated_land"

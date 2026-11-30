@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-30T15:33:12+01:00",
+  "at": "2026-11-30T15:36:15+01:00",
   "verdict": "pass",
-  "summary": "F8 shortening fix reviewed: PASS",
-  "report": "# Review of the F8 devastation-shortening fix: PASS\n\n- [note] The has_effect_bundle clause of the skip condition is not exercised by any test (only matters if the bundle vanishes before its stored end turn).\n- [note] Saved-value argument order matches CA; logic sound.\n- [note] decisions.md / README history still say the fix awaits review (now outdated).\nMutation test: making the skip condition always false fails the new test. All 13 checks pass.\n"
+  "summary": "F9 met; notes only, 5 mutants caught",
+  "report": "# Review F9 (iteration 1): PASS\n\nNotes only:\n- At sea the last tier bundle stays on the force (likely display only; hostile effect has a regionless variant).\n- drain_base is fixed; raising supply.hostile_drain_mult would shrink the offsets' share.\n- Any pcall failure in V.value is logged as \"not available in this campaign\" (could hide other failures).\n- No test for a remote 75+ region reached through lower regions (code path covered by S.is_source).\n- Fervour in other campaigns: open question for the human.\n5 mutants all caught; 14/14 checks pass.\n"
 }

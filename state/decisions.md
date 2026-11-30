@@ -193,3 +193,7 @@ D.devastate keeps a running devastation that ends later (end turn stored with cm
 ## 2026-11-30: Reviewed: devastation shortening fix
 
 The fix kept at the usage limit ('Fix: devastation never shortened by a later event') was reviewed afterwards: PASS, mutation-tested. Supersedes that entry's note about a missing review.
+
+## 2026-11-30: Fervour tiers as fixed drain offsets
+
+Each tier bundle cancels tier.offset x 30 (fervour.drain_base, the normal-difficulty hostile drain) with the vanilla hostile-drain effect, so 25/50/80/100% are exact on normal difficulty and approximate on others (drain -20 / -40). Tier 4 adds +3 supplies (forage) via CA's council supply effect. The tier is set on CharacterTurnStart / CharacterFinishedMovingEvent from the army's current region, capped at tier 1 in Devastated Land. Virtual supply nodes and the corridor bypass use fervour >= 75 through the supply module's hooks. Inactive where the regional fervour resource does not exist (the 190 campaign).

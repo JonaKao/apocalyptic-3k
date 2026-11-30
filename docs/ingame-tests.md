@@ -152,3 +152,20 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
    loading the game.
 5. If the log says `devastation: unit men count not readable from script`, battle
    devastation cannot work in this game version; tell the agent.
+
+## 7. Yellow Turban fervour (F9: Module 10)
+
+Needs the **Mandate of Heaven** campaign (regional fervour only exists there) and a Yellow
+Turban faction.
+
+1. Move a Yellow Turban army into an enemy region and check that region's fervour
+   (hover the region; fervour 0-100).
+2. Below 50 the army has no fervour effect. At 50-64 it shows **Fervour of the Faithful (1)**,
+   65-79 **(2)**, 80-94 **(3)**, 95+ **(4)** (with extra stores). Only one at a time; it
+   changes when the army moves to a region with different fervour.
+3. The supply drain in enemy land should be smaller by about 25 / 50 / 80 / 100 %.
+4. In a region with **Devastated Land** the effect is at most tier (1).
+5. Cut the army off from friendly land, but leave it in (or next to) a region with fervour
+   75 or more: it should **not** get "Supply Line Severed".
+6. In the 190 campaign the log shows once `[apoc3k] fervour: regional fervour not available in
+   this campaign` and Yellow Turbans behave like everyone else.

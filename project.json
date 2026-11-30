@@ -65,6 +65,11 @@
       "timeout": 300
     },
     {
+      "name": "F9 fervour tier bundles",
+      "cmd": "python3 tools/gen_db.py && python3 checks/f09_fervour_db.py",
+      "timeout": 300
+    },
+    {
       "name": "Build pack and verify contents",
       "cmd": "python3 checks/build_check.py",
       "timeout": 600

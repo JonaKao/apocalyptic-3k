@@ -62,6 +62,11 @@
   on PendingBattle / BattleCompleted, 3000+ dead -> 4-6 turns; capture (switchable) 4, raze 6.
   12 Lua tests.
 
+- **F9 (Yellow Turbans).** `tools/dbgen/fervour.py` (4 tier bundles, offset x 30 drain, tier 4
+  +3 forage). `apoc3k_campaign_fervour.lua`: one tier from regional fervour, cap 1 in
+  Devastated Land, virtual supply nodes and corridor bypass at 75+ via supply hooks. Inactive
+  outside Mandate of Heaven. 13 Lua tests.
+
 ## Key findings that shape later features
 
 - Army supplies = military force morale (`campaign_variables_tables.military_force_morale_*`).
@@ -76,7 +81,9 @@
 
 ## Next
 
-- F9: Yellow Turban fervour tiers + virtual supply nodes (hooks in apoc3k.supply).
+- F10: AI winter / fervour guardrails (FactionTurnStart, encamp or move to friendly land).
+- F9 notes: tier bundle stays at sea; drain_base does not follow supply.hostile_drain_mult;
+  V.value logs any failure as "not available in this campaign".
 - F7 in-game: tune interdiction distances (campaign coordinate scale unknown); a stationary
   army is re-checked only on its own turn start/move (one-turn delay); rebel armies may not
   count as "at war" and so may not block lines; watch end-turn time (O(armies^2)).

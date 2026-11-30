@@ -11,6 +11,10 @@
 ]]
 
 local function character_event(context)
+	-- fervour first: its tier and supply hooks feed the supply-line check
+	if apoc3k.fervour then
+		apoc3k.fervour.on_character(context)
+	end
 	apoc3k.supply.on_character(context)
 end
 
@@ -22,7 +26,7 @@ function apocalyptic_campaign()
 	apoc3k.listen("apoc3k_character_turn_start", "CharacterTurnStart", true, character_event)
 	apoc3k.listen("apoc3k_character_moved", "CharacterFinishedMovingEvent", true, character_event)
 	local started = { "supply" }
-	for _, name in ipairs({ "devastation" }) do
+	for _, name in ipairs({ "devastation", "fervour" }) do
 		local module = apoc3k[name]
 		if module and module.start then
 			-- each module starts on its own, so one failure cannot stop the others

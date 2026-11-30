@@ -67,7 +67,7 @@ REQUIRED_CONFIG = [
     "devastation.food_mult",
     "seasons.winter_drain_mult", "seasons.winter_movement_mult", "seasons.dry_fire_mult",
     "fervour.resource_key", "fervour.tiers", "fervour.virtual_node_threshold",
-    "fervour.devastation_cap_tier",
+    "fervour.devastation_cap_tier", "fervour.drain_base", "fervour.subcultures",
     "ai.winter_supply_threshold", "ai.yt_supply_threshold", "ai.yt_low_fervour",
     "ai.general_retreat_hp", "ai.general_scan_interval_ms", "supply.zero_morale_mult",
     "supply.zero_begin_fatigue_level",

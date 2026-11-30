@@ -1,6 +1,9 @@
-# Review of the F8 devastation-shortening fix: PASS
+# Review F9 (iteration 1): PASS
 
-- [note] The has_effect_bundle clause of the skip condition is not exercised by any test (only matters if the bundle vanishes before its stored end turn).
-- [note] Saved-value argument order matches CA; logic sound.
-- [note] decisions.md / README history still say the fix awaits review (now outdated).
-Mutation test: making the skip condition always false fails the new test. All 13 checks pass.
+Notes only:
+- At sea the last tier bundle stays on the force (likely display only; hostile effect has a regionless variant).
+- drain_base is fixed; raising supply.hostile_drain_mult would shrink the offsets' share.
+- Any pcall failure in V.value is logged as "not available in this campaign" (could hide other failures).
+- No test for a remote 75+ region reached through lower regions (code path covered by S.is_source).
+- Fervour in other campaigns: open question for the human.
+5 mutants all caught; 14/14 checks pass.

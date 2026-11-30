@@ -1,0 +1,6 @@
+key	localised_description	localised_title	ui_icon	bundle_target	icon_supplement_colour_type	show_in_generic_bundle_display
+#effect_bundles_tables;3;db/effect_bundles_tables/apoc3k_fervour						
+apoc3k_bundle_fervour_tier_1	The people here believe. Sympathisers feed this army, offsetting 25% of the supply drain in hostile land.	Fervour of the Faithful (1)	military_supplies.png	force	positive	true
+apoc3k_bundle_fervour_tier_2	The people here believe. Sympathisers feed this army, offsetting 50% of the supply drain in hostile land.	Fervour of the Faithful (2)	military_supplies.png	force	positive	true
+apoc3k_bundle_fervour_tier_3	The people here believe. Sympathisers feed this army, offsetting 80% of the supply drain in hostile land.	Fervour of the Faithful (3)	military_supplies.png	force	positive	true
+apoc3k_bundle_fervour_tier_4	The people here believe. Sympathisers feed this army, offsetting 100% of the supply drain in hostile land. Villagers even bring extra stores.	Fervour of the Faithful (4)	military_supplies.png	force	positive	true
