@@ -10,7 +10,8 @@ cut down; armies that wobble when their general falls; scarce supplies and suppl
 that can be cut; regions left devastated by big battles and sacks; hard winters; and
 Yellow Turban armies that live off high-Fervor land. AI guardrails keep the AI coping.
 
-**Status:** F1-F10 done (all gameplay modules). The mod builds and loads, and changes battles: units 1.5x bigger
+**Status:** all gameplay modules done and checked offline (F1-F10); install guide and
+in-game test plan done (F11). Not yet tested in the game itself. The mod builds and loads, and changes battles: units 1.5x bigger
 (about 240 infantry / 60 cavalry on Ultra), deadlier melee and missiles, heavier cavalry
 charges, faster and harsher fatigue. Fire spreads faster over grass and scrub and hurts
 troops; idle troops next to a burning building fight the fire and can put it out.
@@ -48,6 +49,33 @@ python3 install.py      # copies the pack into the game's data folder
 Then start the game launcher, open **Mods**, tick **apocalyptic_3k** and press **Play**.
 `python3 install.py --uninstall` removes it again. How to check it works in game:
 `docs/ingame-tests.md`. To change balance, edit `config/config.lua` and rebuild.
+
+### Install, play, remove (step by step)
+
+1. Make sure the game has been started once through Steam, and that the setup above is done.
+2. `python3 build.py` then `python3 install.py` (copies `apocalyptic_3k.pack` into
+   `...\Total War THREE KINGDOMS\data\`).
+3. Start Total War: THREE KINGDOMS from Steam. In the launcher click **Mods**, tick
+   **apocalyptic_3k**, then **Play**. Start a **new** campaign (the supply and AI rules work best
+   from turn 1; old saves may behave oddly).
+4. To check it is running and to test each feature, follow `docs/ingame-tests.md`.
+5. To remove it: untick it in the launcher's Mods tab, or `python3 install.py --uninstall`.
+   Campaigns saved with the mod should be continued with the mod.
+
+### Manual packing with RPFM (without build.py)
+
+If the Python build does not work, the pack can be made by hand in RPFM's window:
+
+1. Run `python3 tools/gen_db.py` once, so `db/` holds the generated tables.
+2. Start `tools\rpfm\bin\rpfm_ui.exe`, choose **Total War: Three Kingdoms** as the game
+   (Game Selected menu), then **PackFile > New PackFile**.
+3. Right-click the new pack > **Add > Add Folder**: add this project's `db` folder and its
+   `script` folder (keep the folder names, so files end up under `db/...` and `script/...`).
+   RPFM imports the `.tsv` files as tables.
+4. Add `config/config.lua` and rename it in the pack to
+   `script/_lib/mod/apoc3k_config.lua`.
+5. **PackFile > Save PackFile As...** `apocalyptic_3k.pack`, set the pack type to **Mod**, and
+   copy it into the game's `data` folder.
 
 ## How it is built
 
@@ -92,6 +120,7 @@ Every change must pass these before it is committed:
 - **F7 supply-line bundles**: `python3 tools/gen_db.py && python3 checks/f07_supply_line_db.py`
 - **F8 devastation bundle**: `python3 tools/gen_db.py && python3 checks/f08_devastation_db.py`
 - **F9 fervour tier bundles**: `python3 tools/gen_db.py && python3 checks/f09_fervour_db.py`
+- **F11 install guide and test plan**: `python3 checks/f11_docs.py`
 - **Build pack and verify contents**: `python3 checks/build_check.py`
 <!-- aaf:checks:end -->
 
@@ -100,6 +129,7 @@ Every change must pass these before it is committed:
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
+- 2026-11-30: F11: Packing, install guide and in-game test plan (spec 5.4) (review passed, a follow-up fix is waiting for a decision)
 - 2026-11-30: F10: AI winter and fervour guardrails (AI-3) (review passed)
 - 2026-11-30: F9: Yellow Turban Fervor logistics (Module 10) (review passed)
 - 2026-11-30: F8 follow-up: review the devastation shortening fix (review passed)

@@ -1,9 +1,8 @@
-# Review F10 (iteration 1): PASS
+# Review F11 (iteration 1): PASS
 
-Notes only:
-- garrison_men relies on garrison forces having a general with a region (unverified); if not, every siege looks weak.
-- A missing change_stance logs an error per army per winter turn (no log-once guard).
-- YT rule moves to the best neighbour even if it has less fervour than the current region (literal spec).
-- schema-notes listed active_stance as unverified, but CA uses it.
-- README status ahead of features.json until F10 is recorded.
-All 14 checks pass.
+- [minor] f11_docs.py stops at the first ':' word, so 11 of 17 quoted lines are only checked by their module word ("supply line chopped" passes).
+- [note] AI general example says "0.3x hp"; code prints %.2f (e.g. 0.34).
+- [note] README checks list refreshes on commit.
+- [note] Manual packing step 4 could suggest adding the file inside script/_lib/mod.
+- Human in-game testing remains open (expected).
+All 15 checks pass; every quoted log line verified by hand.

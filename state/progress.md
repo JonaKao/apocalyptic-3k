@@ -72,6 +72,12 @@
   besieging a weak garrison); YT <35 in <50 fervour -> highest-fervour neighbour. walk_to /
   change_stance unverified, pcall'ed. 13 Lua tests.
 
+- **F11 (guide + test plan).** README: step-by-step install/play/remove and manual RPFM
+  packing; `docs/ingame-tests.md`: order, time estimate, module table, 9 sections;
+  `checks/f11_docs.py` verifies coverage and that every quoted log line exists in the scripts.
+  Final pack built (54 files, 41 tables) and installed into the game's data folder
+  (2026-11-30). Waiting for the human's in-game test results.
+
 ## Key findings that shape later features
 
 - Army supplies = military force morale (`campaign_variables_tables.military_force_morale_*`).
@@ -86,7 +92,7 @@
 
 ## Next
 
-- F11: install guide, full in-game test plan, final build.
+- Human: run `docs/ingame-tests.md` and report results; F11 passes once they are recorded.
 - F10 notes: garrison size read via garrison forces' general region (unverified: may make every
   siege look weak); a missing change_stance logs per army per turn.
 - F9 notes: tier bundle stays at sea; drain_base does not follow supply.hostile_drain_mult;

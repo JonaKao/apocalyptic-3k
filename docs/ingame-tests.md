@@ -1,7 +1,27 @@
 # In-game tests
 
-The agent cannot play the game, so these steps are for you. Each feature adds its own
-section. Run them after `python3 build.py` and `python3 install.py`.
+The agent cannot play the game, so these steps are for you. Run them after
+`python3 build.py` and `python3 install.py` (README: "Install, play, remove").
+
+**Suggested order (about 2-3 hours in total):** 0 (5 min), then 1, 2, 3 in custom battles
+(45 min), then 4, 5, 6, 8 in one 190 campaign as any faction (1-2 h, play into winter), then
+7 in a Mandate of Heaven campaign as a Yellow Turban faction (30 min). After each section,
+write down what matched and what did not, and copy any `[apoc3k] ERROR` lines.
+
+| Section | Spec modules |
+|---|---|
+| 0 | mod loads |
+| 1 | Modules 1, 3, 6 |
+| 2 | Module 2 |
+| 3 | Modules 4, 5, AI-4 |
+| 4 | Modules 7 (DB), 9 |
+| 5 | Module 7, AI-2 |
+| 6 | Module 8 |
+| 7 | Module 10 |
+| 8 | AI-3 |
+
+AI-1 (campaign AI weights) has nothing to test: the game has no supply-related AI settings
+(see `state/decisions.md`).
 
 **Reading the log:** the mod writes to `lua_mod_log.txt` in the game folder
 (`C:\Program Files (x86)\Steam\steamapps\common\Total War THREE KINGDOMS`). Every line of
@@ -71,7 +91,7 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
 6. Walk a unit into burning grass: its morale should drop noticeably and it should tire
    faster than in vanilla.
 7. Open `lua_mod_log.txt` and tell the agent about these lines if present:
-   - `[apoc3k] battle modules started: fire` (expected at every battle start)
+   - `[apoc3k] battle modules started: fire, rout, command` (expected at every battle start)
    - `[apoc3k] fire: building fire state not readable from script` means the engine does
      not expose building fire to scripts; containment then does nothing (fire spread still
      changes)
@@ -96,7 +116,7 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
    agent if not: the mapping by unit order would be wrong.
 5. **AI general:** wound an enemy general below about a third of his health. He should
    turn and ride back toward his own lines.
-   Log: `[apoc3k] command: AI general N at 0.3x hp falls back`.
+   Log: `[apoc3k] command: AI general N at 0.34 hp falls back`.
 6. Your own generals are never moved by the mod.
 7. Turn `log.verbose` back to `false` afterwards.
 
@@ -123,7 +143,7 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
    own or an allied region. At the start of your next turn (or right after one of your
    armies moves) the army should show the **Supply Line Severed** effect: supplies drain
    much faster and its movement range is shorter.
-   Log: `[apoc3k] supply: force N (your_faction) supply line cut (encircled=true, ...)`.
+   Log: `[apoc3k] supply: force N (<your faction>) supply line cut (encircled=true, ...)`.
 3. **Corridor:** with a road home still open, place an enemy army roughly on the straight
    line between your army and your nearest settlement. The effect should appear
    (`severed=true` in the log). Move the enemy army well away: it should disappear

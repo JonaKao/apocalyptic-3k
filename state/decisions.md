@@ -201,3 +201,7 @@ Each tier bundle cancels tier.offset x 30 (fervour.drain_base, the normal-diffic
 ## 2026-11-30: AI-3 guardrails: move home or camp, unverified calls
 
 On FactionTurnStart each AI army in hostile land is checked: Yellow Turbans below 35 supplies in sub-50 fervour head for the highest-fervour neighbour; otherwise in winter below 30 supplies the army heads for its nearest friendly settlement (none: make camp), unless besieging a garrison of at most half its men. Moves use modify_character:walk_to and camp uses modify_military_force:change_stance(SET_CAMP); neither is used by CA, so both are pcall'ed and a missing move falls back to camping (logged once). Human factions are never touched.
+
+## 2026-11-30: Fixed: docs check verifies every word of quoted log lines
+
+checks/f11_docs.py now requires every word (3+ letters) of each quoted [apoc3k] line to occur in the scripts, skipping placeholders; a wrong word anywhere fails (mutation-tested by the reviewer). Two doc examples corrected (<your faction>, 0.34 hp). Reviewer PASS.
