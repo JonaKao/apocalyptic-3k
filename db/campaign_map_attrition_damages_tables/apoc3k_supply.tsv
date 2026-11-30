@@ -1,0 +1,4 @@
+key	percent_unit_damage
+#campaign_map_attrition_damages_tables;1;db/campaign_map_attrition_damages_tables/apoc3k_supply	
+attrition_morale	7.5000
+attrition_morale_very_low	30.0000

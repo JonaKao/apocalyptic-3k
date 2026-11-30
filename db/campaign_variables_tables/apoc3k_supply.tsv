@@ -1,0 +1,5 @@
+variable_key	value
+#campaign_variables_tables;0;db/campaign_variables_tables/apoc3k_supply	
+military_force_morale_low_level	15.0000
+military_force_morale_max	48.0000
+military_force_morale_starting_value	40.0000

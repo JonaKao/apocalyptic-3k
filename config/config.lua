@@ -127,7 +127,9 @@ APOC3K_CONFIG = {
 		start = 40,                  -- vanilla 60, must be <= max
 		low_level = 15,              -- vanilla 30
 		hostile_drain_mult = 1.0,    -- vanilla drains already -20..-40 (see schema-notes)
-		zero_attrition_mult = 1.5,
+		zero_attrition_mult = 1.5,   -- low / very low supply attrition damage per turn
+		zero_morale_mult = 1.5,      -- vanilla's own 0-supply battle morale penalty (-8) x this
+		zero_begin_fatigue_level = 3, -- they start battles this tired (vanilla effect levels 3-5)
 	},
 	interdiction = {
 		corridor_radius = 25,        -- campaign units: enemy this close to the supply line cuts it
@@ -183,6 +185,5 @@ APOC3K_CONFIG = {
 		general_scan_interval_ms = 1000,
 		general_retreat_distance = 150, -- metres back toward the army's rear
 		general_retreat_hold_s = 30,  -- script keeps the general this long, then returns him to the AI
-		cai_risk_mult = 1.25,         -- CAI caution multipliers chosen in F6
 	},
 }

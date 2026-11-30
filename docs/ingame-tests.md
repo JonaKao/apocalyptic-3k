@@ -99,3 +99,19 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
    Log: `[apoc3k] command: AI general N at 0.3x hp falls back`.
 6. Your own generals are never moved by the mod.
 7. Turn `log.verbose` back to `false` afterwards.
+
+## 4. Scarce supplies and hard winters (F6: Modules 7 DB, 9)
+
+1. Start a new campaign (any faction). Select an army and hover its **supplies** bar: the
+   maximum should be **48** (vanilla 100), and new armies start around 40.
+2. March the army into enemy territory and end turn twice. Supplies should drop by roughly
+   20-40 per turn (depending on difficulty) and reach 0 in about 2 turns.
+3. With supplies at 0, end another turn: the army should lose noticeably more men to
+   attrition than in vanilla. Hover the army's effects: "Empty Military Supplies" should list
+   a morale penalty of -12 (vanilla -8). Start a battle with it: units start already
+   somewhat tired.
+4. Play into **Winter** with an army in a northern province: supplies drain faster than in
+   other seasons, and the army's movement range (the green/yellow path) is shorter than
+   in autumn. Hover the province's winter effect to see the movement penalty listed.
+5. If the movement penalty does not appear in winter, tell the agent (the effect may not
+   work with that scope).

@@ -141,3 +141,23 @@ Not a weakening: F5 adds rally rows to _kv_morale_tables in its own file (apoc3k
 ## 2026-11-28: Rally thresholds are in _kv_morale, not _kv_rules
 
 Spec Module 4 names _kv_rules for post-rout rally thresholds; the real keys (shatter_after_rout_count, shatter_after_*_rout_if_casulties_higher_than) are in _kv_morale_tables, so the override goes there.
+
+## 2026-11-28: Module 9 dry-season flammability not possible
+
+Fire values (_kv_fire_values) are global and cannot be changed by script at runtime, battle weather types have no flammability, and no table links the campaign season to battle fire. The season part of Module 9 therefore covers winter supply drain (x1.6) and movement (-20%) in the 84 provinces that already have winter bundles; seasons.dry_fire_mult stays in config, unused, until a lever is found.
+
+## 2026-11-28: AI-1 CAI weights: no levers, left vanilla
+
+cai_variables (240 rows) has no supply, attrition, season or fervour variables, so AI-1 cannot be done in the DB without guessing at unrelated AI behaviour. The AI's protection against the harsher logistics is AI-2 (softer interdiction drain for AI, F7) and AI-3 (scripted winter/fervour fallback, F10). The F6 check asserts cai_variables stay vanilla; the unused ai.cai_risk_mult config key was removed.
+
+## 2026-11-28: Zero supplies: more attrition, worse battle start
+
+At 0 supplies armies take 1.5x the vanilla low-supply attrition (5% -> 7.5% / 20% -> 30% per turn) and, through the vanilla empty-supplies bundle, start battles at fatigue level 3 with -6 morale. Hostile drain stays at vanilla (-20/-30/-40 by difficulty) because with the 48 cap that already empties a full army in 2 turns, matching the spec's 'starves within 1-2 turns'.
+
+## 2026-11-30: Correction: zero-supply morale scales vanilla's -8, same scope
+
+The earlier decision 'Zero supplies: more attrition, worse battle start' added morale -6 with scope army_to_army_own. effect_bundles_to_effects_junctions_tables is keyed by (effect_bundle_key, effect_key), so that row silently replaced vanilla's -8 force_to_force_own penalty with a weaker one in an unproven scope. Now vanilla's row is scaled by supply.zero_morale_mult (1.5 -> -12) in its own scope; the F6 check keys junction rows on the real primary key, forbids scope changes on overrides and requires the 0-supply morale to be harsher than vanilla.
+
+## 2026-11-30: Fixed: begin-fatigue effect follows the configured level
+
+The empty-supplies starting-fatigue row now uses 3k_main_effect_force_begin_fatigue_<level> with value <level> (vanilla's pairing); the F6 check requires the level to exist in vanilla (3-5) and allows exactly that one row. Reviewer PASS.

@@ -45,6 +45,12 @@
   `apoc3k_battle_command.lua` (retinue map by unit order, collapse on general death or
   shatter, AI general retreat below 35% hp). 23 more Lua tests.
 
+- **F6 (campaign DB).** `tools/dbgen/campaign.py`: supply max 48 / start 40 / low 15,
+  winter drain x1.6 + -20% movement (winter bundles), 0-supply attrition 20% -> 30% per turn
+  (the 5% 'attrition_morale' row is referenced by no vanilla attrition, likely inert), empty
+  supplies -> battle fatigue level 3 and morale -12 (vanilla -8 x1.5). Dry-season fire and CAI weights have no
+  lever (decisions); hostile drain left vanilla (already starves in 2 turns at 48).
+
 ## Key findings that shape later features
 
 - Army supplies = military force morale (`campaign_variables_tables.military_force_morale_*`).
@@ -59,7 +65,7 @@
 
 ## Next
 
-- F6: campaign DB (supplies, seasons, CAI weights). First campaign feature.
+- F7: supply-line interdiction script (first campaign Lua; needs campaign mocks).
 - F5 notes for in-game testing: retinue mapping by unit order is the biggest risk (check
   the logged mapping); reinforcement armies arriving mid-battle are not mapped; rout
   slaughter re-trigger cadence and abilities on routing units are unverified.

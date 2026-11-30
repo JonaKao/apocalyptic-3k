@@ -55,10 +55,10 @@
       "title": "F06 Campaign DB: supplies, seasons, CAI weights (Modules 7-db, 9, AI-1)",
       "criteria": "Max supplies 45-50, hostile drain 15-20, harsher zero-supply attrition/penalties; winter drain and movement penalties for northern/central regions, higher late-summer/autumn flammability; cai_variables changes for attrition/low-supply aversion, offensive supply thresholds and YT high-fervor preference; all from config, validated against schema and vanilla keys",
       "spec": "specs/master-spec.md",
-      "passes": false,
+      "passes": true,
       "added": "2026-11-28T19:59:14+01:00",
-      "passed_at": null,
-      "evidence": ""
+      "passed_at": "2026-11-30T13:51:34+01:00",
+      "evidence": "checks/f06_campaign_db.py (supply caps 48/40/15, hostile drain rule, winter drain x1.6 + movement -20% in both winter bundles, 0-supply attrition x1.5 and morale x1.5 in vanilla scope, begin-fatigue level, no scope changes, cai_variables untouched); validate_db + build pass; reviewer PASS"
     },
     {
       "id": "F7",

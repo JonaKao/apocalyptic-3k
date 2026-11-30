@@ -1,11 +1,8 @@
-# Review F5 (iteration 1): PASS
+# Review F6 (iteration 2): PASS
 
-Notes only:
-- Retinue mapping assumes generals are followed by their units in army order (biggest in-game risk; in-game test step 4).
-- Reinforcement armies arriving later are not mapped.
-- Release test does not observe release_control / B.held clearing.
-- Rout slaughter re-trigger cadence unverified (same as F4).
-- stat_missile_block_chance lacked its own schema row.
-- Rally thresholds live in _kv_morale_tables, not the spec's _kv_rules (documented, no decision).
-- grid_cell >= pursuit_radius only enforced by a test.
-All 10 checks pass.
+- [minor] 0-supply fatigue row always uses begin_fatigue_3 and puts the configured level in its value; levels 4/5 would write an unpaired row. Check hard-codes the same key.
+- [note] attrition_morale (5% -> 7.5%) is referenced by no vanilla attrition; only attrition_morale_very_low (20% -> 30%) applies at 0 supplies.
+- [note] winter movement scope pairing unverified (disclosed, in-game step 5).
+- [note] cai_risk_mult removal backed by decision.
+- [note] hostile drain harsher than spec (recorded).
+All 11 checks pass.

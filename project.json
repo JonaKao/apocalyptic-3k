@@ -50,6 +50,11 @@
       "timeout": 300
     },
     {
+      "name": "F6 campaign DB (supplies, winter, attrition)",
+      "cmd": "python3 tools/gen_db.py && python3 checks/f06_campaign_db.py",
+      "timeout": 300
+    },
+    {
       "name": "Build pack and verify contents",
       "cmd": "python3 checks/build_check.py",
       "timeout": 600
