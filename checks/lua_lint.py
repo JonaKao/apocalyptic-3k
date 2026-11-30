@@ -63,6 +63,8 @@ REQUIRED_CONFIG = [
     "interdiction.bfs_max_nodes",
     "devastation.casualty_threshold", "devastation.duration_min", "devastation.duration_max",
     "devastation.replenishment_mult", "devastation.income_mult", "devastation.supply_drain",
+    "devastation.big_battle_casualties", "devastation.sack_on_capture", "devastation.raze_duration",
+    "devastation.food_mult",
     "seasons.winter_drain_mult", "seasons.winter_movement_mult", "seasons.dry_fire_mult",
     "fervour.resource_key", "fervour.tiers", "fervour.virtual_node_threshold",
     "fervour.devastation_cap_tier",

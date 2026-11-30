@@ -20,6 +20,11 @@
 	    forces   = { { cqi = 1, faction = "f1", region = "r2", x = 10, y = 0, morale = 40,
 	                   citizenry = false, general = true, besieging = false }, ... },
 	  }
+	Force spec also takes units = { men, men, ... } (force:unit_list(), unit:number_of_men()).
+	mock.pending_battle = { attacker = cqi, defender = cqi, region = key,
+	  secondary_attackers = { cqi, ... }, secondary_defenders = { cqi, ... } } models
+	cm:query_model():pending_battle(); mock.capture_context / mock.raze_context build event
+	contexts; mock.destroy(cqi) removes a force.
 	Records: force.bundles / region.bundles (key -> turns), mock.region_bundle_log,
 	mock.force_bundle_log, mock.moves, mock.stances
 ]]
@@ -42,6 +47,8 @@ function mock.campaign(spec)
 	mock.force_bundle_log, mock.region_bundle_log, mock.moves, mock.stances = {}, {}, {}, {}
 	mock.season = spec.season or "season_summer"
 	mock.saved = {}
+	mock.pending_battle = nil
+	mock.no_men_api = spec.no_men_api
 	mock.turn = spec.turn or 1
 
 	for _, fs in ipairs(spec.factions or {}) do
@@ -138,6 +145,18 @@ function mock.campaign(spec)
 		function force:is_null_interface() return false end
 		function force:active_stance() return self.spec.stance or "MILITARY_FORCE_ACTIVE_STANCE_TYPE_DEFAULT" end
 		function force:is_besieging() return self.spec.besieging == true end
+		function force:unit_list()
+			local units = {}
+			for _, men in ipairs(self.spec.units or { 100 }) do
+				local u = { men = men }
+				if not mock.no_men_api then
+					function u:number_of_men() return self.men end
+				end
+				function u:percentage_proportion_of_full_strength() return 100 end
+				table.insert(units, u)
+			end
+			return list(units)
+		end
 		C.forces[fs.cqi] = force
 		C.chars[fs.cqi] = char
 		table.insert(C.force_order, force)
@@ -182,6 +201,27 @@ function cm:query_model()
 		return w
 	end
 	function m:season() return mock.season end
+	function m:pending_battle()
+		local pb = mock.pending_battle
+		local o = {}
+		function o:is_null_interface() return pb == nil end
+		function o:attacker() return (pb and pb.attacker) and mock.char(pb.attacker) or NULL end
+		function o:defender() return (pb and pb.defender) and mock.char(pb.defender) or NULL end
+		function o:region() return (pb and pb.region) and mock.c.regions[pb.region] or NULL end
+		function o:has_defender() return pb ~= nil and pb.defender ~= nil end
+		function o:secondary_attackers()
+			local out = {}
+			for _, c in ipairs((pb and pb.secondary_attackers) or {}) do table.insert(out, mock.char(c)) end
+			return list(out)
+		end
+		function o:secondary_defenders()
+			local out = {}
+			for _, c in ipairs((pb and pb.secondary_defenders) or {}) do table.insert(out, mock.char(c)) end
+			return list(out)
+		end
+		function o:has_been_fought() return pb ~= nil and pb.fought == true end
+		return o
+	end
 	function m:turn_number() return mock.turn end
 	return m
 end
@@ -240,4 +280,24 @@ end
 function mock.faction_context(key)
 	local f = mock.c.factions[key]
 	return { faction = function() return f end }
+end
+
+function mock.capture_context(region_key, cqi)
+	local region = mock.c.regions[region_key]
+	return { garrison_residence = function()
+		return { region = function() return region end }
+	end, query_character = function() return mock.char(cqi) end }
+end
+
+function mock.raze_context(region_key)
+	local region = mock.c.regions[region_key]
+	return { region = function() return region end }
+end
+
+--- Remove a force (destroyed in battle).
+function mock.destroy(cqi)
+	for i, f in ipairs(mock.c.force_order) do
+		if f.spec.cqi == cqi then table.remove(mock.c.force_order, i) break end
+	end
+	mock.c.forces[cqi] = nil
 end

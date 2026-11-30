@@ -10,7 +10,7 @@ cut down; armies that wobble when their general falls; scarce supplies and suppl
 that can be cut; regions left devastated by big battles and sacks; hard winters; and
 Yellow Turban armies that live off high-Fervor land. AI guardrails keep the AI coping.
 
-**Status:** F1-F7 done. The mod builds and loads, and changes battles: units 1.5x bigger
+**Status:** F1-F8 done. The mod builds and loads, and changes battles: units 1.5x bigger
 (about 240 infantry / 60 cavalry on Ultra), deadlier melee and missiles, heavier cavalry
 charges, faster and harsher fatigue. Fire spreads faster over grass and scrub and hurts
 troops; idle troops next to a burning building fight the fire and can put it out.
@@ -19,8 +19,9 @@ nerve of his own 6 units; wounded AI generals pull back. On the campaign map arm
 at most 48 supplies, starve within about two turns in enemy land, suffer more attrition at
 zero, and winters drain supplies faster and slow movement. An army whose road home is cut
 (encircled, or an enemy army sitting on its line back) gets "Supply Line Severed": a much
-faster drain and slower movement (milder for the AI). Devastation and Yellow Turban
-logistics come with F8-F10. What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
+faster drain and slower movement (milder for the AI). Battles with 3,000+ dead, captured
+and razed cities leave the region "Devastated Land" for 4-6 turns (less food, income and
+replenishment, extra supply drain). Yellow Turban logistics and AI fallbacks come with F9-F10. What the spec assumed versus what the game really has: `docs/schema-notes.md`. Scope: `specs/master-spec.md`; plan:
 `features.json` (F1-F11).
 
 ## How to run
@@ -57,7 +58,8 @@ Then start the game launcher, open **Mods**, tick **apocalyptic_3k** and press *
 - `tools/dbgen/abilities.py`: hidden unit abilities, the battle stand-in for effect bundles
   (3K battle scripts cannot apply effect bundles)
 - `script/campaign/mod/apocalyptic_campaign.lua`: campaign entry point (listeners);
-  `apoc3k_campaign_common.lua` helpers, `apoc3k_campaign_supply.lua` supply-line checks
+  `apoc3k_campaign_common.lua` helpers, `apoc3k_campaign_supply.lua` supply-line checks,
+  `apoc3k_campaign_devastation.lua` Scorched Earth
 - `tools/gen_db.py` + `tools/dbgen/*.py`: write `db/` (never edit `db/` by hand);
   `dbgen/battle.py` = unit scale, spacing, lethality, cavalry, fatigue; `fire.py`, `rout.py`;
   `campaign.py` = supplies, winter, attrition
@@ -84,6 +86,7 @@ Every change must pass these before it is committed:
 - **F5 rout + command DB**: `python3 tools/gen_db.py && python3 checks/f05_rout_db.py`
 - **F6 campaign DB (supplies, winter, attrition)**: `python3 tools/gen_db.py && python3 checks/f06_campaign_db.py`
 - **F7 supply-line bundles**: `python3 tools/gen_db.py && python3 checks/f07_supply_line_db.py`
+- **F8 devastation bundle**: `python3 tools/gen_db.py && python3 checks/f08_devastation_db.py`
 - **Build pack and verify contents**: `python3 checks/build_check.py`
 <!-- aaf:checks:end -->
 
@@ -92,6 +95,7 @@ Every change must pass these before it is committed:
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
+- 2026-11-30: F8: Scorched Earth regional devastation (Module 8) (2 attempts, review passed, a follow-up fix is waiting for a decision)
 - 2026-11-30: F7: Supply-line interdiction script (Module 7, AI-2) (2 attempts, review passed)
 - 2026-11-30: F6: Campaign DB: supplies, seasons, CAI weights (Modules 7-db, 9, AI-1) (2 attempts, review passed)
 - 2026-11-28: F5: Rout slaughter, decapitation shock, AI general retreat (Modules 4, 5, AI-4) (review passed)

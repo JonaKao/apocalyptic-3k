@@ -3,6 +3,7 @@
 TEST_MODE = "campaign"
 require_mod("script/campaign/mod/apoc3k_campaign_common.lua")
 require_mod("script/campaign/mod/apoc3k_campaign_supply.lua")
+require_mod("script/campaign/mod/apoc3k_campaign_devastation.lua")
 require_mod("script/campaign/mod/apocalyptic_campaign.lua")
 
 local HUMAN = "apoc3k_bundle_supply_line_severed_human"

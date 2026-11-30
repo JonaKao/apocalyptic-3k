@@ -1,10 +1,9 @@
-# Review F7 (iteration 2): PASS
+# Review F8 (iteration 2): PASS
 
-Notes only:
-- Nearest friendly settlement includes allies' settlements (consistent with the allies decision).
-- A stationary army is only re-checked on its own turn start / move: enemy moves onto its line are detected next turn.
-- C.at_war has no own pcall (listener pcall catches); rebels may not count as at war.
-- O(armies^2) per turn; watch end-turn time.
-- progress.md said 18 tests; there are 21.
-- f07 check only notes drains differing from -30/-18; AI-softer rule enforced.
-All 12 checks pass.
+- [minor] A later, shorter devastation (capture after a 6-turn siege battle) re-applies the bundle and can shorten it; no test for two events in a row.
+- [note] Food effect region_to_province_own: two devastated regions in one province stack (-80%).
+- [note] region_to_force_any with these effects has no vanilla precedent (in-game step 1).
+- [note] save/load untested offline (engine owns the counter; in-game step 4).
+- [note] README dbgen list misses supply_line.py / devastation.py.
+- [note] a test mutates APOC3K_CONFIG (reloaded per test).
+All 13 checks pass.

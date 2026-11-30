@@ -75,10 +75,10 @@
       "title": "F08 Scorched Earth regional devastation (Module 8)",
       "criteria": "Hook battle completion and sack/raze events; casualty threshold from config (3000); apply 4-6 turn devastated land region bundle (-50% replenishment, -40% food/income, +15 supply drain for armies there); duration tracking survives save/load; unit tests for threshold and sack/raze paths",
       "spec": "specs/master-spec.md",
-      "passes": false,
+      "passes": true,
       "added": "2026-11-28T19:59:15+01:00",
-      "passed_at": null,
-      "evidence": ""
+      "passed_at": "2026-11-30T14:06:29+01:00",
+      "evidence": "F8 reviewer PASS (iteration 2): checks/f08_devastation_db.py + 18 Lua tests (threshold, reinforcements, garrisons, capture/raze, duration, no shortening)"
     },
     {
       "id": "F9",

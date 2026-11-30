@@ -57,6 +57,11 @@
   Campaign mock `tests/mock/mock_campaign.lua`; 21 Lua tests. Corridor check also in
   friendly land (only city proximity exempts); bundle removed at sea.
 
+- **F8 (Scorched Earth).** `tools/dbgen/devastation.py` (region bundle: supply -15 for any army,
+  replenishment -50%, food -40%, income -40%). `apoc3k_campaign_devastation.lua`: men counted
+  on PendingBattle / BattleCompleted, 3000+ dead -> 4-6 turns; capture (switchable) 4, raze 6.
+  12 Lua tests.
+
 ## Key findings that shape later features
 
 - Army supplies = military force morale (`campaign_variables_tables.military_force_morale_*`).
@@ -71,7 +76,7 @@
 
 ## Next
 
-- F8: Scorched Earth (battle casualties / sack / raze -> devastated region bundle).
+- F9: Yellow Turban fervour tiers + virtual supply nodes (hooks in apoc3k.supply).
 - F7 in-game: tune interdiction distances (campaign coordinate scale unknown); a stationary
   army is re-checked only on its own turn start/move (one-turn delay); rebel armies may not
   count as "at war" and so may not block lines; watch end-turn time (O(armies^2)).
@@ -96,6 +101,8 @@
 
 - Re-enable Fervour outside Mandate of Heaven, so Module 10 works in the 190 campaign?
 - OK that the agent read `Three_Kingdoms.exe` (read-only) for API names?
+- Every capture currently devastates the region (3K cannot tell a sack from an occupation).
+  Keep that, or only devastate after razing and big battles (`devastation.sack_on_capture`)?
 - Formation spacing: the mod packs formations 10% tighter (`scale.spacing_mult = 0.9`) so
   1.5x units keep a similar frontage. The spec's wording could also mean "wider spacing so
   dense formations do not stall pathfinding". Keep 0.9, or use 1.0 / >1?

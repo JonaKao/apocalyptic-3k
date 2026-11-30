@@ -177,3 +177,15 @@ Spec Module 7 step 2 exempts only armies in immediate city proximity, so the cor
 ## 2026-11-30: Supply-line readings: sources, allies, sea
 
 A region owned by the army's faction or a treaty ally counts as a supply source even if an enemy army stands in it (a besieged home city still supplies the road home); enemy armies block only regions the search must cross. Allies = treaty_components_alliance (diplomacy_manager:is_allied_to); coalitions and vassals do not count. An army at sea has no supply line: its bundle is removed.
+
+## 2026-11-30: Devastation: casualties by men count, captures count as sacks
+
+Battle casualties are measured by counting each army's men (unit:number_of_men over unit_list) on PendingBattle and again on BattleCompleted; destroyed armies lose all men. number_of_men is exe-only (unverified): if missing, the module logs once and skips casualty devastation. 3K exposes no sack event or occupation decision, so with devastation.sack_on_capture (default true) every capture devastates the region for 4 turns; razing gives 6. The bundle hits every army in the region (region_to_force_any), not only the owner's. Open question for the human: keep devastating every capture?
+
+## 2026-11-30: Devastation counts every army in the battle
+
+Casualties now include reinforcing armies (pending_battle secondary_attackers / secondary_defenders, as CA's battle cache reads them) and garrisons; after the battle forces are found by command queue index among all forces, not only field armies, so a garrison that holds its city is not counted as wiped out.
+
+## 2026-11-30: Fix: devastation never shortened by a later event
+
+D.devastate keeps a running devastation that ends later (end turn stored with cm:set_saved_value, which CA uses 346 times and which survives saves). 3 Lua tests. Kept without a fix review because the usage limit was reached; review it first next session.

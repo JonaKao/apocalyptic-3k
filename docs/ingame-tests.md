@@ -138,3 +138,17 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
 7. The distances (how close counts as "on the line") are first guesses. If the effect
    appears far too easily or never, tell the agent what you saw; also report the log line
    `[apoc3k] campaign: settlement positions read with ...`.
+
+## 6. Scorched Earth (F8: Module 8)
+
+1. In a campaign, fight a big field battle (several full armies, thousands of dead).
+   Afterwards, select the region where it happened: it should show **Devastated Land**
+   (food and income down, replenishment halved, armies there lose extra supplies).
+   Log: `[apoc3k] devastation: <region> devastated for 4..6 turns (NNNN dead)`.
+2. A small skirmish (under about 3,000 dead) should leave the land alone.
+3. Capture a settlement: its region becomes devastated for 4 turns
+   (`... (captured)`). Raze one, if your faction can: 6 turns (`... (razed)`).
+4. After the stated number of turns the effect disappears by itself, also after saving and
+   loading the game.
+5. If the log says `devastation: unit men count not readable from script`, battle
+   devastation cannot work in this game version; tell the agent.

@@ -1,0 +1,3 @@
+key	localised_description	localised_title	ui_icon	bundle_target	icon_supplement_colour_type	show_in_generic_bundle_display
+#effect_bundles_tables;3;db/effect_bundles_tables/apoc3k_devastation						
+apoc3k_bundle_devastated_land	War has stripped this land bare. Fields are burnt, granaries looted and villages empty: armies here find nothing to eat and few recruits.	Devastated Land	military_supplies.png	region	negative	true

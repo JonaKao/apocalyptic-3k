@@ -60,6 +60,11 @@
       "timeout": 300
     },
     {
+      "name": "F8 devastation bundle",
+      "cmd": "python3 tools/gen_db.py && python3 checks/f08_devastation_db.py",
+      "timeout": 300
+    },
+    {
       "name": "Build pack and verify contents",
       "cmd": "python3 checks/build_check.py",
       "timeout": 600

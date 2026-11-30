@@ -146,9 +146,13 @@ APOC3K_CONFIG = {
 		casualty_threshold = 3000,
 		duration_min = 4,
 		duration_max = 6,
-		big_battle_casualties = 6000, -- at or above: duration_max
+		big_battle_casualties = 6000, -- at or above: duration_max (linear in between)
+		sack_on_capture = true,       -- 3K's capture event does not say whether a city was looted:
+		                              -- true = every capture devastates (duration_min turns)
+		raze_duration = 6,            -- turns of devastation after razing a settlement
 		replenishment_mult = 0.5,
-		income_mult = 0.6,
+		income_mult = 0.6,           -- -40% income (gdp)
+		food_mult = 0.6,             -- -40% food
 		supply_drain = -15,
 	},
 

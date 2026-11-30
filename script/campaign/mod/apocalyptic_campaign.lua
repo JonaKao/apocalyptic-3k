@@ -21,5 +21,17 @@ function apocalyptic_campaign()
 	apoc3k.campaign_started = true
 	apoc3k.listen("apoc3k_character_turn_start", "CharacterTurnStart", true, character_event)
 	apoc3k.listen("apoc3k_character_moved", "CharacterFinishedMovingEvent", true, character_event)
-	apoc3k.log("campaign modules started: supply")
+	local started = { "supply" }
+	for _, name in ipairs({ "devastation" }) do
+		local module = apoc3k[name]
+		if module and module.start then
+			-- each module starts on its own, so one failure cannot stop the others
+			if apoc3k.safe("start " .. name, function() module.start() return true end)() then
+				table.insert(started, name)
+			end
+		else
+			apoc3k.error("campaign module " .. name .. " not loaded")
+		end
+	end
+	apoc3k.log("campaign modules started: " .. table.concat(started, ", "))
 end
