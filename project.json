@@ -75,9 +75,14 @@
       "timeout": 60
     },
     {
-      "name": "Build pack and verify contents",
+      "name": "Build the four packs and verify contents",
       "cmd": "python3 checks/build_check.py",
       "timeout": 600
+    },
+    {
+      "name": "Packs combine: no shared path or DB key conflicts",
+      "cmd": "python3 checks/packs_check.py",
+      "timeout": 900
     }
   ]
 }

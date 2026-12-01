@@ -8,6 +8,9 @@
 
 	CharacterFinishedMovingEvent exists in the engine but CA never uses it (unverified), so
 	every check also runs on CharacterTurnStart.
+
+	All campaign modules ship in the apoc3k_supply pack (tools/packs.py); each is still
+	started only if its file is loaded, and a missing one is not an error.
 ]]
 
 local function character_event(context)
@@ -15,7 +18,9 @@ local function character_event(context)
 	if apoc3k.fervour then
 		apoc3k.fervour.on_character(context)
 	end
-	apoc3k.supply.on_character(context)
+	if apoc3k.supply then
+		apoc3k.supply.on_character(context)
+	end
 end
 
 function apocalyptic_campaign()
@@ -25,7 +30,10 @@ function apocalyptic_campaign()
 	apoc3k.campaign_started = true
 	apoc3k.listen("apoc3k_character_turn_start", "CharacterTurnStart", true, character_event)
 	apoc3k.listen("apoc3k_character_moved", "CharacterFinishedMovingEvent", true, character_event)
-	local started = { "supply" }
+	local started = {}
+	if apoc3k.supply then
+		table.insert(started, "supply")
+	end
 	for _, name in ipairs({ "devastation", "fervour", "guardrails" }) do
 		local module = apoc3k[name]
 		if module and module.start then
@@ -34,7 +42,7 @@ function apocalyptic_campaign()
 				table.insert(started, name)
 			end
 		else
-			apoc3k.error("campaign module " .. name .. " not loaded")
+			apoc3k.trace("campaign module " .. name .. " not enabled (its pack is not installed)")
 		end
 	end
 	apoc3k.log("campaign modules started: " .. table.concat(started, ", "))

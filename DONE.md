@@ -23,7 +23,7 @@ A task is finished only when every item below holds. The reviewer checks each on
 - [ ] Every DB override row validates against the RPFM 3K schema; every foreign key
       (effect, bundle, unit, scope) resolves to a vanilla or mod key
 - [ ] New DB keys start with `apoc3k_`; no vanilla file or pack is modified
-- [ ] `python3 build.py` produces `dist/apocalyptic_3k.pack` containing the changed files
+- [ ] `python3 build.py` produces the four `dist/<pack>.pack` files containing the changed files, and they combine without conflicts (`checks/packs_check.py`)
 - [ ] Lua logic for the feature has offline unit tests against the mock game API, covering
       the spec's thresholds and edge cases (e.g. melee lockout, tier boundaries 49/50/64/65,
       human vs AI drain, BFS blocked/unblocked)

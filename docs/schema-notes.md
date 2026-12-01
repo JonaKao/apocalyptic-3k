@@ -57,8 +57,10 @@ engine, **not** which object it belongs to or its arguments; such rows say
    it then call `core:execute_mods(context)` (on `FirstTickAfterWorldCreated`), which runs the
    function named after each file. In battle it only calls `core:load_mods`, and nothing in
    vanilla shows the per-file function being run there. So battle scripts must start their
-   work when the file loads, not in that function. The shared config is packed as
-   `script/_lib/mod/apoc3k_config.lua` from `config/config.lua`.
+   work when the file loads, not in that function. The config is packed per Workshop
+   pack as `script/_lib/mod/apoc3k_config_<pack>.lua`, split from `config/config.lua`
+   (tools/packs.py); since 2026-12-01 the mod ships as four packs whose shared files
+   (core, battle helpers, battle entry point) are byte-identical at the same path.
 10. **Logging.** CA's `ModLog()` opens `lua_mod_log.txt` with "w" (truncating it) on its first
    call in every script environment, so battle lines would vanish when the campaign starts.
    The mod therefore appends to `lua_mod_log.txt` itself (`io.open(..., "a")`) and also

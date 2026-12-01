@@ -7,6 +7,11 @@ A test file declares tests with  test("name", function() ... end)  and may use
 assert_eq(actual, expected, msg), assert_near(actual, expected, tol, msg), assert_true(v, msg).
 The test file names which mod scripts it needs with  require_mod("script/battle/mod/x.lua")
 (reloaded before every test), or loads one immediately with  load_file("...").
+load_packs({ "apoc3k_fire", ... }, "battle"|"campaign") replaces all of that with what the
+game loads for those Workshop packs (tools/packs.py) enabled in that order: one copy per
+path (the first pack's), _lib/mod files first, then the mode's mod folder, each in pack
+order; in campaign mode it then calls the function named after each loaded file, like
+CA's execute_mods.
 
     python3 tests/run_lua_tests.py            # all tests
     python3 tests/run_lua_tests.py fire       # only files whose name contains "fire"
@@ -42,12 +47,46 @@ end
 """
 
 
-def load(rt, path):
-    src = path.read_text(encoding="utf-8")
-    fn, err = rt.eval("function(s, n) local f, e = loadstring(s, n) return f, e end")(src, "@" + path.relative_to(ROOT).as_posix())
+def load_text(rt, src, name):
+    fn, err = rt.eval("function(s, n) local f, e = loadstring(s, n) return f, e end")(src, "@" + name)
     if fn is None:
         raise RuntimeError(err)
     fn()
+
+
+def load(rt, path):
+    load_text(rt, path.read_text(encoding="utf-8"), path.relative_to(ROOT).as_posix())
+
+
+_pack_sources = None
+
+
+def make_load_packs(rt):
+    def load_packs(names, mode):
+        global _pack_sources
+        if _pack_sources is None:
+            sys.path.insert(0, str(ROOT / "tools"))
+            import packs
+            cfg = packs.load_config()
+            _pack_sources = {n: packs.script_sources(n, cfg) for n in packs.ORDER}
+        names = [names[i] for i in range(1, len(names) + 1)]
+        rt.globals().mock.reset(mode)
+        rt.execute("apoc3k = nil; APOC3K_CONFIG = nil")
+        files = {}
+        for n in names:
+            for path, text in _pack_sources[n].items():
+                files.setdefault(path, text)  # the engine sees one file per path
+        folder = "script/battle/mod/" if mode == "battle" else "script/campaign/mod/"
+        order = [p for p in files if p.startswith("script/_lib/mod/")] +                 [p for p in files if p.startswith(folder)]
+        for path in order:
+            load_text(rt, files[path], path)
+        if mode == "campaign":
+            for path in order:
+                fn = rt.globals()[pathlib.PurePosixPath(path).stem]
+                if fn is not None and rt.eval("type")(fn) == "function":
+                    fn()
+        return len(order)
+    return load_packs
 
 
 def run_file(test_file):
@@ -75,6 +114,7 @@ def run_file(test_file):
 
     rt.globals().require_mod = require_mod
     rt.globals().load_file = lambda rel: load(rt, ROOT / rel)  # load now, unconditionally
+    rt.globals().load_packs = make_load_packs(rt)
     load(rt, ROOT / "config" / "config.lua")
     for f in sorted((ROOT / "script" / "_lib" / "mod").glob("*.lua")):
         load(rt, f)

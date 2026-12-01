@@ -1,7 +1,8 @@
 # In-game tests
 
 The agent cannot play the game, so these steps are for you. Run them after
-`python3 build.py` and `python3 install.py` (README: "Install, play, remove").
+`python3 build.py` and `python3 install.py` (README: "Install, play, remove"). Sections 1-8
+assume all four packs are ticked in the launcher.
 
 **Suggested order (about 2-3 hours in total):** 0 (5 min), then 1, 2, 3 in custom battles
 (45 min), then 4, 5, 6, 8 in one 190 campaign as any faction (1-2 h, play into winter), then
@@ -10,7 +11,7 @@ write down what matched and what did not, and copy any `[apoc3k] ERROR` lines.
 
 | Section | Spec modules |
 |---|---|
-| 0 | mod loads |
+| 0 | the four packs load (smoke tests 0a-0e) |
 | 1 | Modules 1, 3, 6 |
 | 2 | Module 2 |
 | 3 | Modules 4, 5, AI-4 |
@@ -30,22 +31,54 @@ them into the chat. The mod only ever adds lines to this file, so older runs sta
 (other mods, or CA's own logging, may clear it when the game starts). Look at the newest
 lines at the bottom.
 
-## 0. The mod loads (F2)
+## 0. The mods load: one smoke test per pack, then all four (F2, pack split)
 
-1. Run `python3 build.py`, then `python3 install.py`.
-2. Start the game through Steam. In the launcher, open **Mods**, tick **apocalyptic_3k**
-   and press **Play**.
-3. In the main menu, choose **Custom Battle**, start any land battle, wait until the
-   deployment phase shows, then quit to the main menu.
-4. Start (or load) a campaign and wait until you can move an army, then quit.
-5. Open `lua_mod_log.txt`. Expected lines near the bottom:
-   - `[apoc3k] Apocalyptic Three Kingdoms 0.1.0 loaded (battle)`, written when the battle loads
-   - `[apoc3k] Apocalyptic Three Kingdoms 0.1.0 loaded (campaign)`
-   and no `[apoc3k] ERROR` lines. (You may also see `... loaded (frontend)` from the main menu.)
-6. If neither line is there, the launcher probably did not enable the mod: check the Mods
-   tab. If only one of them is missing, tell the agent which one: that is a real finding.
+The mod is four separate packs (README: "The four mods"). Each smoke test takes about
+5 minutes. `install.py` puts all four into the game's `data` folder; the launcher's **Mods**
+tab decides which are on.
 
-To remove the mod: untick it in the launcher, or run `python3 install.py --uninstall`.
+**How to run one smoke test:**
+1. Close the game. Run `python3 build.py`, then `python3 install.py` (it also removes the
+   old `apocalyptic_3k.pack`).
+2. Start the game through Steam. In the launcher, open **Mods**, tick **only** the pack(s)
+   named in the test, untick the other apoc3k_ packs, and press **Play**.
+3. Do what the test says, quit, and open `lua_mod_log.txt` in the game folder. Look at the
+   newest lines at the bottom. There must be no `[apoc3k] ERROR` line in any test.
+
+**0a. apoc3k_rout_command alone.** Start any Custom Battle (land), wait for deployment, quit.
+- `[apoc3k] Apocalyptic Three Kingdoms 0.1.0 loaded (battle)`
+- `[apoc3k] packs enabled: <the packs you ticked>` (here only apoc3k_rout_command)
+- `[apoc3k] battle modules started: rout, command`
+- `[apoc3k] command: retinues mapped: N generals, N units`
+
+**0b. apoc3k_fire alone.** Same custom battle.
+- `[apoc3k] Apocalyptic Three Kingdoms 0.1.0 loaded (battle)`
+- `[apoc3k] packs enabled: <the packs you ticked>` (only apoc3k_fire)
+- `[apoc3k] battle modules started: fire`
+- no `command:` line (that module is not installed, and that is fine)
+
+**0c. apoc3k_battle_scale alone.** This pack has no scripts, so it writes **no** `[apoc3k]`
+lines at all. Instead, in the custom battle's deployment, hover an infantry unit card: about
+240 men on Ultra unit size, 180 on Large (vanilla 160 / 120).
+
+**0d. apoc3k_supply alone.** Start (or load) a campaign, wait until you can move an army, quit.
+- `[apoc3k] Apocalyptic Three Kingdoms 0.1.0 loaded (campaign)`
+- `[apoc3k] campaign modules started: supply, devastation, fervour, guardrails`
+- In a Custom Battle this pack writes only the `loaded (battle)` line, and no
+  `battle modules started` line (it has no battle modules).
+
+**0e. All four together.** Tick all four. Custom Battle, then a campaign as above.
+- battle: `[apoc3k] packs enabled: <the packs you ticked>` (apoc3k_fire, apoc3k_rout_command,
+  apoc3k_supply; apoc3k_battle_scale never appears there, it has no scripts) and
+  `[apoc3k] battle modules started: fire, rout, command`, and units are 1.5x larger
+- campaign: `[apoc3k] campaign modules started: supply, devastation, fervour, guardrails`
+- the `loaded (battle)` line appears **once** per battle, not once per pack.
+
+If no `[apoc3k]` line appears at all, the launcher probably did not enable the packs: check
+the Mods tab. If a test shows a different module list than above, tell the agent which test
+and what the line said: that is a real finding.
+
+To remove the mods: untick them in the launcher, or run `python3 install.py --uninstall`.
 
 ## 1. Bigger, deadlier battles and harsher fatigue (F3: Modules 1, 3, 6)
 

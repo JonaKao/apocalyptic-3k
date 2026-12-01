@@ -2,8 +2,8 @@
 	Apocalyptic Three Kingdoms: every tuning number lives here (spec section 1).
 
 	This file is used twice:
-	  * In game it is packed as script/_lib/mod/apoc3k_config.lua and read by the
-	    battle and campaign scripts at runtime.
+	  * build.py splits it per Workshop pack (tools/packs.py): each pack ships only its
+	    sections as script/_lib/mod/apoc3k_config_<pack>.lua, read by its scripts at runtime.
 	  * At build time tools/gen_db.py reads it (through lupa) to compute the DB overrides.
 	    Changing a DB-backed number means: edit here, then run python3 build.py.
 

@@ -3,8 +3,12 @@
 
 	CA's mod loader (script/_lib/lib_mod_loader.lua) loads every file in script/_lib/mod/
 	before script/battle/mod/ or script/campaign/mod/. This file only defines functions;
-	it reads APOC3K_CONFIG (from apoc3k_config.lua) when they are called, so load order
-	inside _lib/mod does not matter.
+	it reads APOC3K_CONFIG (merged from each enabled pack's apoc3k_config_<pack>.lua) when
+	they are called, so load order inside _lib/mod does not matter.
+
+	Every script pack ships this file byte-identical at the same path (tools/packs.py), so
+	the engine loads one copy. Loading it again is harmless: it only redefines the same
+	functions, and the announcement is flag-guarded.
 
 	Every recurring or event callback of the mod goes through apoc3k.listen / every /
 	after: they wrap the callback in pcall, so an error is logged to lua_mod_log.txt and
@@ -21,7 +25,7 @@ local LOG_FILE = "lua_mod_log.txt"
 function apoc3k.cfg(path)
 	local node = APOC3K_CONFIG
 	if node == nil then
-		error("APOC3K_CONFIG not loaded (apoc3k_config.lua missing from the pack?)")
+		error("APOC3K_CONFIG not loaded (no apoc3k_config_<pack>.lua in the enabled packs?)")
 	end
 	for part in string.gmatch(path, "[^%.]+") do
 		if type(node) ~= "table" then

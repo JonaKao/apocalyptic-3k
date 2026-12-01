@@ -117,6 +117,24 @@
 - F3 data facts: DB cavalry units have 40 riders (not 80 as F1 notes first said), infantry 160;
   spacing lives in unit_spacings_tables; horse mass on mounts_tables.entity battle entities.
 
+## Four Workshop packs (2026-12-01, specs/split-packs.md)
+
+The mod now ships as four packs instead of apocalyptic_3k.pack: apoc3k_rout_command,
+apoc3k_fire, apoc3k_battle_scale (DB only), apoc3k_supply. Membership in tools/packs.py
+(db files by stem); shared scripts (core, battle common, battle entry) ship byte-identical;
+each script pack has a generated apoc3k_config_<pack>.lua that deep-merges into
+APOC3K_CONFIG and registers the pack. Entry points start only installed modules (missing =
+trace, not error) and log `packs enabled: ...`. build.py/install.py per pack (install
+removes the old pack). checks/packs_check.py: shared paths identical, no DB key in two
+packs, each pack's DB validates alone, config coverage. tests/lua/test_packs.lua: all
+subsets x both orders (76 tests). Workshop texts docs/workshop/, previews per pack.
+Next: the human re-runs smoke tests 0a-0e (docs/ingame-tests.md) after `python3 install.py`;
+collection URL goes into the pages after the first upload (COLLECTION_URL).
+Review notes (split): tests load core before the pack config (version "?" in tests; in game
+the alphabetical order should give "0.1.0", unverified, smoke test 0a shows it); install.py
+has no automated check (hand-tested against a fake game folder); packs_check checks schema
+keys only, not ability unique_id (safe while gen_db generates all tables in one run).
+
 ## In-game test results (human)
 
 - 2026-11-30, section 0 + first custom battle: the mod loads (battle load line, all four

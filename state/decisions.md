@@ -229,3 +229,7 @@ First in-game test 2026-11-30: on_fire is not bound on battle buildings, so cont
 ## 2026-11-30: Repo public; Workshop page prepared
 
 2026-11-30 the human asked to make the GitHub repo public (done, commit email disclosed and accepted) and to publish on the Steam Workshop now, before full play-testing. The upload is the human's (own Steam account, launcher); the agent prepared docs/workshop.md and tools/make_preview.ps1. The page states that the version is early and not fully play-tested.
+
+## 2026-12-01: Four packs: shared files byte-identical, configs merged per pack
+
+specs/split-packs.md. apoc3k_core.lua, apoc3k_battle_common.lua and apocalyptic_battle.lua ship byte-identical (same path, same source) in every pack that needs them, rather than renamed copies per pack: one source, no drift, and the engine loading only one copy is harmless; core side effects are flag-guarded. Each script pack gets script/_lib/mod/apoc3k_config_<pack>.lua generated from config/config.lua (only its sections, ai split by key: general_* to rout_command, the rest to supply), which deep-merges into APOC3K_CONFIG so packs combine in any order, and registers itself in APOC3K_CONFIG.packs. apoc3k_battle_scale is DB-only and ships no script, core or config (nothing would read them). Pack membership lives in tools/packs.py; db files are assigned by file stem.
