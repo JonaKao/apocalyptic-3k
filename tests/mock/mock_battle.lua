@@ -15,6 +15,7 @@
 	           buildings = { { x = 0, z = 0, fire = true }, ... },
 	           no_fire_api = true,   -- buildings without any fire-state getter (unverified binding)
 	           fire_getter = "burning", -- name of the fire-state getter (default "on_fire")
+	           trap_unlisted = true, -- buildings answer unlisted names too (records calls)
 	           local_alliance = 1 }  -- the player's alliance
 	  unit spec: { id = 1, x = 0, z = 0, melee = false, routing = false, shattered = false,
 	               men = 100, general = false, hp = 1.0 }
@@ -99,7 +100,10 @@ end
 
 -- Buildings are objects whose methods live in a metatable, like the engine's userdata
 -- (the fire module lists them from the metatable when no fire getter works).
-local function make_building(spec, no_api, getter)
+-- With trap_unlisted, the building also answers names its metatable does not list, like a
+-- native binding that is not listed: calling one is recorded in mock.unlisted_calls (in the
+-- game such a call can crash the process past pcall, so the mod must never make it).
+local function make_building(spec, no_api, getter, trap_unlisted)
 	local methods = {}
 	function methods:central_position() return vec(self.spec.x, self.spec.z) end
 	function methods:position() return vec(self.spec.x, self.spec.z) end
@@ -110,11 +114,20 @@ local function make_building(spec, no_api, getter)
 			table.insert(mock.extinguished, self.spec)
 		end
 	end
+	if trap_unlisted then
+		local mt = {}
+		for k, v in pairs(methods) do mt[k] = v end
+		mt.__index = function(_, k)
+			if methods[k] then return methods[k] end
+			return function() table.insert(mock.unlisted_calls, k) return true end
+		end
+		return setmetatable({ spec = spec }, mt)
+	end
 	return setmetatable({ spec = spec }, { __index = methods })
 end
 
 function mock.battle(spec)
-	mock.performed, mock.orders, mock.extinguished = {}, {}, {}
+	mock.performed, mock.orders, mock.extinguished, mock.unlisted_calls = {}, {}, {}, {}
 	mock.controllers_created = 0
 	mock.fail_abilities = spec.fail_abilities
 	local alliances = {}
@@ -141,7 +154,7 @@ function mock.battle(spec)
 	end
 	local buildings = {}
 	for _, bs in ipairs(spec.buildings or {}) do
-		table.insert(buildings, make_building(bs, spec.no_fire_api, spec.fire_getter))
+		table.insert(buildings, make_building(bs, spec.no_fire_api, spec.fire_getter, spec.trap_unlisted))
 	end
 	local bm = get_bm()
 	bm._alliances = list(alliances)

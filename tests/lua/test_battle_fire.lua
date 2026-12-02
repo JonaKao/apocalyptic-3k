@@ -168,6 +168,38 @@ test("buildings that are not burning are ignored with the alternative getter too
 	assert_eq(#mock.performed, 0)
 end)
 
+test("a fire getter the building's metatable does not list is never called (crash 2026-12-02)", function()
+	battle({ { id = 1, x = 5, z = 0 } }, nil, { no_fire_api = true, trap_unlisted = true })
+	scan()
+	scan()
+	assert_eq(#mock.unlisted_calls, 0, "unlisted engine names called: " .. table.concat(mock.unlisted_calls, ", "))
+	assert_eq(#mock.performed, 0)
+end)
+
+test("a listed getter is still used when unlisted names would answer too", function()
+	battle({ { id = 1, x = 5, z = 0 } }, nil, { fire_getter = "IsOnFire", trap_unlisted = true })
+	scan()
+	assert_eq(#mock.unlisted_calls, 0, "unlisted engine names called: " .. table.concat(mock.unlisted_calls, ", "))
+	assert_eq(#mock.performed, 1, "containment ability performed")
+end)
+
+test("a building of another type that does not list the getter is skipped, not called", function()
+	battle({ { id = 1, x = 5, z = 0 } }, { { x = 0, z = 0, fire = true }, { x = 50, z = 0, fire = true } },
+		{ trap_unlisted = true })
+	-- building 2 is a different engine type: its metatable lists no fire getter
+	local b2 = get_bm():buildings():item(2)
+	local methods = { central_position = function(self) return getmetatable(b2).__real.central_position(self) end }
+	local mt = { central_position = methods.central_position,
+		__index = function(_, k)
+			if methods[k] then return methods[k] end
+			return function() table.insert(mock.unlisted_calls, k) return true end
+		end, __real = getmetatable(b2) }
+	setmetatable(b2, mt)
+	scan()
+	assert_eq(#mock.unlisted_calls, 0, "unlisted engine names called: " .. table.concat(mock.unlisted_calls, ", "))
+	assert_eq(#mock.performed, 1, "building 1 still burns and is contained")
+end)
+
 test("without any fire getter the log lists the building's script methods once", function()
 	battle({ { id = 1, x = 5, z = 0 } }, nil, { no_fire_api = true })
 	scan()

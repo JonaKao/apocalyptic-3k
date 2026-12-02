@@ -133,6 +133,14 @@ infantry / 80 cavalry), rebuild, reinstall, repeat steps 1-2 and 7. Set it back 
      the agent picks the right name from it
    - `[apoc3k] ERROR ability apoc3k_ability_fire_containment failed ...` means the ability
      trigger needs a different call
+8. Crash re-test (the game crashed on 2026-12-02 when a historical battle started): with
+   all four packs ticked, start a **Historical Battle** from the main menu and play the
+   first minute. Expected: no crash. If the map has buildings (houses, walls, gates), the
+   log also shows one of the two `building fire state` lines above within the first
+   seconds; on an open field it shows neither, which is fine. Tell the agent which battle
+   it was. If it still crashes, untick `apoc3k_fire` and try the same battle again; if it
+   then works, the fire pack is the cause; if not, untick `apoc3k_rout_command` instead.
+   Tell the agent each result.
 
 ## 3. Routs, lost generals and AI generals (F5: Modules 4, 5, AI-4)
 

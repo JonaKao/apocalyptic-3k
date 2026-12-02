@@ -160,7 +160,6 @@ Every change must pass these before it is committed:
 Finished tasks, newest first. Generated from the project's records on every commit.
 
 <!-- aaf:history:start -->
-- 2026-12-01: Split into four Workshop packs (specs/split-packs.md) (first try, review passed)
 - 2026-11-30: F11: Packing, install guide and in-game test plan (spec 5.4) (review passed, a follow-up fix is waiting for a decision)
 - 2026-11-30: F10: AI winter and fervour guardrails (AI-3) (review passed)
 - 2026-11-30: F9: Yellow Turban Fervor logistics (Module 10) (review passed)

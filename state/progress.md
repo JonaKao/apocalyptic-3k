@@ -144,6 +144,11 @@ keys only, not ability unique_id (safe while gen_db generates all tables in one 
   15 generals, 87 units. Finding: `on_fire` is not bound on battle buildings, so fire
   containment was inactive; fixed to probe `on_fire`, `burning`, `IsOnFire` and log the
   building's real methods if none works. Campaign side not tested yet.
+- 2026-12-02, all four packs, Historical Battle: the game crashed natively ~1 s after
+  `battle modules started: fire, rout, command` (no fire-scan log line followed). Most
+  likely cause: the fire scan calling the unverified names `burning` / `IsOnFire` on
+  building objects. Fixed: engine names on buildings are only called if the building's
+  metatable lists them. Re-test: docs/ingame-tests.md section 2 step 8.
 
 ## Questions for the human (answered 2026-11-30)
 

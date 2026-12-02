@@ -13,11 +13,12 @@
 	Limits (docs/schema-notes.md, decisions): burning ground lives in the engine and is
 	not visible to scripts, so only burning buildings are fire sources here; ground fire is
 	made more dangerous through the DB (tools/dbgen/fire.py). The building fire calls are
-	exe identifiers whose binding is unverified: the fire state is read through the first
-	getter in F.STATE_GETTERS that the building object has (the first in-game test showed
-	on_fire is not bound). If none exists the module logs once, together with the building
-	object's real script methods (read from its metatable, as CA's lib_battle_manager does),
-	and stays idle. change_on_fire is pcall'ed and logged once if missing.
+	exe identifiers whose binding is unverified. A name is only ever called if the building
+	object's metatable lists it (read as CA's lib_battle_manager does): calling an unlisted
+	native name crashed the game on 2026-12-02 (pcall cannot catch a native crash). The fire
+	state is read through the first listed getter in F.STATE_GETTERS; if none is listed the
+	module logs once, together with the building's real script methods, and stays idle.
+	change_on_fire is only called if listed, and is logged once if not.
 ]]
 
 apoc3k.fire = apoc3k.fire or {}
@@ -63,10 +64,34 @@ function F.method_names(obj)
 	return names
 end
 
---- The fire-state getter name the building object has, or nil.
+F.listed = {}  -- metatable -> { method name -> true }, filled once per metatable
+
+--- True if the object's metatable lists `name` as a script method. Buildings of different
+--- engine types may have different metatables, so each object is checked, cached per metatable.
+function F.has_method(obj, name)
+	local ok, mt = pcall(getmetatable, obj)
+	if not ok or type(mt) ~= "table" then
+		return false
+	end
+	local set = F.listed[mt]
+	if set == nil then
+		set = {}
+		for _, n in ipairs(F.method_names(obj)) do
+			set[n] = true
+		end
+		F.listed[mt] = set
+	end
+	return set[name] == true
+end
+
+--- The fire-state getter name the building object lists and answers with, or nil.
+--- Names the metatable does not list are never called.
 function F.find_getter(b)
 	for _, name in ipairs(F.STATE_GETTERS) do
-		local ok, burning = pcall(function() return b[name](b) end)
+		local ok, burning = false, nil
+		if F.has_method(b, name) then
+			ok, burning = pcall(function() return b[name](b) end)
+		end
 		if ok and type(burning) == "boolean" then
 			return name
 		end
@@ -98,7 +123,10 @@ function F.fire_sources()
 	local getter = F.getter
 	for i = 1, buildings:count() do
 		local b = buildings:item(i)
-		local ok, burning = pcall(function() return b[getter](b) end)
+		local ok, burning = false, nil
+		if F.has_method(b, getter) then
+			ok, burning = pcall(function() return b[getter](b) end)
+		end
 		if ok and burning == true then
 			table.insert(out, { index = i, building = b, pos = b:central_position() })
 		end
@@ -151,10 +179,14 @@ function F.update_extinguish(sources, containing)
 		if (containing[s.index] or 0) >= min_units then
 			local t = (F.contain_ms[s.index] or 0) + step
 			if t >= needed_ms then
-				local ok, err = pcall(function() s.building:change_on_fire(false) end)
+				local ok, err = false, "change_on_fire is not listed on the building"
+				if F.has_method(s.building, "change_on_fire") then
+					ok, err = pcall(function() s.building:change_on_fire(false) end)
+				end
 				if ok then
 					apoc3k.log("fire: building " .. s.index .. " extinguished by " .. containing[s.index] .. " units")
-				else
+				elseif not F.extinguish_failed_logged then
+					F.extinguish_failed_logged = true
 					apoc3k.error("fire: could not extinguish building " .. s.index .. ": " .. tostring(err))
 				end
 				t = 0
@@ -167,5 +199,7 @@ end
 
 function F.start()
 	F.getter = nil -- found again on each battle's first scan
+	F.extinguish_failed_logged = false
+	F.listed = {}
 	apoc3k.every("apoc3k_fire_scan", apoc3k.cfg("fire.scan_interval_ms"), F.scan)
 end
